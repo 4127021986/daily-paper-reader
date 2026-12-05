@@ -1,0 +1,549 @@
+Title: Oxygen Outgassing Measurements and Mitigation for the RELICS Liquid Xenon Time Projection Chamber
+
+URL Source: https://arxiv.org/pdf/2611.37424v1
+
+Published Time: Mon, 30 Nov 2026 05:11:24 GMT
+
+Number of Pages: 11
+
+Markdown Content:
+## Oxygen Outgassing Measurements and Mitigation for the RELICS Liquid Xenon Time Projection Chamber 
+
+Jingfan Gu, 1 Jiachen Yu, 2, 3 Chang Cai, 1 Jiangyu Chen, 4 Huayu Dai, 5 Rundong Fang, 6 Fei Gao, 1 Hongrui Gao, 1 Jiheng Guo, 6 Xiaoran Guo, 2, 3 Xu Han, 1 Yanzhou Hao, 1 Zhen Hu, 1 Yang Lei, 1 Kaihang Li, 1, ∗ Shengchao Li, 7 Siyin Li, 7
+
+Yuechen Li, 5 Qing Lin, 2, 3 Jiajun Liu, 8 Zhu Liu, 7 Yuanyuan Ren, 5 Lijun Tong, 2, 3 Yuhuang Wan, 1 Jun Wang, 7 Wei Wang, 8, 4 Xiaoping Wang, 6, 9 Xiaoyu Wang, 7 Yuehuan Wei, 4 Xiang Xiao, 8 Lingfeng Xie, 1 Jijun Yang, 7 Litao Yang, 10 
+
+Jingqiang Ye, 5 Qian Yue, 10 Yuyong Yue, 4 Tianyuan Zha, 5 Honghui Zhang, 5 Zhicai Zhang, 10 and Yifei Zhao 1
+
+(RELICS Collaboration) †
+
+> 1
+
+Department of Physics & Center for High Energy Physics, Tsinghua University, Beijing 100084, China 
+
+> 2
+
+State Key Laboratory of Particle Detection and Electronics, University of Science and Technology of China, Hefei 230026, China 
+
+> 3
+
+Department of Modern Physics, University of Science and Technology of China, Hefei 230026, China 
+
+> 4
+
+Sino-French Institute of Nuclear Engineering and Technology, Sun Yat-sen University, Zhuhai 519082, China 
+
+> 5
+
+School of Science and Engineering, The Chinese University of Hong Kong (Shenzhen), Shenzhen, Guangdong, 518172, China 
+
+> 6
+
+School of Physics, Beihang University, Beijing 100083, China 
+
+> 7
+
+School of Science, Westlake University, Hangzhou 310030, China 
+
+> 8
+
+School of Physics, Sun Yat-sen University, Guangzhou 510275, China 
+
+> 9
+
+Beijing Key Laboratory of Advanced Nuclear Materials and Physics, Beihang University, Beijing 100191, China 
+
+> 10
+
+Key Laboratory of Particle and Radiation Imaging (Ministry of Education) & Department of Engineering Physics, Tsinghua University, Beijing 100084, China 
+
+The REactor neutrino LIquid xenon Coherent elastic Scattering (RELICS) experiment searches for reactor coherent elastic neutrino-nucleus scattering (CE νNS) using a dual-phase liquid xenon time projection chamber, where an ionization-only analysis requires a long electron lifetime. Material outgassing is a persistent source of electronegative impurities and must be quantified for reliable purity predictions and suppressed to improve xenon purity. In this work, we developed a rate-of-rise system combined with residual gas analysis to measure oxygen-specific outgassing rates of detector materials. Their temperature dependence was studied to estimate cryogenic impurity loads. To test whether material outgassing can account for the prototype impurity load, these estimates were compared with source terms inferred from fits of the RELICS purity-evolution model to prototype data. PTFE is an important contributor to the estimated detector impurity load. A vacuum-baking treatment was therefore evaluated and shown to substantially reduce its outgassing, although subsequent air exposure weakened this benefit. These results provide material-source inputs for predicting the purity evolution of future RELICS detectors. 
+
+> Keywords: Reactor CE νNS, liquid xenon time projection chamber, material outgassing, vacuum baking
+
+I. INTRODUCTION 
+
+Coherent elastic neutrino-nucleus scattering (CE νNS) is a neutral-current process in the Standard Model, in which a low-momentum-transfer neutrino scatters coherently from an entire nucleus [1]. Owing to the coherent enhancement of the cross section, approximately proportional to the square of the neutron number, CE νNS provides a sensitive probe of elec-troweak interactions [2], nuclear structure [3], astrophysical neutrino processes [4, 5], and possible physics beyond the Standard Model [6]. Since the first observation of CE νNS by the COHERENT collaboration using a cesium iodide (CsI) detector [7], the process has been investigated across vari-ous target materials and technologies. The COHERENT col-laboration subsequently reported measurements with a liquid argon target [8], and the CONUS+ experiment achieved the first observation of reactor antineutrino CE νNS using ultra-low-threshold high-purity germanium detectors [9]. Addi-tionally, CE νNS signals from solar 8B neutrinos have been     
+
+> ∗Corresponding author: likh23@mails.tsinghua.edu.cn
+> †Collaboration email: relics@tsinghua.edu.cn
+
+measured in multi-ton dual-phase liquid xenon time projec-tion chambers by the XENONnT [10], PandaX-4T [11], and LZ [12] collaborations. Despite these advances, reactor-neutrino CE νNS remains an important experimental frontier, where independent measurements with different target nuclei and low-threshold detector technologies are essential for sig-nal confirmation and for controlling systematic uncertainties. The RELICS (REactor neutrino LIquid xenon Coherent elastic Scattering) experiment is being developed to mea-sure reactor-neutrino CE νNS at the Sanmen Nuclear Power Plant using a dual-phase liquid xenon time projection cham-ber (LXeTPC) [13]. In a conventional dual-phase LXeTPC, an energy deposition produces prompt scintillation light (S1) and ionization electrons, the latter of which drift upward and generate a delayed ionization signal (S2) through electrolumi-nescence in the gas phase. For reactor CE νNS, however, the expected nuclear recoil energies are in the keV or sub-keV range. In this regime, the S1 signal can fall below the de-tection threshold, making an S2-only analysis necessary for lowering the effective energy threshold and improving sensi-tivity to small ionization signals. As a result, the performance of RELICS depends critically on the survival of drifting elec-trons and therefore on the purity of the liquid xenon. arXiv:2611.37424v1 [physics.ins-det] 27 Nov 2026 2Electronegative impurities in liquid xenon can capture drifting electrons and shorten the electron lifetime, τe, which is the key purity parameter for the S2-only analysis in RELICS. To describe this effect at the detector level, a purity-evolution model has been developed for RELICS and val-idated using RELICS prototype data obtained under differ-ent circulation and purification conditions [14, 15]. In this model, material outgassing enters as an effective impurity source term that competes with getter purification and deter-mines the long-term equilibrium purity. Therefore, indepen-dent measurements of material outgassing rates, together with methods to suppress the dominant sources, are necessary for establishing a reliable purity-control strategy for RELICS. Based on this motivation, this paper presents a sys-tematic study of material outgassing and its suppression for the RELICS LXeTPC. Oxygen-specific outgassing rates are measured for the main non-metallic detector materials and selected detector components, including polytetrafluo-roethylene (PTFE, commercially known as Teflon), Kapton, polyether ether ketone (PEEK), and the photomultiplier tube (PMT) base, using an accumulation method combined with a residual gas analyzer (RGA). The temperature dependence of the material outgassing rates is then investigated to estimate the impurity load under cryogenic operating conditions. The resulting cryogenic outgassing rates are scaled to the detec-tor geometry and compared with the outgassing source term required by the RELICS purity-evolution model. Based on these results, an outgassing-suppression method is developed and evaluated for reducing the dominant impurity contribu-tion. Combined with the purification model, these measure-ments provide the material-source inputs needed to predict the purity evolution of future RELICS detectors.  
+
+> II. MATERIAL OUTGASSING CHARACTERIZATION
+
+In long-term LXeTPC operation, outgassing from inter-nal detector components is one of the major sources of elec-tronegative impurities. We therefore performed a systematic study of the outgassing rates of the materials used in the de-tector, with the goal of identifying the dominant contamina-tion sources and developing effective suppression methods for achieving long electron lifetimes. To interpret the measured outgassing rates and relate vac-uum measurements to detector operation, we first consider the physical mechanism of material outgassing. For a bulk material, outgassing can be described as a two-step process: gas molecules absorbed in the material diffuse toward the surface and then desorb into the surrounding environment. The overall rate is controlled by the slower of these two pro-cesses. In the RELICS TPC, electronegative impurities re-leased from detector materials are continuously transported away by the circulating xenon and removed by the purifica-tion system. The impurity concentration near the material surface can therefore be approximated as low. Under this condition, we treat molecules reaching the surface as being rapidly released and removed, so that the outgassing process is mainly limited by diffusion through the material. A similar boundary condition is realized in high-vacuum measurements, where continuous pumping maintains a low impurity partial pressure near the material surface [16]. Vac-uum measurements provide a practical proxy for comparing the outgassing behavior of detector materials and for estimat-ing the impurity source terms needed in the purity-evolution model. The diffusion model, measurement setup, and mate-rial outgassing results are described in the following sections.  
+
+> A. Diffusion-limited outgassing model
+
+Following the diffusion-limited picture introduced above, we describe the time evolution of the gas concentration inside a bulk material using Fick’s second law of diffusion [17]: 
+
+∂C (x, t )
+
+∂t = D ∂2C(x, t )
+
+∂x 2 (1) where C(x, t ) denotes the pressure-equivalent gas concentra-tion (Pa) inside the material at a depth x and time t, and D
+
+is the material-dependent diffusion coefficient with units of 
+
+m2 s−1.For an idealized slab with thickness 2d and uniform initial gas concentration C0, both surfaces are treated as a perfect sink under high-vacuum pumping. The corresponding initial and boundary conditions are 
+
+C(x, 0) = C0 (0 < x < 2d), (2) 
+
+C(0 , t ) = C(2 d, t ) = 0 (t > 0) . (3) Solving Eq. (1) under these conditions gives the specific out-gassing rate, which is obtained from the concentration gradi-ent at the surface according to Fick’s first law [18]: 
+
+Λ( t) = 2DC 0
+
+d
+
+> ∞
+
+X
+
+> n=0
+
+exp 
+
+
+
+− (2 n + 1) 2π2Dt 
+
+4d2
+
+
+
+, (4) where Λ( t) represents the gas load released per unit surface area per unit time with units of Pa · m · s−1.The full solution admits two useful limiting forms. At short times, t ≪ d2/D , the diffusion length is much smaller than the half-thickness of the slab, and the slab can be approxi-mated as a semi-infinite medium [17–19]. In this limit, 
+
+Λ( t) ≈ C0
+
+ Dπt 
+
+1/2
+
+. (5) At long times, t ≫ d2/D , the higher-order terms decay rapidly, and the first term of the series dominates, so the out-gassing rate reduces to [18, 19] 
+
+Λ( t) ≈ 2DC 0
+
+d exp 
+
+
+
+− π2Dt 
+
+4d2
+
+
+
+. (6) Therefore, under the present assumptions, the diffusion-limited model predicts a transition from an early-time power-law decay to a long-time exponential decay. 3The boundary between these two regimes is determined by the characteristic diffusion time scale d2/D , which depends on both the sample geometry and the material-dependent dif-fusion coefficient. Since the tested samples have different ef-fective thicknesses and unknown diffusion coefficients, the experimental time window cannot be assigned to a universal short-time or long-time regime for all materials. In addition, real materials may deviate from the ideal slab model because of surface effects, material inhomogeneity, non-uniform ini-tial gas loading, and multiple outgassing species. Therefore, to provide a consistent description of the measured outgassing behavior, we employ phenomenological models that are se-lected according to the observed decay characteristics of each material. Depending on the experimental data, the outgassing rate may be described by a generalized power-law function, an exponential function, or piecewise combinations of these functions. Similar phenomenological descriptions have been widely adopted in vacuum outgassing studies of engineering materials, including both near-diffusion-limited t−1/2 behav-ior and generalized power-law decays with non-integer expo-nents [20]. When the measured outgassing rate exhibits a continuous power-law decay over the experimental time window, it is fit-ted using 
+
+Λ( t) = kt −α, (7) where k is the normalization factor and α is the decay expo-nent. For materials whose outgassing rate exhibits an exponen-tial decay over the measured time window, the data are fitted using 
+
+Λ( t) = A exp( −t/τ ), (8) where A is the normalization factor and τ is the characteristic time. For some materials, the outgassing curve exhibits a clear transition during the measurement. In such cases, piecewise models are adopted to describe the different decay regimes. The fitted parameters provide a phenomenological descrip-tion of the measured outgassing behavior and enable a con-sistent comparison among different materials.  
+
+> B. Room-temperature outgassing measurement system and method
+
+An automated room-temperature outgassing measurement system was developed to measure material outgassing rates, as shown schematically in Fig. 1. The system consists of a stainless-steel sample chamber, a high-vacuum pumping line (HiCube 80 Eco, PFEIFFER), a PLC-controlled pneu-matic valve, vacuum gauges (PKR 251, PFEIFFER), an RGA (RGA100, Stanford Research System), and a PC-based data acquisition system. The sample chamber is connected to the pumping line through the PLC-controlled pneumatic valve and is evacuated by a molecular pump. The total pressure is monitored by the vacuum gauges through a TPG366 con-troller, while the RGA is used to monitor the partial pressures of residual gas species. The measurement procedure consists of two parts: the measurement of the time-dependent total-gas load from the chamber and its contents, and the determination of the oxy-gen partial-pressure fraction. These quantities are combined to obtain the oxygen gas load before normalization by the test-sample quantity. The total-gas load is measured using the accumulation method [19]. During each measurement cycle, the sample chamber is isolated from the pumping line by closing the pneumatic valve. The pressure increase in the isolated cham-ber is caused by gas released from the sample inside, together with the residual background contribution from the chamber. The initial linear pressure-rise rate is defined as 
+
+stotal (t) = dP total 
+
+dτ , (9) where t denotes the elapsed pumping time and τ denotes the elapsed time after valve closure within an individual accumu-lation cycle. The derivative is evaluated over the initial linear pressure-rise interval, and stotal (t) has units of Pa s −1. The corresponding physical total-gas load is 
+
+Qphys  
+
+> total
+
+(t) = V s total (t), (10) where V is the sample-chamber volume expressed in liters, so that Qphys  
+
+> total
+
+(t) has units of Pa L s −1. This is the load from the chamber and its contents before any background treatment or sample normalization; no ppb scaling is applied to the mea-sured pressure slope. Since oxygen is the main electronegative impurity affecting the electron drift lifetime, the oxygen fraction in the released gas is determined in a separate RGA measurement. Continu-ous operation over the multi-day measurement is avoided be-cause the chamber pressure may exceed the RGA operating range and prolonged operation would shorten the lifetime of the filament and electron multiplier. In this separate measurement, the chamber is first pumped down to the operating pressure required for the RGA. The RGA is then operated in leak-test mode to monitor the O 2
+
+partial pressure at m/z = 32 , while the vacuum gauge si-multaneously records the total pressure. After the pneu-matic valve is closed, the oxygen partial-pressure rise and the total-pressure rise are measured over the same time interval. Their initial slopes are denoted as sO2 and stotal , respectively. Assuming that the gas composition remains constant during the measurement interval, the ratio of the pressure-rise rates equals the oxygen fraction in the released gas, so the oxygen fraction is estimated as 
+
+fO2 = sO2
+
+stotal 
+
+. (11) The measured oxygen fraction is assumed to remain con-stant throughout the multi-day total-gas measurement. The physical oxygen gas load is obtained by multiplying the total-gas load by this fraction: 
+
+Qphys  
+
+> O2
+
+(t) = fO2 Qphys  
+
+> total
+
+(t). (12) 4TABLE 1: Quantities of the samples used in the room-temperature outgassing measurements. The relevant scaling quantity is selected according to the geometry of each material or component. 
+
+Sample Scaling quantity Test-sample quantity PTFE Exposed area 5.01 × 10 2 cm 2
+
+PEEK Exposed area 3.92 × 10 2 cm 2
+
+Kapton Cable length 40 m 
+
+PMT base Unit count 20 
+
+For reporting in the ppb convention used by the purity-evolution model, the numerical oxygen loads are multiplied by 10 9:
+
+qO2 (t) = 10 9Qphys  
+
+> O2
+
+(t). (13) The scaled loads q are quoted in ppb Pa L s −1; the factor 
+
+10 9 is a reporting conversion and does not represent an ad-ditional physical gas load. The empty-chamber load and its asymptotic background term follow the same convention. The room-temperature material curves and their fit ampli-tudes refer to the complete test sample. The corresponding rate per unit sample quantity is defined as 
+
+ΛRT  
+
+> m, O2
+
+(t) = qRT  
+
+> m, O2
+
+(t)
+
+N test 
+
+> m
+
+, (14) where N test  
+
+> m
+
+is the test-sample quantity in Table 1: exposed area in cm 2 for PTFE and PEEK, cable length in m for Kap-ton, and component count for PMT bases. The normalized rates are therefore expressed per cm 2, per meter, or per com-ponent, respectively. This normalization is separate from the whole-sample load and from the physical surface-flux con-vention used in the diffusion model above. Each material sample was measured inside the stainless-steel chamber at room temperature (approximately 20 ◦C). The accumulation cycle was repeated automatically, with the chamber isolated for 15 s in each cycle, and measurements continued over several days. A common reference time of 72 h was chosen to match the practical pump-down timescale expected after prototype detector assembly while keeping the material-screening measurements experimentally feasible. To ensure reproducible initial conditions, all material samples were exposed to ambient air for more than one week be-fore testing, allowing their surface-adsorbed gas content to approach an equilibrium condition. 
+
+C. Room-temperature material outgassing measurements 
+
+Outgassing from non-metallic materials is expected to be a major contributor to the internal impurity load of the TPC be-cause metals generally exhibit much lower room-temperature outgassing rates after standard vacuum cleaning and pumping procedures. In the RELICS prototype design, several non-metallic materials and components are used, including PTFE, PEEK, Kapton cables, and PMT bases, as indicated in the 
+
+Fig. 1: Schematic of the room-temperature outgassing measurement system based on the accumulation method. The system consists of a stainless-steel sample chamber, a high-vacuum pumping line, a Penning gauge, and an RGA for oxygen partial-pressure measurements. PMT Base GXe LXe PTFE PEEK 
+
+> (not visible in this view)
+> Kapton cable Kapton cable
+> (not visible in this view)
+> PMT Base
+> Top region: ~195 K Bottom region: ~168 K
+
+Fig. 2: Geometry of the RELICS prototype Run 7 TPC design, indicating the main non-metallic materials considered in the outgassing study. PTFE is used as the inner reflector structure, while PMT bases are located at the top and bottom ends. PEEK supports and Kapton cables are included in the detector assembly but are not fully visible in this cross-sectional view. The representative temperatures of the upper and lower regions are approximately 195 K and 168 K, respectively [15]. prototype Run 7 TPC geometry shown in Fig. 2 [15]. Since similar material and component choices are also planned for future RELICS detectors, their room-temperature oxy-gen outgassing rates were measured to provide input for esti-mating the impurity load arising from detector materials and guiding subsequent outgassing-suppression studies. The measured time dependence was fitted in logarithmic space using the power-law and exponential models defined in Eqs. (7) and (8), with separate fits to early- and late-time regions where needed. The adopted models and ranges are 5TABLE 2: Room-temperature oxygen outgassing fits and rates at 72 h. 
+
+Sample Range [h] Model A b or τ [h] q72 
+
+Empty chamber 1.00–21.00 q0 + At b 8.74 × 10 3 ± 1.8 × 10 2 −1.179 ± 0.014 –Empty chamber 22.00–92.01 q0 + Ae −t/τ 1.24 × 10 3 ± 2.1 × 10 2 14 .54 ± 1.4 1042 .9 ± 3.3
+
+Kapton 1.00–27.00 At b 1.01 × 10 6 ± 6.6 × 10 4 −0.6618 ± 0.026 –Kapton 28.00–72.00 Ae −t/τ 1.87 × 10 5 ± 2.3 × 10 3 47 .01 ± 0.53 4.05 × 10 4 ± 2.7 × 10 2
+
+PEEK 3.00–73.00 At b 9.31 × 10 5 ± 1.8 × 10 4 −0.5098 ± 0.0054 1.05 × 10 5 ± 6.6 × 10 2
+
+PTFE 1.00–81.00 At b 3.07 × 10 6 ± 1.4 × 10 5 −0.639 ± 0.013 1.99 × 10 5 ± 3.2 × 10 3
+
+PMT base 2.00–59.00 At b 7.62 × 10 5 ± 2.7 × 10 4 −1.106 ± 0.01 –PMT base 60.00–96.01 At b 4.59 × 10 4 ± 7.5 × 10 3 −0.4163 ± 0.038 7.74 × 10 3 ± 45          
+
+> Time is in hours; rates use ppb Pa L s −1. In power laws, tdenotes its numerical value in hours. The empty-chamber plateau is q0= 1034 .2±5.2.Material rows use net rates. For piecewise fits, q72 is reported once using the applicable late branch.
+
+listed in Table 2; the quoted errors are conditional on these choices and the background treatment. To determine the chamber background, the empty stainless-steel chamber was first characterized using the same accumulation procedure. Since the empty-chamber out-gassing rate approaches a finite asymptotic value at long times, an additional constant asymptotic background out-gassing rate term was included in the piecewise fit: 
+
+qchamber (t) = qbg + f (t), (15) where qchamber (t) is the empty-chamber outgassing back-ground, f (t) represents the chamber outgassing component and qbg denotes the asymptotic background outgassing rate 
+
+qbg = (1 .0342 ± 0.0052) × 10 3 ppb Pa L s −1. (16) After the empty-chamber background was established, PTFE, PEEK, Kapton cables, and PMT bases were mea-sured individually under the same room-temperature condi-tions. The quantities of the samples used in the accumulation measurements are summarized in Table 1. The resulting room-temperature oxygen outgassing rates and the corresponding fitted curves are shown in Fig. 3. All material curves decrease with increasing pumping time. Background contributions were subtracted from the out-gassing rates of all samples. PTFE and PEEK were ade-quately described by a single power law, whereas Kapton and the PMT bases required two time regions. The vertical dashed lines indicate the adopted boundaries. Table 2 summarizes the fitted parameters for all curves, including the empty-chamber background. Several gaps are present in the measured time series be-cause temporary communication interruptions between the instruments and the data-acquisition software resulted in missing data points. No interpolation was applied across these intervals, and only the recorded valid data points were included in the fits. Small fluctuations are also visible in some datasets. They are likely related to environmental variations, such as changes in the ambient temperature, which can influ-ence the chamber temperature, pressure readings, and mate-rial outgassing rates. 0 20 40 60 80 100  
+
+> Time [h]
+> 10 3
+> 10 4
+> 10 5
+> 10 6
+> Oxygen outgassing rate [ppb Pa⋅L/s]
+> Empty chamber
+> qbg = 1.03 × 10 3
+> Kapton PEEK PTFE PMT base
+
+Fig. 3: Room-temperature oxygen outgassing rates measured for the empty chamber, Kapton cables, PEEK, PTFE, and PMT bases. Material curves show background-subtracted whole-sample rates. The markers represent the data, while the solid and dashed curves denote the fits in different time regions. The vertical dashed lines indicate the adopted transition times for datasets requiring piecewise fits, and the horizontal dotted line denotes the fitted asymptotic background outgassing rate qbg .
+
+D. Temperature Dependence of Material Outgassing 
+
+The material outgassing rate depends on both the elapsed pumping time and the sample temperature. The tempera-ture dependence must therefore be quantified before room-temperature rates can be used to estimate the material im-purity load under the cryogenic operating conditions of RELICS. Under the assumption that these two effects can be approximately separated, it can be expressed schematically as 
+
+Λ( t, T ) = F (t)G(T ), (17) where F (t) describes the time-dependent depletion of the gas absorbed by the material, while G(T ) represents the temperature-dependent transport, primarily governed by molecular diffusion within the material. The diffusion co-6efficient is commonly described by an Arrhenius relation, 
+
+D(T ) = D0 exp 
+
+
+
+− ED
+
+RT 
+
+
+
+, (18) where D0 is the pre-exponential factor, ED is the molar acti-vation energy for diffusion, R is the molar gas constant, and 
+
+T is the absolute temperature. Under the ideal short-time diffusion approximation intro-duced in Eq. (5), the outgassing rate is proportional to D1/2.Substituting Eq. (18) gives 
+
+Λ( t, T ) ∝ t−1/2 exp 
+
+
+
+− ED
+
+2RT 
+
+
+
+. (19) After accounting for the time-dependent contribution, the temperature dependence can be approximately described by 
+
+Λ( T ) = Λ 0 exp 
+
+
+
+− Eapp 
+
+RT 
+
+
+
+, (20) or equivalently, 
+
+ln Λ( T ) = ln Λ 0 − Eapp 
+
+R
+
+1
+
+T , (21) where Eapp is the apparent activation energy obtained from the Arrhenius fitting of the measured oxygen outgassing rate. In the ideal diffusion-limited short-time approximation, this apparent activation energy is expected to satisfy Eapp =
+
+ED /2. This relation is used only as an approximate interpre-tation when comparing the measured temperature dependence with reported diffusion activation energies. The following analysis accounts for both the temperature dependence and the decay with pumping time, including a background contribution where it is non-negligible.  
+
+> 1. Cryogenic Measurement System and Procedure
+
+To characterize oxygen outgassing under detector operat-ing conditions, a cryogenic module was integrated into the existing room-temperature measurement system, as shown in Fig. 4. The module enables controlled temperature-dependent outgassing measurements below room temperature while re-taining the original vacuum and gas-analysis system. The central design objective of the cryogenic module is to provide a stable and controllable sample temperature under high-vacuum conditions. The LN 2 cooling chamber beneath the sample stage acts as a cryogenic cold reservoir, while heaters thermally coupled to the copper stage provide active thermal compensation against the cooling power. Multiple temperature sensors attached to the sample monitor its tem-perature and provide feedback to the PLC-based control sys-tem. Differences in thermal contact can cause differences between the sensor readings. By balancing the LN 2 cool-ing power and the applied heating power, the sample tem-perature can be adjusted and stabilized at the predefined set points. To ensure efficient thermal coupling between the cold stage and the sample, the sample is mechanically fixed on the LN 2 Inlet Valve LN 2 Outlet Valve Pressure Gauge Insulating Clamp Plate LN 2 Cooling Chamber 
+
+> heaters sensors sample
+> Relief Valve
+
+Fig. 4: Rendering of the cryogenic extension to the room-temperature outgassing measurement system. The enlarged view shows the LN 2 cooling chamber, copper sample stage, insulating clamp plate, heaters, and temperature sensors. The LN 2 inlet and outlet lines are equipped with a pressure gauge and a relief valve. copper stage using a low-thermal-conductivity clamp plate to minimize parasitic heat transfer, and low-outgassing vacuum-compatible cryogenic thermal grease is applied at the main contact interfaces.  
+
+> 2. Outgassing Temperature Dependence Results
+
+Based on the room-temperature measurements, PTFE, PEEK, and Kapton were selected for further cryogenic char-acterization because they represent the principal polymeric materials contributing to the oxygen outgassing in the TPC. Using the cryogenic measurement system shown in Fig. 4, the samples were gradually cooled, and their oxygen partial-pressure rise rates were measured during the cooling se-quence. For convenience, these rates are used directly in 
+
+Pa s −1; a common chamber-volume factor cancels in the tem-perature ratios and does not affect the Arrhenius slopes. Be-fore Arrhenius fitting, the rates were corrected to the pump-ing age t0 of the first point in each cooling sequence by multiplying by F (t0)/F (t), using the corresponding room-temperature decay fits and subtracting the background be-forehand where applicable. This correction assumes approx-imately separable time and temperature dependences. The resulting temperature dependence was analyzed using the Ar-rhenius representation introduced in Eq. (21). Depending on the observed behavior, the data were fitted using either a sin-gle linear relation or separate linear fits over different temper-ature ranges. For PTFE, the oxygen outgassing rate decreases mono-tonically as the temperature is reduced over the measured range and is adequately described by a single linear fit in the Arrhenius representation, as shown in Fig. 5a. The fit gives an apparent activation energy of EPTFE app = (16 .84 ±
+
+0.45) kJ mol −1. Under the ideal short-time diffusion approx-imation, where the outgassing rate is proportional to D1/2,this corresponds to an inferred diffusion activation energy of 71/300 1/260 1/200 1/180    
+
+> 1/ T(K −1 )
+> 10 −7
+> 10 −6
+> 10 −5
+> Oxygen outgassing rate (Pa/s)  PTFE data PTFE Ea= 16.84 kJ/mol
+
+(a) PTFE 1/280 1/260 1/240 1/220     
+
+> 1/ T(K −1 )
+> 10 −7
+> Oxygen outgassing rate (Pa/s)  PEEK data 270.8 –293.2 K
+> Ea= 28.81 kJ/mol 220.7 –259.1 K
+> Ea= 17.76 kJ/mol
+
+(b) PEEK 1/300 1/240 1/200 1/180                       
+
+> 1/ T(K −1 )
+> 10 −8
+> 10 −7
+> 10 −6
+> 10 −5
+> Oxygen outgassing rate (Pa/s)
+> Measurement T(K) Ea
+> (kJ/mol)
+> 1270–294 33.48 2279–297 22.15 3270–290 21.72 4272–294 24.14
+> Measurement T(K) Ea
+> (kJ/mol)
+> 1191–218 16.99 2188–217 16.47 4169–210 15.32
+
+(c) Kapton 
+
+Fig. 5: Arrhenius representations of the time-corrected oxygen partial-pressure rise rates of PTFE, PEEK, and Kapton. PTFE is described by a single linear relation, while PEEK and Kapton exhibit distinct high- and low-temperature regimes. Four repeated measurements on the same Kapton cable sample are shown. 
+
+ED ≃ 2Eapp = (33 .67 ± 0.90) kJ mol −1, which shows reasonable agreement with the oxygen diffusion activation energy of approximately 34 .3 kJ mol −1 reported for FEP Teflon [21]. This consistency is compatible with a diffusion-controlled interpretation, although the comparison remains approximate because FEP Teflon and PTFE are different fluo-ropolymers and the reference value was obtained from direct diffusion-coefficient measurements over a different tempera-ture range. For PEEK, its Arrhenius behavior differs from that ob-served for PTFE. As shown in Fig. 5b, the data cannot be adequately described by a single linear relation over the full measured temperature range, and the regions above and below approximately 265 K show different slopes. The data were therefore fitted separately in the high- and low-temperature regions, giving apparent activation energies of 
+
+EPEEK ,high app = 28 .81 kJ mol −1 for T ≥ 265 K and 
+
+EPEEK ,low app = 17 .76 kJ mol −1 for T < 265 K . The two-regime behavior suggests that the temperature dependence of oxygen outgassing from PEEK cannot be represented by a single effective activation energy over the entire measured range. Previous studies have reported multiple temperature-dependent relaxation processes in PEEK arising from differ-ent molecular motions and heterogeneous amorphous struc-tures [22, 23]. However, these studies do not establish the origin of the change observed here; the two fits are retained as an empirical description. The PEEK data shown in Fig. 5b extend down to approximately 221 K. Further cooling was limited by sample deformation, which reduced thermal con-tact with the copper stage. For Kapton, four repeated cooling measurements were per-formed on the same cable sample to assess reproducibility, since its wire geometry makes consistent thermal contact dif-ficult. As shown in Fig. 5c, the time-corrected rates are fitted separately in the high- and low-temperature regions. The time correction accounts for the rate decay within each cooling se-quence but does not bring the four measurements to a same pumping age. Therefore, different pump-down durations be-fore the measurements contribute to the differences in rate magnitude, while the fitted activation energies are broadly consistent, particularly at low temperatures. The apparent ac-tivation energies range from 21 .72 to 33 .48 kJ mol −1 at high temperatures and from 15 .32 to 16 .99 kJ mol −1 at low tem-peratures. Measurement 1 gives a higher high-temperature slope but is less constrained by its sparse sampling; mea-surement 3 does not provide a sufficiently constrained low-temperature branch. Under the ideal short-time diffusion approximation, the low-temperature values imply ED ≃
+
+2Eapp = 30 .6–34 .0 kJ mol −1, close to the oxygen diffu-sion activation energy of 31 .0 kJ mol −1 reported for Kapton film [21]. This comparison remains approximate because the reference measurements covered 137 –237 ◦C and used film rather than cable insulation. Intermediate-temperature points without a clear Arrhenius trend were excluded from the fits. The downward deviation near the lowest temperature in mea-surement 4 may reflect sensitivity to background subtraction and residual temperature- or time-dependent effects not fully captured by the corrections. Table 3 summarizes the fitted temperature ranges, appar-ent activation energies, and temperature factors η(T ) =Λ( T )/Λ(293 .15 K) at the gas- and liquid-phase xenon tem-peratures of 195 and 168 K . For piecewise fits, the fac-tors use the applicable low-temperature branch and the high-temperature reference rate. The temperature factors from Kapton measurement 4 are adopted for the detector estimates without averaging the repeated measurements, because this measurement reaches the lowest temperature and its low-temperature slope agrees with measurement 2. These factors are used in the subsequent detector-level analysis. 8TABLE 3: Time-corrected Arrhenius fits and temperature factors relative to 293.15 K.                                                                               
+
+> Material / measurement Range [K] Eapp [kJ/mol] η(195 K) η(168 K)
+> PTFE 180.0–297.7 16 .84 ±0.45 0.0309 ±0.0029 0.00582 ±0.00080
+> PEEK 270.8–293.2 28 .81 ±4.10.126 ±0.018 0.0217 ±0.0053
+> PEEK 220.7–259.1 17 .76 ±1.2––Kapton, measurement 1 270.1–294.0 33 .48 ±4.9––Kapton, measurement 2 279.3–296.6 22 .15 ±2.8––Kapton, measurement 3 269.9–290.4 21 .72 ±3.1––Kapton, measurement 4 271.9–294.1 24 .14 ±3.40.298 ±0.021 0.0654 ±0.012
+> Kapton, measurement 1 191.2–218.4 16 .99 ±2.2––Kapton, measurement 2 188.2–216.8 16 .47 ±1.2––Kapton, measurement 4 168.8–209.9 15 .32 ±1.4––
+> III. VACUUM BAKING FOR OUTGASSING REDUCTION
+
+The purity model indicates that reducing the material outgassing load can effectively improve the electron life-time expected for the RELICS detector [14]. Consid-ering the room-temperature outgassing measurements, the temperature-dependent cryogenic results, and the material in-ventory in the detector, PTFE is expected to be an important contributor to the oxygen outgassing source term. Therefore, reducing the oxygen outgassing rate of PTFE before detector assembly is an important step toward improving the achiev-able purity performance. Vacuum baking was therefore selected as a practical treat-ment to reduce the oxygen outgassing rate of PTFE before detector assembly. Bake-out is widely used in vacuum and contamination-control applications to accelerate gas release by heating materials, often under vacuum, thereby reducing the subsequent outgassing load [24, 25]. By heating PTFE un-der vacuum, gas retained inside the polymer can be released more rapidly, reducing the residual gas inventory responsible for subsequent outgassing. In addition to the baking temper-ature and duration, the air-exposure time after baking must also be considered, because PTFE components are temporar-ily exposed to air between removal from the vacuum oven and installation into the detector. Gas release from polymers after exposure to humid air has also been studied in vacuum systems [26]. Therefore, the treatment study focuses on two practical issues: the baking conditions needed to reduce the PTFE oxygen outgassing rate and the extent to which this re-duction can be retained after a representative post-bake air-exposure period. PTFE samples were baked for 100 and 283 h at 473 K in a vacuum oven connected to a mechanical pump, with the oven pressure maintained at the Pa level during baking. A shorter treatment at 393 K for 3 h 40 min was included for compari-son. After baking, the PTFE sample was promptly installed in the outgassing measurement chamber to minimize exposure to ambient air before measurement. To evaluate the practi-cal effect of air exposure during TPC assembly, an additional PTFE sample baked for 322 h at 473 K was exposed to am-bient air for 48 h , corresponding to the expected assembly time scale, and was then measured using the same outgassing setup. The outgassing curves obtained under different baking and 0 20 40 60 80 100         
+
+> Time [h]
+> 10 3
+> 10 4
+> 10 5
+> 10 6
+> Oxygen outgassing rate [ppb Pa⋅L/s]
+> Untreated PTFE 120 ∘C, 3 h 40 min 200 ∘C, 100 h 200 ∘C, 283 h 200 ∘C, 322 h + 48 h air Empty chamber
+
+Fig. 6: Oxygen outgassing rates of PTFE under different baking and post-bake exposure conditions. Material curves show the background-subtracted contributions. exposure conditions are shown in Fig. 6, and the correspond-ing fit results are summarized in Table 4. The material curves were fitted with functions appropriate to their time depen-dence and are shown after background subtraction. The re-sults show that prolonged vacuum baking at 473 K substan-tially suppresses oxygen outgassing from PTFE. Although the overall outgassing level decreases with increasing bak-ing duration, the directly measured baked PTFE curves re-tain a power-law decay, consistent with a reduced gas inven-tory. After 283 h of baking, the PTFE outgassing rate at long pumping times is reduced by more than two orders of magni-tude relative to the unbaked sample and reaches a level com-parable to the stainless-steel chamber background. Based on this result, a baking duration of about 300 h was adopted for subsequent detector preparation. The 48 h air-exposure test shows the practical impact of assembly handling after baking. As shown in Fig. 6, the air-exposed sample has a higher oxygen outgassing rate than the promptly measured long-baked samples, consistent with re-newed gas uptake during air exposure, but remains below the unbaked sample. Exposure during assembly should neverthe-less be minimized. The fitted 48 h exposure result is used in the following detector-level estimate. 9TABLE 4: PTFE treatment fits, rates at 72 h, and ratios to untreated PTFE. 
+
+Treatment Range [h] Model A b or τ [h] q72 B72 
+
+PTFE, untreated 1.00–81.00 At b 3.07 × 10 6 ± 1.4 × 10 5 −0.639 ± 0.013 1.99 × 10 5 ± 3.2 × 10 3 1
+
+PTFE, 3 h 40 min 1.00–98.01 At b 7.67 × 10 5 ± 3.0 × 10 4 −0.4416 ± 0.01 1.16 × 10 5 ± 1.4 × 10 3 0.582 ± 0.012 
+
+PTFE, 100 h 1.00–149.01 At b 7.22 × 10 4 ± 2.9 × 10 3 −0.9213 ± 0.01 1.40 × 10 3 ± 16 0.00703 ± 1.4 × 10 −4
+
+PTFE, 283 h 1.00–96.01 At b 1.50 × 10 4 ± 5.3 × 10 2 −0.6112 ± 0.0095 1.10 × 10 3 ± 12 0.0055 ± 1.1 × 10 −4
+
+PTFE, 322 h +48 h air 8.00–48.00 At b 4.30 × 10 6 ± 3.0 × 10 5 −1.094 ± 0.021 4.00 × 10 4 ± 1.0 × 10 3 0.200 ± 0.006       
+
+> Time is in hours; rates use ppb Pa L s −1. In power laws, tdenotes its numerical value in hours. B72 =qtreated (72) /q untreated (72) ; this is time-specific. The empty-chamber fits are given in Table 2.
+
+IV. DETECTOR-LEVEL OUTGASSING ESTIMATION AND PROJECTION 
+
+The material-level measurements described above are con-verted into detector-level oxygen-equivalent source terms in two steps. First, the oxygen-equivalent gas load introduced into detector volume i is calculated by scaling the room-temperature specific outgassing rate of each material by its quantity in the detector, its cryogenic suppression factor, and, when applicable, its time-dependent treatment factor: 
+
+QO2 
+
+> i
+
+(t, T i) = X
+
+> m
+
+Ni,m ΛRT  
+
+> m, O2
+
+(t) ηm(Ti) Bm(t), (22) where Ni,m denotes the quantity of material or component m
+
+exposed to volume i, and ΛRT  
+
+> m, O2
+
+(t) is its room-temperature oxygen-equivalent outgassing rate per unit of the correspond-ing quantity after a pump-down time t. The dimensionless factor ηm(Ti) accounts for the suppression of outgassing at the detector temperature Ti, and Bm(t) is the treated-to-untreated ratio at the same pumping time, where applicable. For PTFE and PEEK, Ni,m is an exposed surface area in cm 2, whereas for Kapton it is a cable length in meters. Component-level measurements, such as those of PMT bases, are normalized by unit count. The units used for Ni,m match those used to normalize ΛRT  
+
+> m, O2
+
+.The temperature-reduction factor is defined as 
+
+ηm(Ti) = Λm, O2 (Ti)Λm, O2 (Tref ) , Tref = 293 .15 K , (23) and is obtained from the measured temperature dependences summarized in Table 3. Applying the same temperature fac-tor to treated PTFE assumes that treatment does not change its temperature dependence. The baking-reduction factor is defined relative to the corresponding unbaked material: 
+
+Bm(t) = Λbaked ,RT  
+
+> m, O2
+
+(t)Λunbaked ,RT  
+
+> m, O2
+
+(t) . (24) For untreated materials, Bm = 1 . When a single reference pump-down time is used for the detector-level comparison, the baking factor is evaluated at the same time, namely tref =72 h .After scaling the material-level outgassing rates by the de-tector material inventory and applying the relevant correc-tion factors, the resulting detector-level oxygen-equivalent gas load, QO2 
+
+> i
+
+, follows the same 10 9-scaled reporting con-vention as the sample loads and has units of ppb Pa L s −1. It is converted to the source term used in the RELICS purity-evolution model according to 
+
+f mat  
+
+> i
+
+(t, T i) = 3.6
+
+RT gas 
+
+QO2 
+
+> i
+
+(t, T i), (25) where R is the universal gas constant expressed in SI units. We adopt the same nominal room temperature, Tgas = Tref =293 .15 K , for the gas-load conversion and the reference of 
+
+ηm. The detector material temperature Ti enters through 
+
+ηm(Ti). The factor 3.6 accounts for conversion from liters to cubic meters and from seconds to hours. The resulting f mat 
+
+> i
+
+is expressed in ppb mol h −1, consistent with the definition of the outgassing source terms in the RELICS purity-evolution model. 
+
+A. Comparison with Run 7 and Run 9 
+
+To cross-check the material-based estimates, we compare the source terms at t = 72 h with those inferred from the Run 7 and Run 9 purity-evolution fits [14]. Run 7 used PTFE as the main structural polymer, whereas Run 9 used PEEK. Table 5 summarizes their material inventories, temperatures, and source terms, calculated using Eqs. (22) and (25). The quoted uncertainties include the room-temperature fits and temperature factors. Figure 7 shows the control volumes; their labels follow the cited prototype definitions and do not necessarily denote the same physical region in both runs. Table 5 shows generally compatible source terms for Run 7 within the quoted uncertainties, while the material estimates are systematically higher for Run 9. The PTFE measurements extend down to 180 K, close to the operating temperatures of 168–195 K, providing a more direct constraint on the Run 7 estimate. In contrast, the PEEK measurements reach only 221 K, so the Run 9 estimate requires extrapolation over a wider temperature interval. The PEEK-based estimate is also sen-sitive to the room-temperature background treatment and to differences between vacuum testing and detector operation. These effects are possible contributors, but their individual roles are not established by the present comparison. 10 TABLE 5: Prototype material inventories and source terms in Run 7 and Run 9.                                                                                                                        
+
+> Detector Region Temperature [K] Polymer Area [cm 2]Kapton length [m] Source term [ppb mol h −1]Polymer Kapton Total Purification fit Run 7 M0 168 PTFE 557 01.91 ±0.26 –1.91 ±0.26 1.9±0.2
+> Run 7 M1 168 PTFE 3342 211 .4±1.60.196 ±0.035 11 .6±1.611 .4±1.7
+> Run 7 M4 195 PTFE 95 01.73 ±0.16 –1.73 ±0.16 7±7.5
+> Run 7 M5 195 PTFE 230 18 4.18 ±0.39 8.04 ±0.56 12 .2±0.69 18 .4±12
+> Run 9 M0 168 PEEK 867 07.45 ±1.8–7.45 ±1.83.2±0.9
+> Run 9 M1 168 PEEK 1142 29.81 ±2.40.196 ±0.035 10 ±2.43.4±1.4
+> Run 9 M4 195 PEEK 414 23 20 .7±310 .3±0.72 30 .9±3.18.9±1.5
+
+TABLE 6: Material inventories and predicted oxygen-equivalent source terms for RELICS-10 and RELICS-50. The PTFE source terms include the vacuum baking at 473 K for 322 h followed by 48 h of air exposure.                                                       
+
+> Detector Region Temperature [K] Polymer Area [cm 2]Kapton length [m] Total source term [ppb mol h −1]RELICS-10 M0 168 PTFE 1323 00.908 ±0.13
+> RELICS-10 M1 168 PTFE 1323 12 2.08 ±0.25
+> RELICS-10 M4 195 PTFE 755 80 38 .5±2.5
+> RELICS-50 M0 168 PTFE 4709 03.23 ±0.45
+> RELICS-50 M1 168 PTFE 4709 64 9.49 ±1.2
+> RELICS-50 M4 195 PTFE 2559 288 138 ±9
+> (a) Run 7: Diving-bell configuration M0
+> M4
+> M1
+> M2
+> Purifier
+
+a1 a2
+
+> M3
+> M3
+
+a3
+
+a1+a 2-a 3
+
+> PM5
+> (b) Run 9: Overflow-chamber configuration M0
+> M4
+> M1
+> M2
+> Purifier
+
+a1+a 2
+
+a2
+
+> M6
+> P
+
+a1
+
+Fig. 7: Schematics of the Run 7 and Run 9 prototype configurations. Reproduced from Figs. 8 and 9 of Ref. [14].  
+
+> B. Projection for Future RELICS Detectors
+
+The material-based source-term estimation is also applied to the planned RELICS-10 and RELICS-50 detectors. Both designs adopt the overflow-chamber configuration shown in Fig. 7(b), with the same definitions of the regions Mn. Ta-ble 6 lists their inventories and source terms at 72 h, calcu-lated using Eqs. (22) and (25) with the treatment factor B72 in Table 4 for PTFE baked at 473 K for 322 h and subsequently exposed to air for 48 h. These estimated source terms can be used as inputs to the purification model of Ref. [14] to predict the time evolution of xenon purity in RELICS.  
+
+> V. SUMMARY
+
+The RELICS experiment requires high liquid-xenon purity to detect low-energy nuclear recoils from reactor-antineutrino CE νNS. Quantifying and suppressing material outgassing is therefore essential to limiting electronegative impurities. In this work, we measured the oxygen-equivalent outgassing rates of detector materials, characterized their temperature dependence, and investigated vacuum baking as a means of mitigating material-related impurity sources in RELICS. Prolonged vacuum baking substantially reduced PTFE out-gassing. Subsequent air exposure weakened this benefit, highlighting the need to minimize exposure during detector assembly. The room-temperature and low-temperature mea-surements were used to estimate detector-level source terms for the Run 7 and Run 9 prototypes. Comparison with the source terms inferred from the purity-evolution model fits showed general agreement for Run 7, while the material-based estimates were higher for Run 9. The same method was applied to the planned RELICS-10 and RELICS-50 de-tectors using the fitted post-baking, air-exposed PTFE rates. These estimates provide material-source inputs for future pu-rity projections under the studied preparation conditions. 
+
+> ACKNOWLEDGMENTS
+
+We are grateful to Prof. Xiaopeng Zhou from Beihang Uni-versity for providing the 37 Ar and 83 mKr sources used for the calibration of the RELICS prototype. We also thank Jiayi Li of the Department of Astronomy at Tsinghua University for assistance with the hardware design. 11 RELICS is supported by grants from National Key R&D program from the Ministry of Science and Technology of China (No. 2021YFA1601600), Natural Science Foun-dation of China (Nos. 12275267, 12521007, 12405129, 12375095, 12250011, 12305121, W2543014), Ministry of Education of China (No. SRICSPYF-ZY2025028), Beijing Natural Science Foundation (Nos. QY23088, QY25008), Guangzhou Municipal Science and Technology Project (No. 2025A04J5409), Zhejiang Provincial Natural Science Foun-dation of China (No. LQKWL26A0501), Pengcheng Pea-cock Program Supporting Research Funding (Class C, No. KQ002778), and the CUHK-Shenzhen University Develop-ment Fund (No. UDF01003491). 
+
+[1] D. Z. Freedman, Coherent neutrino nucleus scattering as a probe of the weak neutral current, Phys. Rev. D 9, 1389–1392 (1974). https://doi.org/10.1103/PhysRevD.9.1389 [2] BC Ca˜ nas, et al., Future perspectives for a weak mixing angle measurement in coherent elastic neutrino nucleus scattering ex-periments, Physics Letters B 784 , 159–162 (2018). [3] Kelly Patton, et al., Neutrino-nucleus coherent scattering as a probe of neutron density distributions, Physical Review C—Nuclear Physics 86 , 024612 (2012). [4] John F Beacom, The diffuse supernova neutrino background, 
+
+Annual Review of Nuclear and Particle Science 60 , 439–462 (2010). [5] A. Drukier, L. Stodolsky, Principles and applica-tions of a neutral-current detector for neutrino physics and astronomy, Phys. Rev. D 30 , 2295–2309 (1984). https://doi.org/10.1103/PhysRevD.30.2295 [6] Pilar Coloma, et al., Curtailing the dark side in non-standard neutrino interactions, Journal of High Energy Physics 2017 ,116 (2017). [7] D. Akimov, et al. (COHERENT Collaboration), Observation of coherent elastic neutrino-nucleus scattering, Science 357 ,1123–1126 (2017). https://doi.org/10.1126/science.aao0990 [8] D. Akimov, et al. (COHERENT Collaboration), First Mea-surement of Coherent Elastic Neutrino-Nucleus Scatter-ing on Argon, Phys. Rev. Lett. 126 , 012002 (2021). https://doi.org/10.1103/PhysRevLett.126.012002 [9] N. Ackermann, et al. (CONUS+ Collaboration), Direct obser-vation of coherent elastic antineutrino–nucleus scattering, Na-ture 643 , 1229–1233 (2025). https://doi.org/10.1038/s41586-025-09322-2 [10] E. Aprile, et al. (XENON Collaboration), First Indication of Solar 8B Neutrinos via Coherent Elastic Neutrino-Nucleus Scattering with XENONnT, Phys. Rev. Lett. 133 , 191002 (2024). https://doi.org/10.1103/PhysRevLett.133.191002 [11] Z. Bo, et al. (PandaX Collaboration), First Indication of So-lar 8B Neutrinos through Coherent Elastic Neutrino-Nucleus Scattering in PandaX-4T, Phys. Rev. Lett. 133 , 191001 (2024). https://doi.org/10.1103/PhysRevLett.133.191001 [12] DS Akerib, et al., Searches for Light Dark Matter and Evidence of Coherent Elastic Neutrino-Nucleus Scattering of Solar Neu-trinos with the LUX-ZEPLIN (LZ) Experiment, arXiv preprint arXiv:2512.08065 (2025). [13] C. Cai, et al., Reactor neutrino liquid xenon coherent elas-tic scattering experiment, Phys. Rev. D 110 , 072011 (2024). https://doi.org/10.1103/PhysRevD.110.072011 [14] J. Yu, et al., Projection of purification performance for the RELICS experiment, arXiv preprint arXiv:2604.12572v2 
+
+(2026). [15] L. Xie, et al., Development of a dual-phase xenon time projec-tion chamber prototype for the RELICS experiment, Eur. Phys. J. C 86 , 348 (2026). [16] B. Duncan, J. Urquhart, and S. Roberts, Review of measure-ment and modelling of permeation and diffusion in polymers, 
+
+NPL Report DEPC MPR 012 , National Physical Laboratory, Teddington, UK (2005). [17] Sergio Giacomo Sammartano, Outgassing rates of PEEK, Kap-ton® and Vespel® polymers, (2020). [18] J. F. O’Hanlon, A User’s Guide to Vacuum Technology , 57-78 (2003). https://doi.org/10.1002/0471467162.ch4 [19] Paolo Chiggiato, Outgassing properties of vacuum materi-als for particle accelerators, arXiv preprint arXiv:2006.07124 
+
+(2020). [20] A. Y. Huang, G. N. Kastanas, L. Kramer, C. E. Soares, and R. R. Mikatarian, Materials outgassing rate decay in vacuum at isothermal conditions, Proc. SPIE 9952 , 995206 (2016). [21] W. J. Koros, J. Wang, and R. M. Felder, Oxygen permeation through FEP Teflon and Kapton polyimide, J. Appl. Polym. Sci. 
+
+26 , 2805–2809 (1981). doi: 10.1002/app.1981.070260832. [22] L. David and S. Etienne, Molecular mobility in para-substituted polyaryls. 1. Sub-Tg relaxation phenomena in poly(aryl ether ether ketone), Macromolecules 25 , 4302–4308 (1992). [23] A. Leonardi, E. Dantras, J. Dandurand, and C. Lacabanne, Di-electric relaxations in PEEK by combined dynamic dielectric spectroscopy and thermally stimulated current, J. Therm. Anal. Calorim. 111 , 807–814 (2013). [24] R. Grinham and A. Chew, A review of outgassing and meth-ods for its reduction, Appl. Sci. Converg. Technol. 26 , 95–109 (2017). [25] NASA Small Spacecraft Systems Virtual Institute, Bake Out, SSRI Knowledge Base, Integration and Test. [26] S. G. Sammartano, I. Wevers, G. Bregliozzi, and P. Chiggiato, Outgassing rates of PEEK, Kapton ® and Vespel ® foils, CERN-ACC-NOTE-2020-0039 (2020).

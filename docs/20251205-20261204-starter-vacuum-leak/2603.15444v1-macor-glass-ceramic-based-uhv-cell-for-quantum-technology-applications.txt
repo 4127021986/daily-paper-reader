@@ -1,0 +1,632 @@
+MACOR glass-ceramic based UHV cell for quantum technology applications
+MACOR glass-ceramic based UHV cell for quantum technology applications
+M. Proske,1 S. Boles-Herresthal,1 D. Latorre-Bastidas,1 I. Varma,1 R. Skanda,1 O. Hellmig,2 K. Sengstock,2 A.
+Wenzlawski,1 and P. Windpassinger1
+1)Institute of Physics, Johannes Gutenberg University Mainz, D-55122, Germany
+2)Institute for Quantum Physics, Universität Hamburg, D-20148, Germany
+(*Electronic mail: mproske@uni-mainz.de)
+(Dated: 17 March 2026)
+Compact, customizable, non-magnetic vacuum systems are a key requirement for many ﬁeld applications of quantum
+technology based on cold atoms. We report on the development and construction of a compact, low-cost ultra-high
+vacuum compatible cell using the glass-ceramic MACOR. The cell offers a CF ﬂange connection to commercial vacuum
+technology, as well as high numerical aperture viewports for precision optical measurements. The presented technology
+shows stable vacuum pressures of < 1 · 10−10 mbar for more than a year since the implementation into the vacuum
+system of a quantum gas experiment, further proving suitability for general quantum technology applications.
+Precise manipulation of long-lived atomic states, void of
+any external or thermal perturbation, is a key requirement
+for most modern quantum technology applications1–5. While
+laser cooling can already minimize the effects of thermal de-
+phasing and decoherence, any further environmental factors
+are usually dealt with by placing the experimental subject
+under ultra-high vacuum conditions. These vacuum systems
+usually consist of metal-based chambers (made from e.g. ti-
+tanium, aluminium or stainless steel), where glass windows
+are used as viewports. While this arguably being one of the
+cheaper options, the bulky nature of metal to metal connec-
+tions limits the optical access, especially in applications like
+optical tweezers and microscopy, where the numerical aper-
+ture of optical systems needs to be as high as possible to
+achieve sub-µm precision6. Additionally, the magnitude of
+parasitic eddy currents on the steel surface is often hard to pre-
+dict and rather complicated to completely eliminate. The de-
+velopment of UHV-suitable bonding methods between glass
+and metal made solutions to these problems commercially
+available7–9 by employing pure glass cells as the main scien-
+tiﬁc vacuum chamber. These chambers excel in the aforemen-
+tioned parameters, while also contributing to minimizing the
+SWaP-budget (size, weight and power consumption), which is
+the main design driver in most modern quantum applications.
+While being the optimal solution for most experiments with
+cold atoms, the downsides to this vacuum technology are the
+limited availability, the rather high price tag, especially when
+custom geometries are involved, and technical challenges in
+achieving a double sided AR-coating in- and outside of the
+vacuum system. Other commercial material platforms, such
+as ceramic-based technologies10–12, are available in industrial
+UHV contexts but are in general not tailored towards ﬂexi-
+ble laboratory-scale realizations of customizable science cells.
+Furthermore, such technologies are typically focused either on
+the realization of ceramic-metal interfaces or on permanently
+sealed vacuum assemblies, and do not include the integra-
+tion of optical viewports required for quantum applications.
+Consequently, several recent academic approaches have ex-
+plored alternative materials and fabrication strategies for com-
+pact UHV chambers. Notable examples include brazing sap-
+phire or fused-silica windows into titanium frames13,14, addi-
+tively manufactured metal vacuum chambers15, and ceramic-
+based systems such as sintered alumina chambers with bonded
+windows16.
+While these approaches demonstrate excellent
+vacuum performance or increased geometric ﬂexibility, they
+generally require specialized fabrication infrastructure and, in
+some cases, extensive post-processing to achieve UHV com-
+patibility.
+In contrast, the present work focuses on a low-cost, eas-
+ily machinable glass-ceramic body with adhesive-based bond-
+ing techniques, enabling customizable UHV-compatible sci-
+ence cell manufacturing while minimizing fabrication com-
+plexity. As a material of choice we choose the glass ceramic
+MACOR17, which is relatively low-cost, easy to machine and
+lightweight.
+Due to its great machinability, MACOR can
+be processed using standard CNC equipment commonly em-
+ployed for metals, which substantially reduces fabrication ef-
+fort. Its intrinsic properties of being non-magnetic and electri-
+cally isolating reduces interactions with external electric and
+magnetic ﬁelds to a minimum. To be able to realize a complete
+UHV-system we developed procedures to connect and seal
+the MACOR-chamber to a conventional metal-based ﬂange,
+as well as, sealing UV fused silica windows to the chamber.
+Suitablility of the technology is proven by building a UHV
+cell (science cell) out of MACOR and connecting it to an ex-
+isting ultra-high vacuum system of an experiment to study
+cold Dysprosium atoms18. Here the pressure of the system
+over a time of more than one year was kept constant, and
+cold atoms could be optically transported into the chamber.
+Finally, we present an outlook how this technology can con-
+tribute to the growing endeavors towards more mobile, trans-
+portable and compact applications in quantum sensing and
+space applications19–23 substituting MACOR with a different,
+heat-resistant ultra-stable glass ceramic, ZERODUR.
+To be able to connect commercial devices such as pumps,
+gauges or even metal based parts of an already existing vac-
+uum system to the science chamber, a hermetic ﬂange connec-
+tion between the glass-ceramic chamber and metal based com-
+ponents is required. As glass ceramics are too brittle to apply
+sufﬁcient force to deform a copper gasket to a degree where
+the connection becomes UHV tight, like in CF-type ﬂanges,
+an alternative sealing method had to be found that strongly
+reduces or removes mechanical stress from the sealing con-
+nection. One of these approaches, most commonly found to
+arXiv:2603.15444v1  [quant-ph]  16 Mar 2026
+
+
+MACOR glass-ceramic based UHV cell for quantum technology applications
+2
+seal brittle materials like optical glasses to metallic viewports,
+involves Indium sealing rings deformed in between two ﬂat
+surfaces24. This approach requires great surface cleanliness
+as well as ﬂatness, the latter being a property hard to ob-
+tain using glass-ceramics, unless expensive polishing of the
+ﬂange surfaces is performed. Additionally, a deep understand-
+ing of the maximum clamping forces in dependency of the
+material thicknesses and properties is required to avoid irre-
+versible damage to the vacuum components. Alternative join-
+ing techniques, such as active brazing, offer high mechanical
+strength and bakeability, but typically require high process-
+ing temperatures, vacuum furnaces and careful material se-
+lection, which can limit compatibility with machinable glass
+ceramics and increase fabrication complexity. We developed
+a conical ﬂange design in which we can establish an adhesive
+based connection between a glass-ceramic and metal that is
+not reliant on the material surfaces touching under signiﬁcant
+amounts of mechanical stress. The schematic of the design is
+laid out in ﬁgure 1. It consists of two conical mating parts with
+a slightly different opening angle on both sides of the to be
+connected parts. The difference leads to a gap between both
+materials, that can be ﬁlled with an adhesive to form a me-
+chanically stable and hermetic sealing connection. A reduc-
+ing angle of the glass-ceramic part was chosen to maximize
+the wall thickness around the adapter to chamber intersection,
+while also contributing to the SWaP-budget by continuously
+reducing the wall thickness over the length of the adapter. In
+the depicted case, the conical parts’ overlap amounted to 2/3
+compared to the respective conical parts’ total length, which
+made the gap easily accessible with a 1 mm diameter syringe
+for adhesive application. For the ﬂange dimension we chose
+DNCF40, as this can be seen as the commercial standard for
+most medium sized vacuum systems, and it also suited our
+available vacuum equipment. In general, the presented di-
+mensions can be arbitrarily scaled to suit the experimental
+requirements. The lengths shown in the schematic are the ex-
+act proportions used for the construction of the science cell,
+while for the test chamber, shown in ﬁgure 2a, the metallic
+ﬂange extrusion and the chamber were scaled down to reduce
+material cost. The reduced clear aperture of the ﬂange was
+chosen to match the optical dipole trap beam geometry. In
+general, however, the dimensions can be scaled to fully uti-
+lize the maximum CF40 opening if required. For the ﬂange
+materials, Titanium was selected as the metal part, while MA-
+COR was the material of choice for the glass-ceramic counter-
+part. The difference in the coefﬁcients of thermal expansion
+(CTE) of these two materials results in a maximum mismatch
+of only 2 · 10−7 K−1 between 20 ◦C and 150 ◦C17,25, reduc-
+ing the amount of stress around the circular touching area of
+both materials in case of external temperature changes (ﬂuc-
+tuations, baking, etc.). To test this connection concept a MA-
+COR test chamber was constructed (see also ﬁgure 2a) and
+inserted into a Titanium ﬂange utilizing the conical extrusion
+from the cell body. The adhesive gap between ﬂange and cell
+is clearly visible and a singular window is placed onto the re-
+cess of the chamber.
+The aim of the presented glass-ceramic to metal sealing
+technology is to reduce mechanical stress in between these
+d
+Science Cell
+Adhesive
+    Gap
+18.00
+28.10
+5.0
+88.0
+30.00
+34.00
+20.00
+24.00
+ CF40
+Flange
+FIG. 1. Technical drawing of the metal ﬂange to MACOR chamber
+connection. The wall thickness of the metal part was chosen to be
+2.5 mm, while the glass ceramic conical extrusion has a minimum
+wall thickness of 4 mm.
+(a)
+(b)
+FIG. 2. (a) Photograph of the glass-ceramic to metal ﬂange technol-
+ogy. The lower part shows the metallic CF40 ﬂange adapter with a
+conical mounting tube. The test cell (25 × 25 × 20 mm) made out
+of MACOR glass-ceramic can be easily inserted, after which an
+adhesive-based sealing of the conical mating, as well as the opti-
+cal viewport, is established. (b) Photograph of the test chamber after
+the ﬁnished adhesive-based sealing procedure, here performed using
+Epotek 353ND.
+materials as much as possible, while maintaining high con-
+trol and reproducibility in the adhesives’ spread. With the
+same motivation the glass-ceramic to window sealing was de-
+veloped, as depicted in ﬁgure 3. Here, a circular window is
+placed into a recess of the MACOR chamber body covering
+the clear aperture into the chamber. The diameter of the re-
+cess is chosen slightly larger than the window’s diameter, re-
+sulting in the depicted gap forming around the window that
+
+
+MACOR glass-ceramic based UHV cell for quantum technology applications
+3
+FIG. 3. Technical drawing of the glass window to MACOR chamber
+connection for a 1" window. The diameter of the chamber recess and
+window are chosen such, that the clear aperture is fully covered and
+the depicted gap is formed. The thickness of the window (3.175 mm)
+is slightly larger than the chamber recess depth (3.0 mm) to prevent
+adhesive from spilling onto the window surface during the applica-
+tion process.
+can be ﬁlled with adhesive. This approach was preferred over
+placing a window onto a ﬂat surface already covered in adhe-
+sive, as it again yields more reproducible results concerning
+adhesive spread, especially in geometries with multiple win-
+dows. The underlying concept with this method is the utiliza-
+tion of thermal expansion of the adhesive in the curing pro-
+cess, spreading into the window and glass-ceramics interface
+homogeneously, removing trapped gas on the way. For the
+window material UV fused silica was selected as its compara-
+ble low CTE reduces mechanical stress in applications where
+high power lasers are used.
+The foremost criteria for the selection of adhesives was to
+minimize the outgassing rate, measured by the total mass loss
+(TML) after being exposed to 200 ˇrC for 24 hours in vac-
+uum. This ensures long-term stability and longevity of the
+vacuum sealing. Moreover, a suitable viscosity range had to
+be found, which allows the adhesive to spread between the
+chamber to window interface, but prevents leaking of exces-
+sive amounts of adhesive into the chamber, which could lead
+to the obstruction of the optical aperture due to surface co-
+hesion between adhesive and window. The most promising
+candidates selected for further testing were 353ND, 377 and
+H77S, which are well-established UHV adhesives in industry
+and technology, distributed by Epoxy Technology with their
+relevant properties displayed in table I.
+To test the aforementioned adhesive spreading properties,
+several windows were placed onto aluminium optical view-
+ports with unpolished surfaces. This allows for microscopic
+slits to form at the contact area of window and aluminum sur-
+face, the same as would be expected when substituting the
+aluminum with a porous glass-ceramic. During the adhesive
+curing process, thermal expansion pushes the adhesive into
+these slits, slowly diffusing towards the viewport’s aperture.
+The three adhesives were prepared in accordance with their
+respective datasheets26–28, and then applied into the adhesive
+gap with a syringe and cured. The result of this process for the
+three test adhesives is depicted in ﬁgure 4. The signiﬁcantly
+lower viscoscity of 377 allowed a substantial amount of adhe-
+sive to leak into the window-aluminium interface and accumu-
+late around the clear aperture, potentially reducing the optical
+access in experimental applications. By this 377 was ruled out
+TABLE I. Overview of important properties of the adhesives to be
+tested26–28.
+Adhesive
+ET 353ND
+ET H77S
+ET 377
+Viscosity [cP]
+3,000–5,000
+950–1,500
+150–300
+Weight loss @ 200 ◦C [%]
+0.22
+<0.05
+0.06
+as a potential candidate for our application. For the metal to
+glass-ceramic sealing no inﬂuence of potential adhesive leaks
+on the vacuum or optical performance is expected due to the
+chosen geometry. In subsequent test chamber sealings (see
+also ﬁgure 2b) no leakages around the circular touching area
+of metal and glass-ceramic could be observed.
+353ND
+H77S
+377
+FIG. 4. Photographs of the aluminium viewports including a window
+after curing of the stated adhesives. 377 shows an increased leakage
+of adhesive into the viewport, indicated by the ring formation around
+the clear aperture.
+With the Epotek 353ND and H77S conﬁrmed as potential
+candidates for the UHV sealing procedure, we constructed
+MACOR test chambers featuring one optical viewport and a
+ﬂange connection, depicted in ﬁgure 2a. The conical metallic
+ﬂange was CNC-machined out of a solid Titanium piece, with
+all dimensions scaled by a constant factor to maintain the rel-
+ative proportions depicted in ﬁgure 1. Prior to application, the
+adhesives were ﬁrst mixed according to their datasheets and
+then transitioned into test tubes and degassed using an ultra-
+sonic bath for 5 minutes. Special care was taken to not degas
+for extended times, since it was found to initiate the curing
+process after around 20 minutes in the ultrasonic bath. Fol-
+lowing the degassing, the adhesives were ﬁlled into syringes
+and applied to the respective adhesive gaps of metal to glass-
+ceramic and glass-ceramic to window connections. The seal-
+ings were precured at room temperature for two days to start
+the gelling of the adhesive. Afterwards, the test chambers
+were placed into an oven and cured at 80 ◦C, with a heating
+rate of 0.25
+◦C
+min, followed by 8 h at 80 ◦C, and a subsequent
+cooling with the same rate. This approach is recommended
+by the manufacturer for curing at lower temperatures. The
+deviation from the faster curing process of 1 h at 150 ◦C was
+chosen, due to the windows being more prone to break after
+the fast curing process, when external force was applied. This
+indicates that more mechanical stress was induced during the
+heating and subsequent cooling process.
+Using this procedure, two test chambers were assembled
+(see also ﬁgure 2b for the case of 353ND), employing Epotek
+353ND and H77S adhesives as sealants, respectively. As a
+preliminary test for UHV suitability, both chambers under-
+went a helium leak test. To that end an Agilent G8610B He-
+
+
+MACOR glass-ceramic based UHV cell for quantum technology applications
+4
+TABLE II. Base pressures achieved for different test chambers, as
+well as a reference blind ﬂange measurement. All measurements
+were taken after around 14 days of pumping time. The blind ﬂange
+conﬁguration was baked out at 200 ◦C to initially clean the vacuum
+system of undesired gas loads. While the adhesive-based vacuum
+chambers were only baked out at 60 ◦C.
+Base vacuum pressure after bakeout
+Blind ﬂange
+(3.0±1.0)×10−10 mbar
+Test chamber ET 353ND
+(4.3±1.3)×10−10 mbar
+Test chamber ET H77S
+(4.7±1.4)×10−10 mbar
+Science cell ET 353ND
+(4.1±1.4)×10−10 mbar
+lium leakage seeker with a minimal detectable leakage rate of
+QL = 10−11mbar · l
+s was used. Both chambers were attached
+to the Helium leakage seeker via a standard CF40 ﬂange con-
+nection using Copper sealing gaskets. After generously ap-
+plying Helium onto the test chambers with a pressure nozzle
+for extended periods, we could not detect any leakages, result-
+ing in a lower limit leakage rate of QL < 10−11mbar· l
+s. After
+qualifying both chambers as sufﬁciently hermetic for UHV
+applications, they were successively integrated into a vacuum
+system, consisting of an 300 l
+s turbomolecular pump and a 10 l
+s
+ion getter pump. In table II, the ﬁnal pressures are noted,
+with all measurements taken using a Pfeiffer IKR 270 vac-
+uum gauge after roughly 14 days bake-out at 60 ◦C. The bake-
+out temperature was kept below the adhesive curing tempera-
+ture to avoid inducing additional mechanical stress. We found
+that both chamber sealing procedures produced a UHV suit-
+able sealing of the chambers, with similiar base pressures as a
+previous reference measurement, where the chamber was re-
+placed with a standard CF40 blind ﬂange. It should be noted,
+that the blind ﬂange reference measurement was taken after
+a higher bakeout temperature of 200 ◦C to clean the vacuum
+system of undesirable gas loads before investigating the adhe-
+sive sealings. Though the previous tests qualiﬁed both adhe-
+sives for a further use, we ultimately selected Epotek 353ND
+as the adhesive of choice for the construction of the glass-
+ceramic science cell due to its greater availability at the time
+of testing.
+To demonstrate scalability and suitability for arbitrary ex-
+perimental platforms, we designed and constructed a MACOR
+science cell depicted in ﬁgure 5, featuring nine optical view-
+ports of various sizes, which will be implemented into a cold
+atom experiment operating with Dysprosium atoms29,30. The
+cell features two 40.0 mm viewports for high numerical aper-
+ture applications, as well as three 20.0 mm and four 13.6 mm
+viewports for atom transport, absorption/ﬂuorescence imag-
+ing and state preparation. After cleaning the chamber body in
+an ultrasonic bath, all windows were glued to the science cell
+successively according to the aforementioned procedure, after
+which the ﬂange connection sealing was established. Subse-
+quently, the chamber was cleaned by ﬂushing it with isopropyl
+alcohol. Special care was taken to not leave any large drops
+of the cleaning liquid, as well as not to use harsh chemicals
+such as acetone. The cleaned science cell was then mounted
+92mm
+40mm
+62mm
+FIG. 5. Picture of the MACOR science cell. Its full dimensions
+are denoted in the ﬁgure, featuring a 62x62x40 mm octagonal cell
+body and a 30 mm conical ﬂange adapter. The nine optical window
+recesses are designed to hold commercial 0.75", 1" and 2" windows.
+onto the Helium leakage seeker, which again showed a lower
+limit leakage rate of QL < 10−11mbar · l
+s. After the veriﬁca-
+tion of its Helium hermeticity, the science cell was ﬁrst at-
+tached to the test vacuum system, with which a base pressure
+of 4.1±1.4·10−10 mbar was observed. This agrees very well
+with the prior test chamber measurements, qualifying the sci-
+ence cell for the ﬁnal integration into the Dysprosium experi-
+ment’s vacuum system. Figure 6 shows the cell after integra-
+tion connected to a stainless steel DNCF40 5-way cross. The
+5-way cross allows for the connection of a UHV-valve to sep-
+arate the science cell system from the main chamber and an
+angle valve for separate pre-pumping before the cell is baked
+at 60 ◦C for two weeks. Additionally, a SAES Getters NEX-
+Torr Z100 combination pump was connected to the system
+increasing the pumping speed to 150 l/s (H2). After getter ac-
+tivation and bake-out a ﬁnal pressure of 8.9±1.0·10−11 mbar
+could be measured with a Pfeiffer IKR 270 vacuum gauge
+attached to the 5-way cross. This gauge had to be removed
+later on, due to its strong magnetic ﬁeld inﬂuencing the highly
+magnetic Dysprosium atoms. Nevertheless, the ion pump con-
+troller of the NEXTorr Z100 consistently displayed a pressure
+of ≤1·10−10 mbar measured via the ion pump supply current,
+which has not changed as of publishing this report (over a time
+period of 23 months). In this time, Dysprosium atoms could
+be transported from the MOT chamber into the science cell
+over a distance of 41 cm utilizing a focus shifted optical dipole
+trap with transport efﬁciencies exceeding 60%. The transport
+mechanism is detailed in30. As of today, no degradation of
+experimental performance indicative of increased background
+scattering collisions has been observed following the installa-
+tion of the science cell, further indicating similar vacuum per-
+formance to established steel chambers. This emphasizes the
+maturity of the technology as an alternative to conventional
+science cell systems.
+In summary, we presented a new approach for ultra-high
+vacuum sealing of CF-based metal ﬂanges, as well as optical
+viewports to a custom-geometry MACOR glass-ceramic sci-
+ence cell utilizing adhesive-based bonding. Competitive leak-
+age rates and base pressures, when compared to conventional
+
+
+MACOR glass-ceramic based UHV cell for quantum technology applications
+5
+FIG. 6. Photograph of the MACOR science cell mounted in the ex-
+perimental system. After an initial bake-out at 60 ◦C for two weeks,
+the lower limit of the vacuum sensor of ≤1·10−10 mbar was reached.
+vacuum technology, were achieved. The technology enables
+the reliable construction of glass-ceramic vacuum chambers
+for various applications, such as magneto-optical trapping or
+optical dipole trapping of atomic ensembles. The robustness
+of the sealing method was demonstrated by integration of a
+multiple viewport custom-geometry scientiﬁc chamber into an
+existing cold atom experiment and optical transport of atoms
+into it. With a stable base pressure maintained for more than a
+year, the longevity of the technology was demonstrated, indi-
+cating its suitability as a reliable long-term solution for scien-
+tiﬁc vacuum chambers. Additionally, the possibility of using
+commercial optical windows as viewports, offers great ﬂexi-
+bility for customized window coatings, enhancing the range
+of experimental applications. The possibility of arbitrarily se-
+lecting cell geometry, window coating and sizes, as well as
+ﬂange dimensions serves as a proof of the high grade of ﬂexi-
+bility in the presented technology, making it a serious alterna-
+tive to established science cell technology.
+The technology and techniques demonstrated in this paper
+are not limited to the materials of the presented science cell.
+They are also expected to be compatible with various ceramic,
+glass or glass-ceramic materials, such as Zerodur or Alumina
+(Al2O3), potentially broadening the range of materials suit-
+able for specialized applications. Consequently, the next step
+is to apply the presented technology to a vacuum chamber,
+where both the chamber body and optical windows are made
+of ZERODUR, a glass-ceramic with low helium permeability
+and a negligible CTE31, thereby providing resilience against
+temperature gradients over large ranges, a property advanta-
+geous for quantum sensing in space applications21,32,33.
+This work is supported by the German Space Agency
+DLR with funds provided by the Federal Ministry for eco-
+nomic affairs and energy (BMWE) under grant numbers DLR
+50WP1433, 50WP2103 and 50WM2266B. We acknowledge
+ﬁnancial support by the Deutsche Forschungsgemeinschaft
+(DFG, German Research Foundation) Project-ID 429529648–
+TRR 306 QuCoLiMa ("Quantum Cooperativity of Light and
+Matter") and the Quanten-Initiative Rheinland-Pfalz (QUIP,
+Quantum-Initiative Rhineland-Palatinate).
+AUTHOR DECLARATIONS
+Conﬂict of Interest
+The authors have no conﬂicts to disclose.
+Author Contributions
+M.P. selected the materials, prepared the design of test
+chamber/science cell and contributed to the vacuum tests,
+science cell implementation and paper preparation; S.B.
+conceptualized the ﬂange and window sealing technology,
+led the vacuum cell assembly and testing, and supplied the
+initial paper draft; D.L.B. contributed to the vacuum tests
+and revising the paper; I.V. and R.S. contributed to the
+experimental implementation and testing of the science cell;
+O.H and K.S acquired funding, supported development and
+supervised design concepts in the early experimental phase;
+A.W. and P.W. acquired funding, supervised the experimental
+work and revised the manuscript.
+DATA AVAILABILITY STATEMENT
+The data that support the ﬁndings of this study are available
+from the corresponding author upon reasonable request.
+REFERENCES
+1W. P. Schleich, K. S. Ranade, C. Anton, M. Arndt, M. Aspelmeyer,
+M. Bayer, G. Berg, T. Calarco, H. Fuchs, E. Giacobino, M. Grassl,
+P. Hänggi, W. M. Heckl, I.-V. Hertel, S. Huelga, F. Jelezko, B. Keimer,
+J. P. Kotthaus, G. Leuchs, N. Lütkenhaus, U. Maurer, T. Pfau, M. B. Ple-
+nio, E. M. Rasel, O. Renn, C. Silberhorn, J. Schiedmayer, D. Schmitt-
+Landsiedel, K. Schönhammer, A. Ustinov, P. Walther, H. Weinfurter,
+E. Welzl, R. Wiesendanger, S. Wolf, A. Zeilinger, and P. Zoller, “Quan-
+tum technology: from research to application,” Applied Physics B 122, 130
+(2016).
+2R. Kaltenbaek, A. Acin, L. Bacsardi, P. Bianco, P. Bouyer, E. Diamanti,
+C. Marquardt, Y. Omar, V. Pruneri, E. Rasel, B. Sang, S. Seidel, H. Ulbricht,
+R. Ursin, P. Villoresi, M. van den Bossche, W. von Klitzing, H. Zbinden,
+M. Paternostro, and A. Bassi, “Quantum technologies in space,” Experi-
+mental Astronomy 51, 1677–1694 (2021).
+3L. Amico, D. Anderson, M. Boshier, J.-P. Brantut, L.-C. Kwek, A. Min-
+guzzi,
+and W. von Klitzing, “Colloquium: Atomtronic circuits: From
+
+
+MACOR glass-ceramic based UHV cell for quantum technology applications
+6
+many-body physics to quantum technologies,” Rev. Mod. Phys. 94, 041001
+(2022).
+4J. L. O’Brien, A. Furusawa, and J. Vuˇckovi´c, “Photonic quantum technolo-
+gies,” Nature Photonics 3, 687–695 (2009).
+5G. Kurizki, P. Bertet, Y. Kubo, K. Mølmer, D. Petrosyan, P. Rabl,
+and J. Schmiedmayer, “Quantum technologies with hybrid systems,” Pro-
+ceedings of the National Academy of Sciences 112, 3866–3873 (2015),
+https://www.pnas.org/doi/pdf/10.1073/pnas.1419326112.
+6G. Pesce, P. H. Jones, O. M. Maragò, and G. Volpe, “Optical tweezers:
+theory and practice,” The European Physical Journal Plus 135, 949 (2020).
+7Inﬂeqtion, Inc., (2025), 3030 Sterling Circle, Boulder, CO 80301, USA;
+https://www.infleqtion.com/.
+8Japan Cell Co., Ltd.,
+(2025), machida Technopark, 2-2-5-11, Oyama-
+gaoka, Machida-shi, Tokyo 194-0215, Japan; https://www.jpcell.co.
+jp/en/.
+9Precision Glassblowing, (2025), 14775 E. Hinsdale Ave., Centennial, CO
+80112, USA; https://precisionglassblowing.com/.
+10Kyocera, (2026), 6 Takeda Tobadono-cho, Fushmi-ku, Kyoto, Japan 612-
+8501; https://global.kyocera.com/.
+11Umicore, (2026), broekstraat 31, 1000 Brussel, Belgium; https://www.
+umicore-ceramics.com/.
+12MDC Precision, (2026), 30962 Satana Street, Hayward, California 94544,
+USA; https://www.mdcprecision.com/.
+13B. J. Little, G. W. Hoth, J. Christensen, C. Walker, D. J. De Smet, G. W.
+Biedermann, J. Lee, and P. D. D. Schwindt, “A passively pumped vacuum
+package sustaining cold atoms for more than 200 days,” AVS Quantum Sci-
+ence 3, 035001 (2021).
+14J. Lee, R. Ding, J. Christensen, R. R. Rosenthal, A. Ison, D. P. Gillund,
+D. Bossert, K. H. Fuerschbach, W. Kindel, P. S. Finnegan, J. R. Wendt,
+M. Gehl, A. Kodigala, H. McGuinness, C. A. Walker, S. A. Kemme,
+A. Lentine, G. Biedermann,
+and P. D. D. Schwindt, “A compact cold-
+atom interferometer with a high data-rate grating magneto-optical trap and
+a photonic-integrated-circuit-compatible laser system,” Nature Communi-
+cations 13, 5131 (2022).
+15N. Cooper, L. Coles, S. Everton, I. Maskery, R. Campion, S. Madkhaly,
+C. Morley, J. O’Shea, W. Evans, R. Saint, P. Krüger, F. Oruˇcevi´c, C. Tuck,
+R. Wildman, T. Fromhold, and L. Hackermüller, “Additively manufactured
+ultra-high vacuum chamber for portable quantum technologies,” Additive
+Manufacturing 40, 101898 (2021).
+16O. S. Burrow, P. F. Osborn, E. Boughton, F. Mirando, D. P. Burt, P. F. Grif-
+ﬁn, A. S. Arnold, and E. Riis, “Stand-alone vacuum cell for compact ultra-
+cold quantum technologies,” Applied Physics Letters 119, 124002 (2021).
+17Corning Inc., “Macor˝o machinable glass ceramic for industrial applica-
+tions,”
+(2025), one Riverfront Plaza, New York, 14831, USA; https:
+//www.corning.com/.
+18F. Mühlbauer, N. Petersen, C. Baumgärtner, L. Maske,
+and P. Wind-
+passinger, “Systematic optimization of laser cooling of dysprosium,” Ap-
+plied Physics B 124, 120 (2018).
+19D. Becker, M. D. Lachmann, S. T. Seidel, H. Ahlers, A. N. Dinkelaker,
+J. Grosse, O. Hellmig, H. Müntinga, V. Schkolnik, T. Wendrich, A. Wen-
+zlawski, B. Weps, R. Corgier, T. Franz, N. Gaaloul, W. Herr, D. Lüdtke,
+M. Popp, S. Amri, H. Duncker, M. Erbe, A. Kohfeldt, A. Kubelka-Lange,
+C. Braxmaier, E. Charron, W. Ertmer, M. Krutzik, C. Lämmerzahl, A. Pe-
+ters, W. P. Schleich, K. Sengstock, R. Walser, A. Wicht, P. Windpassinger,
+and E. M. Rasel, “Space-borne bose–einstein condensation for precision
+interferometry,” Nature 562, 391–395 (2018).
+20J. Grotti, S. Koller, S. Vogt, S. Häfner, U. Sterr, C. Lisdat, H. Denker,
+C. Voigt, L. Timmen, A. Rolland, F. N. Baynes, H. S. Margolis, M. Zam-
+paolo, P. Thoumany, M. Pizzocaro, B. Rauf, F. Bregolin, A. Tampellini,
+P. Barbieri, M. Zucco, G. A. Costanzo, C. Clivati, F. Levi, and D. Calonico,
+“Geodesy and metrology with a transportable optical clock,” Nature Physics
+14, 437–441 (2018).
+21K. Frye, S. Abend, W. Bartosch, A. Bawamia, D. Becker, H. Blume,
+C. Braxmaier, S.-W. Chiow, M. A. Efremov, W. Ertmer, P. Fierlinger,
+T. Franz, N. Gaaloul, J. Grosse, C. Grzeschik, O. Hellmig, V. A. Henderson,
+W. Herr, U. Israelsson, J. Kohel, M. Krutzik, C. Kürbis, C. Lämmerzahl,
+M. List, D. Lüdtke, N. Lundblad, J. P. Marburger, M. Meister, M. Mihm,
+H. Müller, H. Müntinga, A. M. Nepal, T. Oberschulte, A. Papakonstanti-
+nou, J. Perovsek, A. Peters, A. Prat, E. M. Rasel, A. Roura, M. Sbros-
+cia, W. P. Schleich, C. Schubert, S. T. Seidel, J. Sommer, C. Spindeldreier,
+D. Stamper-Kurn, B. K. Stuhl, M. Warner, T. Wendrich, A. Wenzlawski,
+A. Wicht, P. Windpassinger, N. Yu, and L. Wörner, “The bose-einstein con-
+densate and cold atom laboratory,” EPJ Quantum Technology 8, 1 (2021).
+22Z. Qiao, P. Yuan, Y. Zhou, B. Wu, and Q. Lin, “Marine absolute gravimetric
+survey based on atomic gravimeter,” Journal of Physics: Conference Series
+2651, 012160 (2023).
+23S. Deng, W. Ren, J. Xiang, J. Zhao, L. Li, D. Zhang, J. Wan, Y. Meng,
+X. Jiang, T. Li, L. Liu, and D. Lü, “Physics package based on intracavity
+laser cooling 87rb atoms for space cold atom microwave clock,” Chinese
+Physics B 33, 070602 (2024).
+24H. Saeki, J. Ikeda, and H. Ishimaru, “Optical window sealed with indium
+for ultrahigh vacuum,” Vacuum 39, 563–564 (1989).
+25P. Hidnert, “Thermal expansion of titanium,” Journal of Research of the
+National Bureau of Standards 30, 101–105 (1943).
+26Epoxy Technology, “EPO-TEK˝o 353ND, Technical Data Sheet,” (2023).
+27Epoxy Technology, “EPO-TEK˝o H77S, Technical Data Sheet,” (2023).
+28Epoxy Technology, “EPO-TEK˝o 377, Technical Data Sheet,” (2023).
+29N. S. Baßler, I. Varma, M. Proske, P. Windpassinger, K. P. Schmidt, and
+C. Genes, “Cooperative effects in dense cold atomic gases including mag-
+netic dipole interactions,” Phys. Rev. Res. 6, 023147 (2024).
+30N. S. Baßler, I. Varma, M. Proske, P. Windpassinger, K. P. Schmidt, and
+C. Genes, “Cooperative effects in dense cold atomic gases including mag-
+netic dipole interactions,” Phys. Rev. Res. 6, 023147 (2024).
+31SCHOTT
+AG,
+“Zerodur˝o
+glass
+ceramic
+technical
+data
+sheet,”
+https://www.schott.com/en-us/products/zerodur-p1000269/
+technical-details
+(2025), hattenbergstrasse 10,
+Mainz,
+55122,
+Germany.
+32J. Krieg, A. Carré, T. Döhring, P. Hartmann, T. Hull, R. Jedamzik, and
+T. Westerhoff, “The past decade of ZERODUR glass-ceramics in space
+applications,” in Space Telescopes and Instrumentation 2022: Optical,
+Infrared, and Millimeter Wave, Society of Photo-Optical Instrumentation
+Engineers (SPIE) Conference Series, Vol. 12180, edited by L. E. Coyle,
+S. Matsuura, and M. D. Perrin (2022) p. 121805N.
+33H. Duncker, O. Hellmig, A. Wenzlawski, A. Grote, A. J. Raﬁpoor,
+M. Raﬁpoor, K. Sengstock, and P. Windpassinger, “Ultrastable, zerodur-
+based optical benches for quantum gas experiments,” Appl. Opt. 53, 4468–
+4474 (2014).

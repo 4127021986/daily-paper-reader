@@ -1,0 +1,135 @@
+Title: Electric Field Optimization of High-Voltage Vacuum Feedthroughs
+
+URL Source: https://arxiv.org/pdf/2606.10232v2
+
+Published Time: Fri, 24 Jul 2026 00:25:26 GMT
+
+Number of Pages: 9
+
+Markdown Content:
+Prepared for submission to JINST 
+
+# Electric Field Optimization of High-Voltage Vacuum Feedthroughs 
+
+Lin Si, 𝑎, 1 Evan Angelico, 𝑎, 2 and Giorgio Gratta 𝑎 
+
+> 𝑎
+
+Department of Physics, Stanford University, Stanford, California 94305, USA 
+
+E-mail: linsi@stanford.edu 
+
+Abstract: We report on the optimization of high voltage vacuum feedthroughs meant to minimize the electric field on the vacuum side of the device. We find that commercial feedthroughs generally have center conductor diameters which are too small, resulting in unnecessarily large fields. We study the problem with analytical calculations and finite element analysis, and present a simple, optimized retrofit for the commercial feedthroughs studied here, without compromising their out-gassing properties. This work is important for applications whereby the “vacuum side” of the feedthrough is, in fact, filled with a dielectric which may not have the voltage rigidity of vacuum. Keywords: Detector modelling and simulations II (electric fields, charge transport, multiplication and induction, pulse formation, electron emission, etc); Voltage distributions; Detector design and construction technologies and materials; Noble liquid detectors (scintillation, ionization, double-phase) ArXiv ePrint: 2606.10232 
+
+> 1Corresponding author.
+> 2Now at TAE Technologies, Foothill Ranch, California. arXiv:2606.10232v2 [physics.ins-det] 22 Jul 2026
+
+Contents 
+
+1 Introduction 12 Electric field optimization 2
+
+2.1 Finite-element model 32.2 Optimum center conductor radius 3
+
+3 Sleeve retrofit 54 Conclusion 6
+
+1 Introduction 
+
+High-voltage (HV) vacuum feedthroughs are commercially produced and are designed for hermetic-ity and integrity of the brazed ceramic–metal joint, low outgassing, and the ability to operate over a broad range of temperatures [1, 2]. The HV design is generally limited to guaranteeing proper performance on the air side, and to the metal–ceramic–vacuum triple junction, which is a region known to be susceptible to flashover and joint failure [2]. The radius of the center conductor itself has received comparatively little attention. This is in contrast with HV coax cables, where the center conductor radius is optimized taking into account the electric field on its surface. In recent times, HV feedthroughs based on brazed alumina ceramic have been also used for applications, such as radiation detectors, in which the “vacuum side” of the feedthrough is, in fact, filled with a dielectric which may not have the same dielectric strength. This is the case for liquid Xenon (LXe) [3–5], and liquid Argon (LAr) Time Projection Chambers (TPCs) [6–8]. The use of other liquefied noble gases has also been investigated for calorimetry in high energy physics [9] and the detection of rare events [10, 11]. For these applications, ultra-high vacuum performance (ideally 10 −9 mbar L /s or better) is a useful proxy for low outgassing. It indicates that the liquid will not be contaminated by electronegative impurities, which would otherwise spoil the long electron lifetimes the detectors require. At the same time, these detectors must resolve signals of only a few electrons liberated in the liquid. Any spurious emission of electrons is therefore intolerable, and all HV components must be carefully optimized. Our study shows that the highest field in a commercial 100 kV CF-flange feedthrough (Kurt J. Lesker model EFT1C12156A) can be decreased by ≃ 30% by tripling the radius of the center conductor. The final optimization depends on the relative permittivity of the medium on the "vacuum" side. In practice, the radius resulting from the optimization can be obtained by installing a metallic sleeve over the center conductor. In our solution, a form of rifling on the internal surface of the sleeve preserves the pumping conductance needed for vacuum operation. – 1 – The paper is organized as follows: we first analytically derive the optimum radius for a layered-dielectric coaxial capacitor; this approximation is then improved, for specific cases, using a finite-element model. Finally, we discuss a practical sleeve design and the implications for medium-dependent optimization of commercial HV feedthroughs. 
+
+2 Electric field optimization 
+
+The physical origin of the optimization is well known. Consider first the simplified limit where the entire region between the center conductor and the grounded shell is filled by a single dielectric. The surface field on the center conductor is 
+
+𝐸 (𝑎 ) = 𝑉 𝑎 ln (𝑐 /𝑎 ) , (2.1) where 𝑉 is the applied potential, and 𝑎 (𝑐 ) is the radius of the center conductor (grounded shield). 
+
+𝐸 (𝑎 ) diverges both as 𝑎 → 0 (the 1 /𝑎 prefactor) and as 𝑎 → 𝑐 (the logarithm vanishes); an interior minimum is reached at 𝑎 ★ = 𝑐 /𝑒 , where 𝑒 is the base of natural logarithms [12]. Although the actual geometry of feedthroughs is more complex, it is instructive to first simplify the problem to that of layered-dielectric coaxial cylinders, so that an analytical solution exists. Schematically: 
+
+• a center conductor (at HV) has radius 𝑎 , which is treated as a free parameter; 
+
+• follows a dielectric gap in the radial region 𝑎 ≤ 𝑟 ≤ 𝑏 , of relative permittivity 𝜀 1. We consider the two cases of 𝜀 1 = 1 (vacuum) and 𝜀 1 = 1.85 (LXe [13]); 
+
+• further follows an alumina insulator, for 𝑏 ≤ 𝑟 ≤ 𝑐 , of relative permittivity 𝜀 2 = 9.8 (values in the range 9 .4–10 .6 are reported for sintered alumina [14]); 
+
+• finally an outer cylinder at 𝑟 = 𝑐 provides the ground. The values of 𝑏 and 𝑐 are assumed to be fixed while the center conductor radius, 𝑎 , is varied in the optimization, displacing variable amounts of the internal medium of permittivity 𝜀 1.The field at the surface of the center conductor is 
+
+𝐸 1 (𝑎 ) = 𝑉 𝑎  ln (𝑏 /𝑎 ) + ( 𝜀 1/𝜀 2) ln (𝑐 /𝑏 )  , (2.2) which is minimized when 𝑎 assumes the value 
+
+𝑎 ★ = 𝑏 𝑒 
+
+ 𝑐 𝑏 
+
+ 𝜀 1/𝜀 2
+
+. (2.3) For the 100 kV feedthrough geometry, (𝑏, 𝑐 ) = (16 mm , 36 mm ), Eq. (2.3) predicts an optimum center conductor radius of 𝑎 ★ = 6.4 mm in vacuum and 𝑎 ★ = 6.9 mm in LXe, in both cases substantially larger than the original 2 mm pin. The corresponding peak-field reduction relative to the original center conductor is 1 − 𝐸 max (𝑎 ★)
+
+𝐸 max (2 mm ) =
+
+(32 .4% , vacuum ,
+
+34 .9% , LXe . (2.4) Varying 𝜀 2 within the reported alumina range results in negligible changes in the maximum field obtained. – 2 – 2.1 Finite-element model 
+
+A finite element (FE) model can further incorporate the specific features of the system, which deviate from the infinite coaxial cylinder geometry. We use the open-source Elmer FE package [15] to solve the electrostatic (Laplace) problem. A two-dimensional axisymmetric mesh was generated in gmsh [16]. A distance-based back-ground mesh-size field was applied. The refinement features were the center conductor surface, the alumina inner surface, and the metal–ceramic–vacuum (or LXe) triple junctions. Elements within 0.3 mm of these features had a size of 0 .1 mm, increasing linearly to 3 mm at a distance of 5 mm. The center conductor was held at −1 kV and all metallic surfaces of the flange at ground; field magnitudes quoted below are at this applied voltage and scale linearly to any operating voltage of interest. As a check on the numerical accuracy of the solutions, mesh convergence was verified for both the as-built ( 𝑟 = 2.0 mm) and optimum-radius ( 𝑟 = 7.0 mm) configurations in vacuum by halving the local element size near the refinement features from 0 .1 mm to 0 .05 mm; the peak surface field changed by less than 1 % in both cases. Representative FE solutions for the 100 kV feedthrough operated in vacuum are shown in Fig. 1. The electrostatic potential (Fig. 1(a)) drops smoothly from the center conductor (at −1 kV) to the grounded flange, with the steepest gradient across the alumina insulator, consistent with the layered-dielectric setup of the analytical model. The field magnitude (Fig. 1(b)) is strongly localised on the center conductor surface, particularly near the flange transition; because this localisation is otherwise squeezed onto a near-vertical line, it is shown most clearly in the anamorphic close-up (right), where the radial direction is stretched. To quantify the field on the three relevant boundaries, |E| was extracted along the HV center conductor, the alumina insulator, and the grounded outer shell as a function of the axial coordinate 
+
+𝑦 (Fig. 2). The center conductor field (red) reaches 169 .2 V /mm near 𝑦 ≃ − 20 mm, where the alumina inner radius first opens up, while the alumina-surface field (blue) and the grounded shell field (green) remain lower by a factor of ∼ 4 along the entire axial extent. This confirms that the layered-coax approximation used in the analytical model captures the dominant physics of the active region. The same qualitative pattern is seen in LXe (not shown), with peak values reduced by a few percent relative to vacuum as predicted by Eq. (2.2). 
+
+2.2 Optimum center conductor radius 
+
+The center conductor radius, 𝑟 , was then scanned from the as-built value to the maximum value compatible with the inner bore of the alumina cylinder, separately for 𝜀 1 corresponding to the vacuum and LXe cases. A different, commercial 30 kV feedthrough (Kurt J. Lesker model EFT3012093) was also studied with the FE solver. The radial step size was 0 .5 mm for the 100 kV feedthrough (spanning 𝑟 = 2 mm to 8 mm) and 0 .2 mm for the 30 kV feedthrough ( 𝑟 = 1.2 mm to 3 .4 mm). For the 100 kV feedthrough (Fig. 3(a)), the peak field decreases steeply from the as-built value to a minimum near 𝑟 ≃ 7 mm in both vacuum and LXe, and rises again beyond as the conductor approaches the alumina inner radius. The optimum radius from the FE solver lies within 1 mm of the simplified analytical predictions, and the FE peak-field reductions are smaller than the analytical values by about 5%, consistent with the additional contribution of the flange geometry. – 3 – (a) (b) 
+
+Figure 1 : Finite-element solution for the commercial 100 kV feedthrough in vacuum, with the center conductor held at −1 kV. (a) Electric potential 𝜑 . (b) Field magnitude |E| = |∇ 𝜑 |. In each subfigure the left view shows the full geometry at true (1 : 1) scale, while the right view is an anamorphic close-up of the near-conductor region 𝑥 ∈ [− 17 , 0] mm in which the radial ( 𝑥 ) axis is stretched by a factor of 8 relative to the axial ( 𝑦 ) axis, so that the near-conductor structure, otherwise compressed onto a near-vertical line, becomes visible; distances along 𝑥 and 𝑦 in the close-up are therefore not directly comparable by eye. The global maximum of |E| sits on the center conductor near the flange transition. 
+
+Figure 2 : Top: geometry of the 100 kV feedthrough, showing the center conductor (red), alumina (blue), and grounded shell (green). Bottom: field magnitude |E| along each of the three boundaries as a function of axial coordinate 𝑦 , with the center conductor at −1 kV. The center conductor field peaks at ∼ 169 .2 V /mm, about four times higher than the fields on the other two boundaries. – 4 – (a) (b) 
+
+Figure 3 : Maximum electric field as a function of the center conductor radius 𝑟 , in vacuum (purple) and LXe (red). (a) 100 kV feedthrough, with the original center conductor radius 𝑟 0 = 2 mm. (b) 30 kV feedthrough, with the original center conductor radius 𝑟 0 = 1.2 mm. The stars mark the FE-grid optima; the shaded region indicates radii 𝑟 < 𝑟 0, which are inaccessible. 
+
+Table 1 : Original ( 𝑟 0) and optimum ( 𝑟 ★) center conductor radii, with the corresponding peak-field reductions, for the two commercial feedthroughs studied here. Analytical values from Eq. (2.3); FE values from the grid scans of Fig. 3. Δ𝐸 an and Δ𝐸 FE are the reductions at the respective optimum radii ( 𝑟 ★ 
+
+> an
+
+and 𝑟 ★
+
+> FE
+
+); 𝐸 FE values are at the center conductor with −1 kV applied.                                              
+
+> Feedthrough / medium 𝑟 0(mm) 𝑟 ★
+> an (mm) 𝑟 ★
+> FE (mm) 𝐸 FE (𝑟 0)(V/mm) 𝐸 FE (𝑟 ★)(V/mm) Δ𝐸 an Δ𝐸 FE Part No. 100 kV, vacuum 2.0 6.4 7.0 169.2 123.9 −32 .4% −26 .8% EFT1C12156A 100 kV, LXe 2.0 6.9 7.0 161.0 112.6 −34 .9% −30 .1% 30 kV, vacuum 1.2 2.2 1.8 336.6 325.4 −13 .1% −3.3% EFT3012093 30 kV, LXe 1.2 2.4 2.0 320.0 304.4 −15 .0% −4.9%
+
+For the 30 kV feedthrough ( 𝑏 = 5.7 mm, 𝑐 = 11 .1 mm, Fig. 3(b)), the FE-optimum radius is ∼50–70% larger than the as-built value, but the corresponding field reduction is only a few percent, much smaller than the analytical prediction of ∼15%. This gap is consistent with the flange geometry playing a relatively larger role at this smaller scale. In this case, the field difference between the vacuum and the LXe cases is also larger. The complete set of values for the four cases is given in Table 1. 
+
+3 Sleeve retrofit 
+
+A metallic sleeve fitted over the existing pin (Fig. 4) provides a practical way to increase the effective radius of the center conductor. In our prototype, built for the 100 kV feedthrough, the sleeve was machined from 316 L stainless with an inner radius of 2 .0 mm matching the original center conductor and hemispherical ends. The bore is made slightly oversize relative to the pin; the slight intrinsic curvature of the center conductor then ensures at least three points of electrical contact along its length. For long center conductors and sleeves, a dielectric centering device may be necessary to keep the assembly aligned and avoid bending the conductor at its base. A concern, for high-purity applications, is to retain the ability of efficiently pumping down all air volumes. This is achieved by a rifling on the inner surface of the sleeve, as illustrated in the – 5 – Figure 4 : Stainless-steel sleeve used to increase the effective radius of the center conductor of the commercial 100 kV feedthrough. Left: end-on view of the bore matching the original 2 mm-radius pin; the eight axial flutes ensure repeatable centring during assembly and preserve pumping conductance. Right: side view of the sleeve, with hemispherical ends to suppress field enhancement. figure. While a proper helicoidal rifling would be better at centering the sleeve, our prototype has straight flutes cut by electrodischarge machining 1, for convenience. The wire EDM uses a brass wire, which leaves a thin zinc-rich recast layer ( ∼2.5 μm) on the machined surfaces. Because zinc is detrimental to vacuum, this layer was removed by passivation followed by electropolishing. 
+
+4 Conclusion 
+
+We have shown that the peak surface field on the center conductor of two examples of commercial ceramic HV feedthroughs is not optimized and can be reduced by up to ∼ 30% by increasing the radius of the center conductor. It is unclear to us why such an optimization is not part of the commercial design. Possibly larger conductor radii, making the center conductor stiffer, may risk stressing the brazed joint in the event of careless handling. The non-optimal design is presumably justified since those feedthroughs are meant for ultra-high vacuum operations. Our analysis shows that, when a feedthrough is used with a different inner medium, optimizing the center conductor radius for that medium can provide substantial gains. We have also provided a simple mechanical retrofit for increasing this radius, without compromising the outgassing properties of the feedthrough. 
+
+Acknowledgments 
+
+We thank Ralph DeVoe and Marie Vidal for helpful discussions throughout this work and for their comments on the manuscript. We also gratefully acknowledge the support and advice of colleagues in the nEXO Collaboration. This work was funded by US DOE’s Office of Science under grant DE-SC0017970. 
+
+> 1Wire EDM performed by Spencer Corporation, Santa Clara, CA.
+
+– 6 – Author contributions statement 
+
+L.S. developed the analytical model, performed the production finite-element simulations, and anal-ysed the results. E.A. performed the initial finite-element simulations and designed and fabricated the prototype sleeve. G.G. triggered the initial investigation and supervised the work. All authors reviewed the manuscript. 
+
+Competing interests 
+
+The authors declare no competing interests. 
+
+Data availability 
+
+The geometry files, mesh scripts and finite-element input decks used for this study are available from the corresponding author on reasonable request. 
+
+References 
+
+[1] M.M. Schwartz, Brazing , ASM International, Materials Park, OH, 2nd ed. (2003). [2] W. Weterings, Improvement in the design of metal-ceramic brazed assemblies for high-voltage applications , Tech. Rep. SL-Note-2002-031, CERN (2002). [3] E. Aprile et al., The XENON1T dark matter experiment , European Physical Journal C 77 (2017) 881. [4] D.S. Akerib et al., The LUX-ZEPLIN (LZ) experiment , Nuclear Instruments and Methods in Physics Research A 953 (2020) 163047. [5] X. Cao et al., PandaX: a liquid xenon dark matter experiment at CJPL , Science China Physics, Mechanics & Astronomy 54 (2014) 1476. [6] MicroBooNE collaboration, Design and Construction of the MicroBooNE Detector , Journal of Instrumentation 12 (2017) P02017 [ 1612.05824 ]. [7] ICARUS collaboration, Design, Construction and tests of the ICARUS T600 detector , Nuclear Instruments and Methods in Physics Research A 527 (2004) 329. [8] DUNE collaboration, Volume IV. the DUNE far detector single-phase technology , Journal of Instrumentation 15 (2020) T08010 [ 2002.03010 ]. [9] KEDR and CMD-3 collaboration, Liquid noble gas calorimeters at Budker INP , Nuclear Instruments and Methods in Physics Research A 598 (2009) 248. [10] S.A. Hertel, A. Biekert, J. Lin, V. Velan and D.N. McKinsey, Direct detection of sub-GeV dark matter using a superfluid 4He target , Phys. Rev. D 100 (2019) 092007. [11] S.R. Bandler, R.E. Lanou, H.J. Maris, T. More, F.S. Porter, G.M. Seidel et al., Particle detection by evaporation from superfluid helium , Phys. Rev. Lett. 68 (1992) 2429. [12] J.D. Jackson, Classical Electrodynamics , Wiley, New York, 3rd ed. (1999). [13] J. Xu et al., Electron extraction efficiency study for dual-phase xenon dark matter experiments , Phys. Rev. D 99 (2019) 103024. 
+
+– 7 – [14] S. Boumous, Z. Boumous, M. Fellah, M.A. Habeeb, A. Montage, G.A. El-Hiti et al., Experimental and simulated analysis of the dielectric performance of high-purity alumina , Journal of Materials Science: Materials in Electronics (2025) . [15] M. Malinen and P. Råback, Elmer finite element solver for multiphysics and multiscale problems , in 
+
+Multiscale Modelling Methods for Applications in Material Science , I. Kondov and G. Sutmann, eds., vol. 19 of IAS Series , pp. 101–113, Forschungszentrum Jülich (2013). [16] C. Geuzaine and J.-F. Remacle, Gmsh: A 3-D finite element mesh generator with built-in pre- and post-processing facilities , International Journal for Numerical Methods in Engineering 79 (2009) 1309. 
+
+– 8 –

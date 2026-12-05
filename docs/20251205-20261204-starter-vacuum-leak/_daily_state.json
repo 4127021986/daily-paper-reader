@@ -1,0 +1,361 @@
+{
+  "date": "20251205-20261204-starter-vacuum-leak",
+  "date_label": "vacuum-leak · 大礼包（截至 2026-12-04）",
+  "generated_at": "2026-12-05T11:04:54.220978+00:00",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2512.11794v2",
+      "route": "20251205-20261204-starter-vacuum-leak/2512.11794v2-a-room-temperature-extreme-high-vacuum-system-for-trapped-ion-quantum-information-processing",
+      "title": "A Room-Temperature Extreme High Vacuum System for Trapped-Ion Quantum Information Processing",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "极高真空腔体几何与泵浦优化及烘烤降低出气",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2601.11361v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2601.11361v1-vacuum-in-accelerators-for-mechanical--materials-engineering",
+      "title": "Vacuum in Accelerators for Mechanical & Materials Engineering",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "系统讲解真空科学基础、出气、抽气及加速器真空系统设计与调试",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2602.00390v2",
+      "route": "20251205-20261204-starter-vacuum-leak/2602.00390v2-wafer-scale-micro-knife-sealed-vacuum-cells-for-quantum-devices",
+      "title": "Wafer-Scale Micro-Knife Sealed Vacuum Cells for Quantum Devices",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "晶圆级低漏率低渗透密封真空腔",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2610.24262v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2610.24262v1-a-large-nonmagnetic-aluminum-and-viton-vacuum-chamber-suitable-for-vacuum-pressures-down-into-the-extremely-high-vacuum-xhv-regime",
+      "title": "A large nonmagnetic aluminum-and-Viton vacuum chamber suitable for vacuum pressures down into the extremely-high-vacuum (XHV) regime",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "采用双Viton O圈密封、可进入极高真空区的大型铝真空腔室",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2611.37424v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2611.37424v1-oxygen-outgassing-measurements-and-mitigation-for-the-relics-liquid-xenon-time-projection-chamber",
+      "title": "Oxygen Outgassing Measurements and Mitigation for the RELICS Liquid Xenon Time Projection Chamber",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 9.0,
+      "evidence": "升压速率法结合残余气体分析测量氧出气率",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2603.15444v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2603.15444v1-macor-glass-ceramic-based-uhv-cell-for-quantum-technology-applications",
+      "title": "MACOR glass-ceramic based UHV cell for quantum technology applications",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "紧凑超高真空兼容腔室的设计与搭建",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2608.19337v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2608.19337v1-design-assembly-and-initial-test-results-of-a-cryostat-for-holographic-characterization-of-microwave-telescopes",
+      "title": "Design, assembly, and initial test results of a cryostat for holographic characterization of microwave telescopes",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "焊接铝真空腔低温恒温器的室温真空鉴定",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2609.09846v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2609.09846v1-miniaturized-vacuum-package-for-magneto-optical-trapping-of-strontium",
+      "title": "Miniaturized vacuum package for magneto-optical trapping of strontium",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "增材制造钛真空腔、定制法兰与微型真空泵的紧凑真空封装设计",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2611.35293v2",
+      "route": "20251205-20261204-starter-vacuum-leak/2611.35293v2-correlating-electron-microscopy-and-synchrotron-x-ray-measurements-design-and-implementation-of-a-tem-holder-compatible-vacuum-chamber-at-the-advanced-light-source",
+      "title": "Correlating electron microscopy and synchrotron X-ray measurements: design and implementation of a TEM-holder-compatible vacuum chamber at the Advanced Light Source",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "兼容TEM样品杆的超高真空腔设计与实现",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2603.29980v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2603.29980v1-voronoi-based-vacuum-leakage-detection-in-composite-manufacturing",
+      "title": "Voronoi-Based Vacuum Leakage Detection in Composite Manufacturing",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "基于Voronoi图定位真空泄漏位置",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2604.18072v2",
+      "route": "20251205-20261204-starter-vacuum-leak/2604.18072v2-preparation-of-quasi-two-dimensional-bose-mixture-of-ultracold-23na-and-87rb-atoms",
+      "title": "Preparation of quasi-two-dimensional Bose mixture of ultracold $^{23}$Na and $^{87}$Rb atoms",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "描述冷原子实验真空系统与装置的设计",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2606.10232v2",
+      "route": "20251205-20261204-starter-vacuum-leak/2606.10232v2-electric-field-optimization-of-high-voltage-vacuum-feedthroughs",
+      "title": "Electric Field Optimization of High-Voltage Vacuum Feedthroughs",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "在不损害放气性能的前提下优化高压真空馈通部件",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2606.13961v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2606.13961v1-an-integrated-ultrahigh-vacuum-cluster-tool-for-diamond-surface-science-and-single-nitrogen-vacancy-center-measurements",
+      "title": "An integrated ultrahigh vacuum cluster tool for diamond surface science and single nitrogen-vacancy center measurements",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "自主设计的多腔室超高真空集成系统",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2607.14074v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2607.14074v1-quantum-transport-and-apparent-work-function-distributions-of-atomic-contacts-via-a-3d-printed-high-vacuum-platform",
+      "title": "Quantum Transport and Apparent Work Function Distributions of Atomic Contacts via a 3D-Printed High-Vacuum Platform",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "低成本3D打印高真空平台的设计",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2607.29099v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2607.29099v1-a-low-temperature-ultra-high-vacuum-scanning-probe-microscope-with-in-situ-electronic-transport-capabilities-from-macro-to-nano-in-10-minutes",
+      "title": "A low-temperature ultra-high-vacuum scanning probe microscope with in situ electronic transport capabilities: from macro to nano in 10 minutes",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "低温超高真空系统平台的设计与工程实现",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2609.03570v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2609.03570v1-low-stray-field-ion-pump-configuration-for-cold-atom-experiments",
+      "title": "Low stray-field ion pump configuration for cold atom experiments",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "面向超高真空端口的低杂散磁场离子泵构型设计",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2609.08782v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2609.08782v1-design-and-commissioning-of-a-windowless-gas-target-system-for-high-current-beams-at-juna",
+      "title": "Design and commissioning of a windowless gas-target system for high-current beams at JUNA",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "采用三级差分抽气与稳定气压控制的无窗气体靶系统",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2609.17220v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2609.17220v1-a-transfer-rod-mounted-rotatable-sample-holder-enabling-a-compact-modular-vacuum-system-for-ion-beam-milling-oblique-magnetron-sputtering-and-co-sputtering",
+      "title": "A transfer-rod-mounted rotatable sample holder enabling a compact modular vacuum system for ion-beam milling, oblique magnetron sputtering, and co-sputtering",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "实现紧凑模块化真空系统的多功能样品架",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2602.15046v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2602.15046v1-venting-and-outgassing-simulations-of-pressurized-lunar-modules-contamination-of-the-lunar-environment",
+      "title": "Venting and Outgassing Simulations of Pressurized Lunar Modules: Contamination of the Lunar Environment",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "用DSMC模拟气闸排气与出气造成的月表污染",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2605.12234v2",
+      "route": "20251205-20261204-starter-vacuum-leak/2605.12234v2-characterization-of-large-diameter-ultra-thin-vacuum-windows-for-soft-x-ray-applications",
+      "title": "Characterization of large diameter ultra-thin vacuum windows for soft X-ray applications",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "超薄真空窗口经真空与超压测试验证其完整性",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2606.14039v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2606.14039v1-machine-learning-for-rarefied-gas-transport-in-vacuum-and-micronano-systems-promise-pitfalls-and-a-verification-agenda",
+      "title": "Machine learning for rarefied gas transport in vacuum and micro/nano systems: promise, pitfalls, and a verification agenda",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "面向真空系统稀薄气体输运的机器学习建模与验证",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    },
+    {
+      "paper_id": "2610.24876v1",
+      "route": "20251205-20261204-starter-vacuum-leak/2610.24876v1-scaling-laws-for-contamination-traversal-times-during-vacuum-breaks-in-superconducting-accelerators",
+      "title": "Scaling laws for contamination traversal times during vacuum breaks in superconducting accelerators",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "加速器真空系统失真空的气体动力学与污染传播",
+      "first_seen_at": "2026-12-05T11:04:54.220978+00:00",
+      "updated_at": "2026-12-05T11:04:54.220978+00:00"
+    }
+  ]
+}

@@ -25,3 +25,72 @@ subscriptions:
     stage: A
     diff_threshold_pct: 15
   keyword_recall_mode: or
+  intent_profiles:
+    - tag: vacuum-leak
+      description: 帮我查找真空系统设计、检漏的论文
+      enabled: true
+      paper_sources:
+        - arxiv
+        - biorxiv
+      keywords:
+        - keyword: vacuum system design
+          keyword_cn: 真空系统设计
+          query: research papers on vacuum system design and engineering
+        - keyword: leak detection
+          keyword_cn: 检漏
+          query: methods and technologies for leak detection in vacuum systems
+        - keyword: outgassing measurement
+          keyword_cn: 放气测量
+          query: outgassing measurement and control in vacuum environments
+        - keyword: vacuum integrity testing
+          keyword_cn: 真空完整性测试
+          query: vacuum integrity testing and qualification methods
+      intent_queries:
+        - query: Find papers on the design and engineering of vacuum systems and their components.
+          query_cn: 查找关于真空系统及其组件设计与工程的论文。
+          enabled: true
+          source: manual
+          note: ''
+        - query: Find research on leak detection and leak rate measurement methods for vacuum systems.
+          query_cn: 查找关于真空系统检漏和漏率测量方法的研究。
+          enabled: true
+          source: manual
+          note: ''
+        - query: Find studies on vacuum chamber sealing, outgassing, and vacuum integrity testing.
+          query_cn: 查找关于真空腔体密封、放气和真空完整性测试的研究。
+          enabled: true
+          source: manual
+          note: ''
+        - query: Find papers on helium leak testing and mass spectrometer leak detection for vacuum equipment.
+          query_cn: 查找关于真空设备氦检漏和质谱检漏的论文。
+          enabled: true
+          source: manual
+          note: ''
+      updated_at: '2026-12-05T10:38:02.843Z'
+source_backends:
+  arxiv:
+    papers_table: arxiv_papers
+    use_vector_rpc: true
+    vector_rpc: match_arxiv_papers
+    vector_rpc_exact: match_arxiv_papers_exact
+    use_bm25_rpc: true
+    bm25_rpc: match_arxiv_papers_bm25
+    sync_table: arxiv_sync_status
+    sync_success_value: success
+    schema: public
+    kind: supabase
+    enabled: true
+    url: https://lyucdwgefyfbmaiopjbk.supabase.co
+    anon_key: sb_publishable_lX-oi64Uxyd7SIVv3_w2Uw_MTOojeKq
+  biorxiv:
+    papers_table: biorxiv_papers
+    use_vector_rpc: true
+    vector_rpc: match_biorxiv_papers_exact
+    vector_rpc_exact: match_biorxiv_papers_exact
+    use_bm25_rpc: true
+    bm25_rpc: match_biorxiv_papers_bm25
+    schema: public
+    kind: supabase
+    enabled: true
+    url: https://lyucdwgefyfbmaiopjbk.supabase.co
+    anon_key: sb_publishable_lX-oi64Uxyd7SIVv3_w2Uw_MTOojeKq

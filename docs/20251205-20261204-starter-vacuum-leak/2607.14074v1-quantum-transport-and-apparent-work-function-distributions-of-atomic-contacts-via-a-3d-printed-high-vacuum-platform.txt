@@ -1,0 +1,484 @@
+Title: Quantum Transport and Apparent Work Function Distributions of Atomic Contacts via a 3D-Printed High-Vacuum Platform
+
+URL Source: https://arxiv.org/pdf/2607.14074v1
+
+Published Time: Thu, 16 Jul 2026 01:25:52 GMT
+
+Number of Pages: 11
+
+Markdown Content:
+# Quantum Transport and Apparent Work Function Distributions of Atomic Contacts via a 3D-Printed High-Vacuum Platform 
+
+G. Pellicer and C. Sabater a) 
+
+Departamento de F´ ısica and Instituto Universitario de Materiales de Alicante (IUMA), Universidad de Alicante, E-03690 Alicante, Spain. 
+
+(Dated: 16 July 2026) 
+
+We present a low-cost, 3D-printed high-vacuum platform integrating a mechanically controllable break-junction system and a custom logarithmic amplifier for room-temperature quantum transport measurements. Using copper as a highly reactive test case, we successfully resolve the 1 G0 conductance quantum under both high vacuum and anhydrous glycerol, demonstrating the effectiveness of these environments against rapid atmospheric oxidation. In parallel, utilizing gold as a robust benchmark, we systematically extract the apparent work function ( ϕ) from thousands of tunneling traces across ambient air, vacuum, and glycerol. Our analysis demonstrates that the statistical distribution of ϕ rigorously follows a non-central chi-square distribution. The obtained gold work functions match existing literature across all environments. Although lower than bulk values, they perfectly align with theoretical models accounting for atomic-scale roughness, apex geometry, and environmental adsorbates. Ultimately, this methodology establishes an accessible and reproducible framework for systematic nanoscale research on reactive materials. 
+
+I. INTRODUCTION 
+
+As classical microelectronics reaches its physical lim-its 1–5 , molecular electronics emerges as an alternative to transcend conventional lithographic constraints 6–9 . This single-molecule approach serves as a fundamental bench-mark for studying in-depth quantum transport and de-veloping decoherence-resistant qubits 10–12 . However, its ultimate success relies on achieving stable charge trans-port at ambient temperatures, overcoming the restrictive and expensive requirements of cryogenic environments 13 .To create atomic or single-molecule junctions, the most prevalent approaches are Scanning Tunneling Microscopy Break Junctions (STM-BJ) 14,15 and Mechanically Con-trollable Break Junctions (MCBJ) 16,17 . These techniques operate by repeatedly forming and breaking metallic con-tacts. Quantum transport at the atomic scale is de-scribed by the Landauer formalism 18 G = G0
+
+P 
+
+> i
+
+Ti.Here, Ti represents the transmission probability of the 
+
+i-th conduction channel, and G0 = e2 
+
+> πℏ
+
+denotes the conductance quantum (where ℏ is the reduced Planck constant) 18–21 . For noble metals like gold (Au), silver (Ag), and copper (Cu), the outer s-valence orbital re-sults in a single open channel ( P 
+
+> i
+
+Ti ≈ 1), yielding 
+
+G ≈ G0 ≈ 12 906 Ω −1 22 . Upon further elongation and rupture of this atomic contact or molecular bridge, the system transitions into the tunneling regime. In this state, the conductance decays exponentially with the rel-ative electrode displacement z according to: 
+
+G(z) = Gi exp 
+
+
+
+− 2√2meϕ
+
+ℏ z
+
+
+
+(1) where me is the electron mass and Gi is the initial tun-neling conductance. This exponential decay provides a 
+
+> a) Electronic mail: carlos.sabater@ua.es
+
+direct method to extract the apparent work function ( ϕ). While these conductance quantum and tunneling fea-tures are easily observable in Au even under ambi-ent conditions 23,24 , gold’s high work function ( ϕAu =5.1−5.4 eV) 25 often misaligns with molecular HOMO lev-els (4 .5 to 5 .5 eV) typical of organic electronics. Cop-per ( ϕCu = 4 .5−5.0 eV) 25 , offering optimal HOMO-EF
+
+alignment and enhanced d-orbital coupling to molecular 
+
+π∗ states 26 , represents the ideal electrode material for molecular electronics. However, copper and alternative metals such as platinum 27 or aluminum exhibit high re-activity with oxygen, leading to rapid oxide formation that severely obscures quantum transport 28 . Further-more, the apparent work function ( ϕAu ) extracted from the tunneling regime is fundamentally lower 29 than the macroscopic 5 .3 eV. This intrinsic reduction originates from the extreme atomic-scale roughness at the contact apex, where the Smoluchowski smoothing of the electron cloud creates a local dipole that lowers the potential bar-rier 30 , a geometric modification of the apparent barrier characteristic of tunneling junctions 31 . In ambient con-ditions, this already reduced barrier is drastically exac-erbated, dropping down to ≈ 1 eV due to molecules ad-sorbing onto the metal surface 32 .This environmental degradation represents a critical bottleneck for MCBJ techniques: transport measure-ments in the tunneling regime are compromised by elec-trical and mechanical noise and atmospheric contamina-tion. Traditionally, preventing oxidation or contamina-tion requires expensive and complex vacuum 33,34 or cryo-genic equipment 35,36 .In this work, we address both the physical and eco-nomic barriers of characterizing reactive metals at room temperature. We introduce a fully integrated 3D-printed polylactic acid (PLA) platform that encapsulates a cus-tom MCBJ setup. The assembled chamber withstands atmospheric pressure to reliably reach high-vacuum con-ditions. Furthermore, to seamlessly capture the tran-arXiv:2607.14074v1 [cond-mat.mes-hall] 15 Jul 2026 2sition from the atomic contact to the tunneling regime, we implemented a custom-designed logarithmic amplifier. This circuitry spans a continuous dynamic range down to 10 −4G0 without interruptions or data loss, overcoming the challenge of accurate statistical work function extrac-tion. We validate this platform through two key demon-strations. First, we preserve and resolve the 1 G0 conduc-tance quantum of highly reactive Cu atomic contacts, an achievement that is typically impossible in ambient air. Second, utilizing gold as a resilient benchmark, we con-duct a comprehensive statistical extraction of the appar-ent work function across diverse environments (ambient air, high vacuum, and immersion in anhydrous glycerol). This statistical approach quantifies how atmospheric ad-sorbates drastically alter surface energetics. Ultimately, this methodology establishes a robust, highly affordable, and open-source framework for systematic nanoelectron-ics research on reactive materials.  
+
+> II. EXPERIMENTAL SETUP: 3D-PRINTED HARDWARE AND CUSTOM ELECTRONICS
+
+The experimental methodology presented in this work is driven by a primary technological challenge: demon-strating that a simple, low-cost vacuum chamber con-structed via filament-based 3D printing can reliably achieve and sustain high-vacuum conditions. Conse-quently, this section first details the design and physi-cal validation of this custom PLA chamber 37 . Following this proof of concept, we describe the fundamentals of the MCBJ technique, its specific 3D-printed integration within the encapsulated environment, and finally, the im-plementation of a custom logarithmic amplifier tailored for high-resolution electronic transport measurements.  
+
+> A. 3D-Printed Vacuum Chamber
+
+In this work, we demonstrate that filament-based 3D printing is a viable and highly effective method for fab-ricating functional vacuum chambers. Utilizing standard PLA filament significantly reduces both production costs and manufacturing time compared to traditional machin-ing processes. Furthermore, because PLA is derived from renewable resources such as corn starch or sugarcane, this approach offers a sustainable, eco-friendly alternative for developing custom laboratory instrumentation. The high-vacuum chamber and the internal MCBJ structural components were fabricated using Fused De-position Modeling (FDM) on a commercial desktop 3D printer (Creality Ender-3 S3) 38 . To ensure structural in-tegrity and strict hermeticity against the 1 atm pressure differential, all parts were printed using PLA filament with a 100% infill density and a layer height of 0.12 mm. The extrusion temperature was maintained at 210 ◦Cto promote optimal layer adhesion and minimize micro-scopic voids, while the heated bed was set to 60 ◦C to prevent thermal warping during the printing process. Since the pressure differential between the high-vacuum environment and the laboratory atmosphere is strictly limited to one atmosphere, standard PLA pos-sesses sufficient mechanical integrity for this application. Our design features a cylindrical chamber with a side aperture surrounded by a holed ring, which mounts di-rectly onto the base containing the experimental setup. To ensure a reliable, hermetic connection, the chamber nozzle incorporates an integrated, 3D-printed KF flange, enabling a seamless interface with standard commercial vacuum lines (see inset Fig. 1). For experimental validation, the 3D-printed chamber was connected to a high-vacuum system consisting of a turbomolecular pump backed by a dry diaphragm pump 39 . The system successfully reached and main-tained a high-vacuum regime of 1 .4 × 10 −4 mbar within 2 hours (dashed red line). However, as illustrated by the pump-down curve in Fig. 1, even with conventional, low-power vacuum equipment, the pressure rapidly dropped to its stable vacuum plateau in less than 2 minutes. The absence of significant leaks demonstrates that this 3D-printed architecture is a robust, functional, and accessi-ble alternative to conventional metal-based high-vacuum systems. 
+
+FIG. 1: Vacuum pump-down curve of the 3D-printed sys-tem over time. The dashed red line indicates the asymp-totic high-vacuum limit (1 .4 × 10 −4 mbar) achieved by the setup. Inset: CAD model of the PLA chamber show-casing the integrated KF flange for standard vacuum line connections.  
+
+> B. MCBJ Fundamentals and 3D Integration
+
+At the core of the experimental methodology is the MCBJ mechanism, designed to generate and stabilize atomic-sized contacts through the controlled rupture of a notched metallic wire. In this configuration, the wire is mounted onto a flexible, 3D-printed PLA substrate 24,40 .3For these experiments, Au and Cu wires (Goodfellow, 99 .998% purity, 0 .25 mm diameter) were utilized. A cen-tral notch was precisely fabricated on the wires using a guillotine-cut method to localize the mechanical stress. Electrical characterization is performed by applying a constant bias voltage ( Vbias ) across the junction. Me-chanical control is managed via a computer-generated sawtooth waveform, which is fed into a high-voltage am-plifier to drive a piezoelectric actuator. This actuator bends the flexible substrate, enabling the precise opening and closing of the junction with sub-angstrom resolution. To ensure accurate displacement measurements, the rel-ative distance between the electrodes was calibrated fol-lowing the protocol detailed in Ref. 40 .This continuous mechanical cycling enables the real-time recording of the transport signal. The measured current is processed by a custom logarithmic current-to-voltage ( I–V ) amplifier 41,42 , digitized by a data acquisi-tion (DAQ) system 43 , and mathematically converted into 
+
+G0 units. The resulting curves are fundamentally classi-fied into two categories: rupture traces (acquired as the junction is elongated and broken) and formation traces (acquired as the atomic contact is re-established) 22 . Fur-thermore, following established methodologies that uti-lize liquid environments to protect atomic-scale inter-faces 15,44 , a drop of glycerol (99% purity, Panreac Ap-pliChem ITW Reagents) was deposited directly onto the notched region via drop-casting to act as an effective shield against environmental contamination. The core of our custom setup features a dedicated MCBJ system encapsulated within a 3D-printed PLA vacuum chamber. This integrated approach enables rapid prototyping and cost-effective customization with-out compromising the structural integrity needed to withstand pressure differentials. To achieve a hermetic seal for stable high-vacuum conditions, the chamber is secured to the main experimental body using an indium wire seal. Additionally, modular quick-connect fittings are integrated into the design and permanently sealed with Stycast 2850FT 45 . These fittings grant the system significant versatility, allowing it to be efficiently evacu-ated or backfilled with controlled inert atmospheres, such as Helium (He) or Argon (Ar). Within this controlled environment lies the break junc-tion mechanism itself, whose two primary views are pre-sented in Fig. 2a. The system is designed almost entirely using 3D-printed parts, where the use of non-printed components was strictly limited to the piezoelectric actu-ator, the micrometer screw, and essential metallic hard-ware such as guiding rods and springs. In this mechani-cal architecture, the micrometer screw is responsible for the coarse macroscopic approach, smoothly pushing the piezoelectric element toward the sample to execute the initial mechanical rupture of the metallic wire. Simul-taneously, a dedicated spring mechanism provides con-tinuous tension, ensuring the high mechanical stability of both the sample and the sample holder against the guiding rods, thereby minimizing the impact of external vibrations. (a) 
+
+(b) (c) 
+
+FIG. 2: Overview of the experimental hardware and electronics. (a) Detailed CAD rendering of the custom MCBJ setup, highlighting the mechanical architecture designed to operate within the 3D-printed vacuum plat-form. (b) Circuit schematic of the custom ILOGA system based on the LOG104 integrated circuit, highlighting the 
+
+Rref and Vref configuration. (c) Illustration of the cus-tom 6-layer PCB design engineered for ultra-low noise data acquisition.  
+
+> C. Logarithmic Amplifier for Quantum Transport
+
+We developed a custom I–V logarithmic amplifier based on the LOG104 46 integrated circuit to overcome the limitations of standard linear equipment. As demon-strated in Ref. 41 , linear architectures fail to resolve the extremely low conductance values required for tunneling characterization. The operational principle of our design relies on the internal comparison between the transport current from the atomic junction ( Ij ) and a stable refer-ence current ( IRef ), entering via Pin 1 and Pin 8, respec-tively (see Fig. 2b). This reference current is precisely established by a reference voltage ( VRef ) and a reference 4resistance ( RRef ) connected to the device. This architec-ture enables the seamless compression of the signal into a manageable voltage output ( Vout ), which is subsequently converted into G0 units following the normalization pro-cedure detailed by Escorza et al. 41 :
+
+G = 12 906 
+
+Rref 
+
+· Vref 
+
+Vbias 
+
+· 10 2Vout [G0]. (2) Where Vbias is the constant voltage applied across the metallic junction, which was set to 100 mV for all ex-periments in this work. Crucially, this seamless expan-sion of the dynamic range captures conductance values down to the deep tunneling regime ( ∼ 10 −4 G0) with-out data loss. This capability enables the extraction of ϕ
+
+from the tunneling regime in both rupture and formation trace. Notably, while formation dynamics remain steady, the rupture process is inherently more abrupt due to the elastic snap-back of the electrodes upon breaking. Figure 2b illustrates the electronic schematic and con-nections, highlighting the comparison between the cur-rent from the atomic junction, Ij (Pin 1), and the stable reference current, Iref (Pin 8). The custom 6-layer PCB layout is displayed in Fig. 2c, which incorporates strate-gic ground planes and electromagnetic shielding to en-sure ultra-low noise data acquisition (further details are provided in the Supplementary Material). To demonstrate the economic feasibility of this plat-form, a detailed cost breakdown is provided in Table S1 (Supplementary Material), showing that the complete MCBJ and custom I–V amplification system remain highly accessible at approximately 460 e. 
+
+> III. RESULTS AND DISCUSSION
+
+After validating the 3D-printed chamber and MCBJ mechanism, we measured electronic transport using Au and Cu electrodes across three environments. First, we tested under room conditions to establish a baseline for environmental contamination and oxidation. Second, we applied high vacuum to prevent the rapid oxidation of Cu and ensure clean quantum transport signatures. Fi-nally, we immersed the junctions in glycerol to evalu-ate stability in a viscous liquid. While the high-vacuum environment successfully protected the Cu electrodes, environmental conditions profoundly impacted the me-chanical stability. Although the direct coupling of the turbomolecular pump introduces mechanical noise that slightly reduces the length of the conductance plateaus, our custom logarithmic amplifier successfully captures the fundamental quantum transport signatures (such as the sharp 1 G0 peak) without data loss. Future iterations of the platform could incorporate mechanical decoupling to further enhance atomic stability, but the current struc-tural rigidity is thoroughly sufficient to resolve the tun-neling regime. TABLE I: Summary of the rupture trace statistics for Au and Cu atomic contacts. Valid traces are calculated based on the success rate.                       
+
+> Environment Metal Total Traces Valid Traces Success Rate Room Conditions Au 3000 2997 ≈99.9% Cu 1000 4≈0.04%
+> HV in 3D Chamber Au 3600 3593 ≈99.8% Cu 2000 1984 ≈99.2%
+> Glycerol Au 7600 7592 ≈99.9% Cu 575 540 ≈93.9%
+
+In this study, our statistical analysis is based exclu-sively on rupture traces. Although the tunneling decay region in rupture traces is typically shorter than dur-ing the formation process, they are generally much less susceptible to contamination and atomic rearrangements, making them the preferred and most reliable standard for molecular electronics. Table I summarizes the rup-ture trace statistics for both Au and Cu atomic contacts across the three tested environments: Room Conditions (RC), High Vacuum (HV) inside the 3D-printed cham-ber, and immersed in glycerol. The table is organized to explicitly detail the platform’s performance. The first two columns indicate the experimental environment and the respective metal. The third column displays the total number of traces attempted and recorded by the acqui-sition software. The fourth column presents the number of valid traces; this number is obtained by carefully fil-tering out traces where the contact did not break com-pletely, signals remained saturated, or simply dropped to the baseline noise level of the I-V converter. Finally, the fifth column calculates the success rate of the mea-surement. As clearly demonstrated by this success rate, acquiring valid Cu traces under room conditions is prac-tically impossible ( ≈ 0.04%) due to rapid surface oxi-dation. However, both the 3D-printed HV chamber and the glycerol immersion act as highly effective inert media, preventing degradation and dramatically restoring the vi-ability of Cu measurements to over 93%. Conversely, Au atomic contacts prove to be highly resilient, maintaining a nearly perfect success rate across all environments. Following the statistical analysis, Fig 3 presents the individual rupture traces and their corresponding con-ductance histograms for Au (left panels, (a) and (c)) and Cu (right panels, (b) and (d)). In Fig 3(a), typ-ical Au rupture traces are displayed using a consistent color code: green tones for RC, brown/ochre for HV, and blue for immersion in glycerol. Applying this same color scheme, panel (b) displays the Cu traces in HV and glycerol. Notably, RC traces for Cu are omitted en-tirely, as severe atmospheric oxidation prevents the for-mation of any measurable atomic contacts. Panels (c) and (d) display the conductance histograms constructed from these traces. For Au (panel (c)), the characteris-tic 1 G0 peak is robustly present across all environments, and the overall transport behavior above 0 .2G0 remains virtually identical regardless of the medium. The slight 5(a) (b) 
+
+(c) 
+
+(d) 
+
+FIG. 3: Rupture traces and conductance histograms of Au and Cu in different environments. (a) Individual rupture traces of Au obtained in vacuum, glycerol, and ambient conditions. (b) Individual rupture traces of Cu in vacuum and glycerol. (c) Conductance histograms of Au normalized to 1 G0 for the three different environments. (d) Normalized conductance histograms comparing Cu in vacuum and glycerol. variations in the HV histogram, here the 1 G0 peak ap-pears more pronounced, are attributed to the mechani-cal instability introduced by the vacuum pump’s vibra-tions. As seen in the individual traces (panel a), this vibrational noise causes the conductance plateaus to be shorter and less stable, slightly altering the relative peak dimensions. Conversely, the Cu histograms (panel d) reveal distinct environmental interactions. Under HV conditions, Cu exhibits a sharp, narrow 1 G0 peak that closely resembles the behavior of Au and is consistent with cryogenic (4.2 K) measurements reported in the literature 47,48 . However, when immersed in glycerol, the 1G0 peak broadens significantly, indicating that while the liquid successfully prevents macroscopic oxidation, the highly reactive Cu still interacts subtly with the di-electric medium. Ultimately, these results confirm that both the 3D-printed high-vacuum chamber and glycerol immersion serve as effective protective environments to resolve the quantum transport signatures of reactive met-als. Having validated the platform’s capability to preserve and resolve atomic contacts, we now turn our attention to the tunneling regime to evaluate the surface ener-getics across these environments. We extract ϕ exclu-sively from formation traces, where the tunneling regime is more detectable. By taking the natural logarithm of Eq. (1), the decay is linearized with a slope given by 
+
+S = 2√2meϕ 
+
+> ℏ
+
+. From this relation, the work function is easily isolated as ϕ = ℏ2S2 
+
+> 8me
+
+. A least-squares linear re-gression is applied to the well-defined tunneling region to extract this slope S. Further details regarding this math-ematical conversion and error propagation are provided in the Supplementary Material, where, as an illustrative example, the fit of Fig. S1 yields an apparent work func-tion of 1 .31 ± 0.02 eV. However, since a single trace only 6(a) (b) (c) 
+
+FIG. 4: Apparent work function histograms of Au across different environments: (a) under room conditions, (b) in high vacuum inside the 3D-printed chamber, and (c) immersed in glycerol. provides an individual measurement, understanding the overall statistical behavior of the work function requires extracting ϕ from thousands of traces to construct rep-resentative histograms. As illustrated in Fig. S2, the histogram is rigorously modeled by a non-central chi-square ( χ2) distribution. This analytical choice arises from a well-established sta-tistical property: 49,50 squaring a normally distributed random variable fundamentally alters its profile into this exact distribution (see the slope histogram in the inset of Fig. S2). It is important to emphasize the phys-ical origin of this statistical behavior. The Gaussian distribution of the tunneling slopes stems from the in-herent structural variability of the atomic contact dur-ing its formation and rupture. Following the mechani-cal snap-back 51 , the electrodes undergo random atomic reconfigurations, leading to diverse crystallographic ge-ometries at the apex. Furthermore, phenomena such as the Smoluchowski 30,52 smoothing effect create local varia-tions in the surface dipole depending on this exact atomic arrangement. These physical variations directly modu-late the tunneling decay constant (the slope), yielding a normal distribution. Consequently, the non-central chi-square profile of the apparent work function is strictly a mathematical manifestation of its quadratic dependence on this normally distributed slope ( ϕ ∝ S2), rather than a distribution with an independent physical origin. Since the work function depends quadratically on this normally distributed slope, its probability density is mathematically defined as: 
+
+P (x; λ) = 12 exp 
+
+
+
+− x + λ
+
+2
+
+  xλ
+
+−1/4
+
+I−1/2(√λx ) (3) where P (x) is the probability density function of the scaled variable x, λ is the non-centrality parameter, and I−1/2 represents the modified Bessel function of the first kind. Because the apparent work function is derived from squaring a single variable (the tunneling slope), the system possesses exactly one degree of free-dom ( k = 1). Consequently, the experimental histograms were fitted using the 1-degree-of-freedom non-central chi-square model ( scipy.stats.ncx2 ) from the SciPy li-brary 53 within a custom Python 54 script. Among other variables, the fitting algorithm returns the non-centrality parameter ( λ) and the scale factor (sf). From these, we numerically extract the most statistically and phys-ically relevant values for our analysis: the mode of ϕ
+
+and the standard deviation ( σ). For our 1-degree-of-freedom system, this dispersion is analytically computed as σ = sf × p2(1 + 2 λ). This establishes the correspond-ing 1 σ range containing approximately 68% of the data. Figure 4 presents the distributions of the ϕ obtained from the formation traces across the three distinct envi-ronments: (a) room conditions (RC), (b) high vacuum, and (c) glycerol. After computing the tunneling slopes from thousands of valid traces, we constructed the cor-responding ϕ histograms. In all three cases, the experi-mental data (gray bins) exhibit a characteristic positive skewness (right-tail asymmetry); therefore, a non-central chi-square χ2 function (solid red curve) was rigorously fit-ted to each histogram. Additionally, the mode extracted from this fit is marked by a vertical red dashed line. Ta-ble II presents the apparent work function modes and standard deviations ( σ) calculated from the χ2 fits for each environment. TABLE II: Summary of the χ2 fit results from Fig. 4 for Au in different environments (first column). The second and third columns present the mode ( ϕ) and standard deviation ( σ), respectively, while the fourth and fifth columns report the optimized non-centrality parameter (λ) and scale factor (sf).                
+
+> Environment ϕmode (eV) σ(eV) λsf
+> Room Conditions 0.75 0.35 22.6 0.04 High Vacuum 0.79 0.44 16.9 0.05 Glycerol 0.43 0.16 32.5 0.01
+
+Across all environments, the measured ϕ values are sig-nificantly lower than the ∼ 5.3 eV expected for pristine gold. This reduction is primarily driven by ubiquitous at-mospheric adsorbates (such as O 2 and H 2O). As recently 7reviewed by Nguyen and Lenfant 55 , these molecules cre-ate a strong surface dipole that shifts the vacuum level and drastically lowers the apparent work function. More-over, when immersed in glycerol, ϕ drops even further. In this environment, the tunneling process occurs di-rectly through a dielectric liquid rather than air or vac-uum; consequently, the physical presence of these organic molecules within the atomic gap effectively lowers the electron tunneling barrier. Furthermore, a closer inspec-tion of the χ2 distributions provides additional insight into the high vacuum measurements. Although the mode of the high vacuum distribution remains centered at a low value (comparable to room conditions), its right tail ex-tends noticeably further towards higher values. While this pronounced tail indicates that a small fraction of the junction ruptures approach the ∼ 5.3 eV expected for pristine gold, the persistently low mode confirms that the vacuum environment alone is insufficient to fully desorb the initially physisorbed molecules. Consequently, even when the nanocontact breaks under vacuum, these atmo-spheric adsorbates remain predominantly bound to the electrode surfaces, continuing to dictate the most proba-ble electron tunneling barrier. Finally, while these relative environmental trends are completely robust, it must be noted that the absolute 
+
+ϕ values are intrinsically sensitive to the experimen-tal setup. As detailed in the Supplementary Material (see figure S3), a standard 10% experimental uncertainty in the piezoelectric displacement calibration propagates quadratically, introducing an approximate 20% error in the absolute work function calculation only for the case of gold.  
+
+> IV. CONCLUSIONS
+
+In summary, we have designed, fabricated, and vali-dated a low-cost, 3D-printed MCBJ platform that en-ables high-resolution quantum transport measurements of reactive metals at room temperature. We have demon-strated that standard PLA filament can sustain stable high-vacuum conditions (1 .4×10 −4 mbar) and withstand a 1 atm pressure differential, providing a robust and sus-tainable alternative to expensive commercial vacuum sys-tems. Our results show that both the high-vacuum en-vironment and glycerol immersion are highly effective at preventing the rapid oxidation of copper, increasing the measurement success rate. Furthermore, leveraging our custom logarithmic ampli-fier, we systematically extracted the apparent work func-tion ϕ from thousands of individual formation traces us-ing gold as a robust benchmark. We demonstrated that the statistical distribution of ϕ strictly follows a non-central chi-square profile. This arises mathematically from normally distributed tunneling slopes driven by ran-dom atomic reconfigurations and diverse apex geome-tries 48 . Crucially, as established in scanning tunneling microscopy 56 , this atomic-scale topography dictates the lateral confinement of the electron wave function, intro-ducing a variable kinetic-energy contribution that inher-ently scatters the measured barrier height. Across ambi-ent air, high vacuum, and anhydrous glycerol, the most probable work functions (modes) were 0 .75 eV, 0 .79 eV, and 0 .43 eV, respectively. Although fundamentally lower than theoretical expectations for pristine metals, this re-duction is comprehensively explained by the combined ef-fects of local surface dipoles from intrinsic roughness 30,52 ,the aforementioned kinetic-energy contributions at the atomic apex 56 , atmospheric adsorbates 32 , and dielectric liquid interactions 55 .Even with these environmentally altered surface ener-getics, the ability to clearly resolve the 1 G0 conductance quantum and the subsequent exponential tunneling de-cay represents a significant milestone for accessible nan-otechnology. Despite these environmental interactions, Cu remains a superior electrode material compared to Au due to its optimal Fermi level alignment with molec-ular HOMO levels and enhanced d-orbital coupling. By drastically lowering the economic and technical barriers of traditional fabrication, this platform not only democ-ratizes the study of copper-based molecular junctions but also opens the door to the systematic characterization of a wide catalog of reactive materials, such as Plat-inum (Pt), Nickel (Ni), Aluminum (Al), and Palladium (Pd). Ultimately, this methodology establishes 3D print-ing technology as a viable path for developing precision scientific instrumentation for next-generation molecular electronics. 
+
+> ACKNOWLEDGMENTS
+
+The authors gratefully acknowledge finan-cial support from the Generalitat Valenciana (CIDEXG/2022/45) and the Spanish Government through PID2023-146660OB-I00, received funding from MICIU/AEI/10.13039/501100011033, and the European Regional Development Fund (ERDF/EU). The authors also wish to thank Dr. Werner Bramer from Yachay Tech University and Prof. Carlos Untiedt from Alicante University for fruitful discussions. 8
+
+V. REFERENCES 
+
+> 1
+
+G. E. Moore, Electronics 38 , 114 (1965). 
+
+> 2
+
+R. H. Dennard, F. H. Gaensslen, H.-N. Yu, V. L. Rideout, E. Bas-sous, and A. R. LeBlanc, IEEE Journal of Solid-State Circuits 9,256 (1974). 
+
+> 3
+
+J. Huang, Nvidia gtc 2022 keynote: The post-moore era of accel-erated computing (2022), accessed: 2024. 
+
+> 4
+
+P. Gelsinger, Intel innovation keynote: Moore’s law is alive and well (2023). 
+
+> 5
+
+Intel, RibbonFET and PowerVia: Leading the Angstrom Era ,Tech. Rep. (Intel Corporation, 2024). 
+
+> 6
+
+A. Aviram and M. A. Ratner, Chemical Physics Letters 29 , 277 (1974). 
+
+> 7
+
+J. C. Cuevas and E. Scheer, Molecular Electronics , 2nd ed. (WORLD SCIENTIFIC, 2017). 
+
+> 8
+
+D. Natelson, Nanostructures and Nanotechnology (Cambridge University Press, Cambridge, 2015). 
+
+> 9
+
+T. Li, V. K. Bandari, and O. G. Schmidt, Advanced Materials 
+
+35 , 2209088 (2023). 
+
+> 10
+
+C. Yao, Y. Li, H. Zhang, D. Wang, J. Wang, X. Wang, X. Li, J. Liu, and W. Hong, Microsystems & Nanoengineering 11 , 232 (2025). 
+
+> 11
+
+A. Gaita-Ari˜ no, F. Luis, S. Hill, and E. Coronado, Nature chem-istry 11 , 301 (2019). 
+
+> 12
+
+L. Bogani and W. Wernsdorfer, Nature materials 7, 179 (2008). 
+
+> 13
+
+C. M. Gu´ edon, H. Valkenier, T. Markussen, K. S. Thygesen, J. C. Hummelen, and S. J. van der Molen, Nature Nanotechnology 7,305 (2012). 
+
+> 14
+
+J. I. Pascual, J. M´ endez, J. G´ omez-Herrero, et al. , Phys. Rev. Lett. 71 , 1852 (1993). 
+
+> 15
+
+B. Xu and N. J. Tao, Science 301 , 1221 (2003). 
+
+> 16
+
+C. J. Muller, J. M. van Ruitenbeek, and L. J. de Jongh, Physica C: Superconductivity 191 , 485 (1992). 
+
+> 17
+
+J. M. Krans, C. J. Muller, I. K. Yanson, et al. , Phys. Rev. B 48 ,14721 (1993). 
+
+> 18
+
+R. Landauer, IBM Journal of Research and Development 1, 223 (1957). 
+
+> 19
+
+M. B¨ uttiker, Physical Review Letters 57 , 1761 (1986). 
+
+> 20
+
+B. J. van Wees, H. van Houten, C. W. J. Beenakker, et al. ,Physical Review Letters 60 , 848 (1988). 
+
+> 21
+
+D. A. Wharam, T. J. Thornton, R. Newbury, M. Pepper, H. Ahmed, J. E. F. Frost, D. G. Hasko, D. C. Peacock, D. A. Ritchie, and G. A. C. Jones, Journal of Physics C Solid State Physics 21 , L209 (1988). 
+
+> 22
+
+N. Agra¨ ıt, A. L. Yeyati, and J. M. Van Ruitenbeek, Phys. Rep. 
+
+377 , 81 (2003). 
+
+> 23
+
+C. Borja, C. Sabater, C. Untiedt, E. Medina, and W. Br¨ amer-Escamilla, European Journal of Physics 41 , 065401 (2020). 
+
+> 24
+
+G. Pellicer and C. Sabater, Processes 13 (2025). 
+
+> 25
+
+H. B. Michaelson, J. Appl. Phys. 48 , 4729 (1977). 
+
+> 26
+
+L. Venkataraman et al. , Nano Letters 6, 458 (2006). 
+
+> 27
+
+T. Yelin, R. Koryt´ ar, N. Sukenik, R. Vardimon, B. Kumar, C. Nuckolls, F. Evers, and O. Tal, Nature Materials 15 , 444 (2016). 
+
+> 28
+
+T. M. Czyszczon-Burton, S. Lazar, Z. Miao, and M. S. Inkpen, Small 21 , e2502972 (2025). 
+
+> 29
+
+J. K. Gimzewski and R. M¨ oller, Phys. Rev. B 36 , 1284(R) (1987). 
+
+> 30
+
+R. Smoluchowski, Phys. Rev. 60 , 661 (1941). 
+
+> 31
+
+N. D. Lang, Phys. Rev. B 37 , 10395(R) (1988). 
+
+> 32
+
+S. A. G. Vrouwe, E. van der Giessen, S. J. van der Molen, D. Dulic, M. L. Trouwborst, and B. J. van Wees, Phys. Rev. B 71 , 035313 (2005). 
+
+> 33
+
+R. Weber and W. Peria, Surface Science 14 , 13 (1969). 
+
+> 34
+
+A. Heiler, N. Klose, R. Friedl, U. Fantz, and D. Vlachos, Journal of Vacuum Science & Technology A 43 , 033203 (2025). 
+
+> 35
+
+A. Grewal, C. C. Leon, K. Kuhnke, K. Kern, and O. Gun-narsson, ACS Nano 18 , 12158 (2024), pMID: 38684019, https://doi.org/10.1021/acsnano.3c12315. 
+
+> 36
+
+J. Kim, S. Qin, W. Yao, Q. Niu, M. Y. Chou, and C.-K. Shih, Pro-ceedings of the National Academy of Sciences 107 , 12761 (2010), https://www.pnas.org/doi/pdf/10.1073/pnas.0915171107. 
+
+> 37
+
+R. Spicer, F. Miranda, T. Cote, T. Itchkawich, and J. Black, Journal of Spacecraft and Rockets 61 , 543 (2024), https://doi.org/10.2514/1.A35708. 
+
+> 38
+
+Shenzhen Creality 3D Technology Co., Ltd., Ender-3 s3 3d printer, https://www.creality.com/es/products/creality-ender-3-v3-se (2022), hardware and technical specifications. 
+
+> 39
+
+Pfeiffer Vacuum GmbH, Hicube ™ 80 turbopumping station, 
+
+https://www.pfeiffer-vacuum.com/ (2023), accessed: 2026-04-30. 
+
+> 40
+
+J. P. Cuenca, T. de Ara, A. Martinez-Garcia, E. Guzman, and C. Sabater, Phys. Rev. Mater. 10 , 036003 (2026). 
+
+> 41
+
+J. Escorza, G. Pellicer, T. de Ara, J. Hurtado-Gallego, E. Sheer, C. Untiedt, and C. Sabater, Benchmarking current-to-voltage amplifiers for quantum transport measurements (2026), arXiv:2604.01234 [cond-mat.mes-hall]. 
+
+> 42
+
+C. Zhang, Y. Li, and J. Li, Review of Scientific Instruments 97 ,043705 (2026). 
+
+> 43
+
+National Instruments Corp., NI X Series Data Acquisition User Manual , National Instruments, Austin, TX (2016), accessed: 2023-10-27. 
+
+> 44
+
+Y. Zhang, K. Qu, T. Pan, Y. Zhang, L. Wang, and H. Chen, Nature Communications 16 , 7692 (2025). 
+
+> 45
+
+Henkel Adhesive Technologies, Technical Data Sheet: STYCAST 2850FT (Two Component, Thermally Conductive, Epoxy En-capsulant) , Henkel Corporation (2024), accessed: 2026-05-02. 
+
+> 46
+
+Texas Instruments, Precision logarithmic and log ratio amplifier (LOG104) (2024). 
+
+> 47
+
+A. I. Yanson, Atomic chains and electronic shells: quantum mechanisms for the formation of nanowires , Ph.D. thesis, Leiden University, Leiden, The Netherlands (2001). 
+
+> 48
+
+C. Sabater, W. Dednam, M. R. Calvo, M. A. Fern´ andez, C. Un-tiedt, and M. J. Caturla, Phys. Rev. B 97 , 075418 (2018). 
+
+> 49
+
+J. R. Taylor, An Introduction to Error Analysis: The Study of Uncertainties in Physical Measurements , 2nd ed. (University Sci-ence Books, Sausalito, CA, 1997). 
+
+> 50
+
+I. G. Hughes and T. P. A. Hase, Measurements and their Un-certainties: A practical guide to modern error analysis (Oxford University Press, Oxford, UK, 2010). 
+
+> 51
+
+M. L. Trouwborst, E. H. Huisman, F. L. Bakker, S. J. van der Molen, and B. J. van Wees, Phys. Rev. Lett. 100 , 175502 (2008). 
+
+> 52
+
+C. J. Fall, N. Binggeli, and A. Baldereschi, Phys. Rev. B 61 , 8489 (2000). 
+
+> 53
+
+P. Virtanen, R. Gommers, T. E. Oliphant, et al. , Nature Methods 
+
+17 , 261 (2020). 
+
+> 54
+
+Python Core Team, Python: A dynamic, open source program-ming language , Python Software Foundation (2026). 
+
+> 55
+
+K. H. Nguyen and S. Lenfant, Nanotechnology 37 , 202001 (2026). 
+
+> 56
+
+N. Noei, A. Weismann, and R. Berndt, Beilstein Journal of Nan-otechnology 9, 3048 (2018). 9
+
+SUPPLEMENTARY MATERIAL A. Logarithmic Amplifier: Power Supply and Shielding Details 
+
+To ensure the optimal performance of the custom log-arithmic amplifier, the power supply rails require strict filtering. To mitigate high-frequency noise and prevent detrimental oscillations, these rails are heavily decoupled by a network of bypass capacitors (C1–C4) connected to the common ground (Pin 6). Additionally, pins 2 and 7 of the LOG104 are kept as non-connected (NC) to pre-vent parasitic interference with the highly sensitive signal traces. 
+
+B. MCBJ costs 
+
+The table S1 accounts for all essential components, in-cluding the 3D-printed vacuum chamber, the integrated MCBJ assembly, and the custom logarithmic amplifi-cation system. By disclosing these costs alongside our open-source design files, we aim to provide a transpar-ent reference for researchers seeking to implement high-performance, cost-effective quantum transport experi-ments. TABLE S1: Cost breakdown of the custom MCBJ setup components.                 
+
+> Component Description Estimated Cost ( e)
+> Vacuum Chamber 3D-printed (Resin/Filament) ∼30–50 ILOGA Amplifier Custom PCB (6-layer) + Components ∼25–50 Mechanical Control Micrometer screw and springs ∼35–60 Piezoelectric Actuator Low-cost stack/plate piezo ∼100–300
+> Total System Estimated total investment ∼190 –460
+
+C. Determination of the Apparent Work Function 
+
+The ϕ is extracted from the exponential tunneling regime during the contact formation process. By tak-ing the natural logarithm of Eq. (1) from the main text, the conductance decay is linearized as follows: ln( G) = ln( Gi) −
+
+ 2√2meϕ
+
+ℏ
+
+
+
+z = ln( Gi) − Sz (S1) To determine ϕ, a least-squares linear fit is applied di-rectly to the experimental data within the tunneling regime. The resulting slope S from this fit corresponds to the theoretical prefactor 2 √2meϕ/ ℏ. By isolating the work function, we obtain: 
+
+ϕ = ℏ2
+
+8me
+
+S2 (S2) As illustrated in Fig. S1, this methodology allows for the clear differentiation of the metallic (upper), tunnel-ing (middle), and non-validity (lower) regions, yielding a high-quality linear fit ( R2 = 0 .9851). 
+
+FIG. S1: Representative formation trace. The blue points represent the experimental measurements, while the continuous red line corresponds to the least-squares linear fit applied in the tunneling regime. The pink high-lighted area shows the valid measurement range; in con-trast, the grey area indicates the unreliable region caused by the logarithmic amplifier architecture (for more de-tails, see 41 ). The legend displays the extracted slope ex-pressed in decades per nanometer. To illustrate the extraction process, we calculate the ϕ
+
+for the experimental slope of Sdec = 5 .099 dec/nm shown in the figure. First, we convert the experimental slope from decades per nanometer to the natural logarithm scale ( S) and express it in inverse ˚ Angstr¨ oms (˚ A−1): 
+
+S = Sdec ln(10) = 5 .099 × 2.3026 
+
+≈ 11 .741 nm −1 = 1 .174 ˚ A−1 (S3) Next, we evaluate the constant prefactor ℏ2/8me from Eq. (S2). To do this explicitly and avoid cumbersome exponents, it is highly convenient to multiply both the numerator and the denominator by the speed of light squared ( c2). This allows us to express the term using well-known fundamental physics constants in electron-volts: 
+
+ℏ2
+
+8me
+
+= ℏ2c2
+
+8mec2 = (ℏc)2
+
+8( mec2) (S4) We can now substitute the standard values for the electron rest mass energy ( mec2 ≈ 511 × 10 3 eV) and the reduced Planck constant multiplied by the speed of light ( ℏc ≈ 197 .327 eV · nm). Converting the latter into ˚Angstr¨ oms (1 nm = 10 ˚ A) yields ℏc ≈ 1973 .27 eV · ˚A. Substituting these values, we obtain the numerical con-stant: (ℏc)2
+
+8( mec2) = (1973 .27 eV · ˚A) 2
+
+8 × 510 999 eV ≈ 0.9525 eV · ˚A2 (S5) 10 Finally, by substituting this constant and our pre-viously converted experimental slope ( S = 1 .174 ˚ A−1)back into Eq. (S2), we obtain the final apparent work function: 
+
+ϕ ≈ 0.9525 · (1 .174) 2 ≈ 1.312 eV (S6) To complete the analysis and rigorously quantify the uncertainty of the measurement, we perform a standard error propagation based on Eq. (S2). Given the quadratic dependence of the work function on the slope ( ϕ ∝ S2), the relative error of ϕ is twice the relative error of S:∆ϕϕ = 2 ∆SS = 2 ∆Sdec 
+
+Sdec 
+
+(S7) For the representative fit shown in the figure, the sta-tistical error of the slope extracted from the least-squares regression is ∆ Sdec = 0 .04 dec/nm. Applying this uncer-tainty to our previously calculated value, the absolute error is: ∆ϕ = 2 ϕ
+
+ ∆Sdec 
+
+Sdec 
+
+
+
+= 2(1 .312 eV) 
+
+ 0.04 5.099 
+
+
+
+≈ 0.02 eV (S8) Therefore, directly incorporating the fitting error, the final apparent work function extracted from this individ-ual trace is rigorously reported as: 
+
+ϕ = 1 .31 ± 0.02 eV (S9)  
+
+> D. Statistical Analysis of Slopes and Work Functions
+
+To experimentally validate our statistical framework, it is necessary to analyze the probability distributions of the extracted tunneling parameters. As previously dis-cussed, the raw tunneling slopes ( S) are subject to ran-dom experimental atomic configuration, leading them to follow a normal distribution. Because the apparent work function depends quadratically on this slope ( ϕ ∝ S2), fundamental probability theory dictates that its statisti-cal behavior must inherently transform into a non-central 
+
+χ2 distribution. Figure S2 directly illustrates this math-ematical relationship for a representative dataset: the inset confirms the Gaussian nature of the experimental slopes, while the main panel demonstrates the excellent agreement of the corresponding work function histogram with the predicted χ2 model.  
+
+> E. Sensitivity Analysis and Piezoelectric Calibration
+
+Given the quadratic dependence of ϕ on the tunneling slope S, any uncertainty in the piezoelectric displace-ment calibration ( z) propagates quadratically into the work function calculation ( δϕ/ϕ ≈ 2 · δz/z ). To quantify this effect, we processed the same raw Au dataset (under room conditions) evaluating three scenarios: a nominal 
+
+FIG. S2: Statistical analysis of the tunneling parameters. The main panel displays the apparent work function his-togram fitted with a non-central χ2 distribution, follow-ing our theoretical derivation. To justify this, the inset shows the histogram of the raw tunneling slopes, which, as can be seen, is perfectly fitted by a normal distribu-tion. calibration, and deviations assuming a ±10% calibration error. This margin of error is standard in the litera-ture when calibrating displacement using the first three atomic contacts 40 . As shown in Fig. S3 and summarized in Table S2, while the absolute position of the distri-bution peak shifts due to the induced calibration error, the relative shape of the distribution and the physical conclusions regarding environmental degradation remain completely unaffected. TABLE S2: Summary of the ϕmode for the same Au dataset at room conditions, processed under different piezoelectric calibration factors.       
+
+> Calibration Scenario ϕmode (eV)
+> Nominal −10% error 1.10 Nominal calibration 0.89 Nominal +10% error 0.74
+
+11 (a) (b) (c) 
+
+FIG. S3: Impact of piezoelectric calibration uncertainty on the apparent work function. Panel (b) displays the data processed with the nominal calibration factor. For comparison, panels (a) and (c) show the same dataset assuming a −10% and +10% calibration error, respectively. This 10% margin corresponds to the typical uncertainty expected when calibrating experimental data using the first three atomic contacts, as reported in 40 .

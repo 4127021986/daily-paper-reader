@@ -1,0 +1,446 @@
+Title: Design and commissioning of a windowless gas-target system for high-current beams at JUNA
+
+URL Source: https://arxiv.org/pdf/2609.08782v1
+
+Published Time: Wed, 09 Sep 2026 04:02:46 GMT
+
+Number of Pages: 29
+
+Markdown Content:
+# Design and commissioning of a windowless gas-target system for high-current beams at JUNA 
+
+Xuyang Wang a,1 , Fuqiang Cao b,c,1 , Weike Nan a, ∗, Gang Lian b,c, ∗, Wei Nan b,c ,Hongwei Huang b, Yuchen Jiang b,d,e , Jingyu Dong b, Minghao Zhu b, Yuwen Chen b, Yihui Liu b, Jinlong Ma b,f , Yueran Wang a, Jie Chen a, Yunju Li b,c ,Shengquan Yan b,c , Youbao Wang b,c , Xiao Fang g, Luohuan Wang h, Yangping Shen b,c , Bing Guo b,c,i , Weiping Liu a,b,c, ∗
+
+> a
+
+Department of Physics, Southern University of Science and Technology, Shenzhen, 518055, Guangdong, China 
+
+> b
+
+China Institute of Atomic Energy, Beijing, 102413, China 
+
+> c
+
+Jinping Deep Underground Frontier Science and Dark Matter Key Laboratory of Sichuan Province, Liangshan, 615000, China 
+
+> d
+
+Institute of High Energy Physics, Chinese Academy of Sciences, Beijing, 100049, China 
+
+> e
+
+University of Chinese Academy of Sciences, Beijing, 100049, China 
+
+> f
+
+College of Nuclear Science and Technology, Beijing Normal University, Beijing, 100875, China 
+
+> g
+
+Sino-French Institute of Nuclear Engineering and Technology, Sun Yat-sen University, Zhuhai, 519082, China 
+
+> h
+
+School of Mathematics and Physics, Handan University, Handan, 056005, China 
+
+> i
+
+School of Physics, Xi’an Jiaotong University, Xi’an, 710049, China 
+
+Abstract 
+
+Windowless gas targets avoid the beam-energy loss and straggling introduced by entrance foils and are therefore well suited for direct measurements of low-energy nuclear reactions. A windowless gas-target system designed for operation with milliampere beams has been developed for the Jinping Underground Nu-clear Astrophysics facility (JUNA). The system combines three-stage differen-tial pumping, closed-loop gas recovery and purification, a constant-temperature power-compensation calorimeter, and a position-resolved target-thickness mon-itor based on secondary elastic scattering. Stable operation was achieved over a target-pressure range of 1–3 mbar , with pressure fluctuations below 1% during 
+
+> ∗
+
+Corresponding authors. 
+
+Email addresses: 12432067@mail.sustech.edu.cn (Xuyang Wang), 
+
+nanwk@sustech.edu.cn (Weike Nan), lgang@ciae.ac.cn (Gang Lian), wpliu@ciae.ac.cn 
+
+(Weiping Liu) 
+
+> 1
+
+These authors contributed equally to this work. arXiv:2609.08782v1 [astro-ph.GA] 8 Sep 2026 8 h of continuous circulation, while the accelerator-side pressure was maintained at approximately 10 −4 Pa . The closed-loop gas-circulation system maintained stable target conditions, while gas-transport calculations indicated that the axial pressure nonuniformity remained within approximately 1.6% under representa-tive operating conditions. Calorimeter measurements were consistent with the thermal calculations, supporting the sensitivity correction used for beam-power determination. Beam commissioning with 14 N( p, γ )15 O and 12 C( p, γ )13 N at the 
+
+600 kV Cockcroft–Walton accelerator of the China Institute of Atomic Energy (CIAE) demonstrated stable operation of the gas-target and γ-ray detection systems and provided information on the influences of reaction position and beam heating. These results demonstrate the operating stability and diagnos-tic capability of the system for future high-current, low-energy nuclear-reaction measurements at JUNA. 
+
+Keywords: Windowless gas target, High-current ion beam, Differential pumping, Beam calorimetry, Beam heating, Underground nuclear astrophysics 
+
+1. Introduction 
+
+Nuclear astrophysics seeks to understand the origin and evolution of the el-ements through the nuclear reactions occurring in stars and other astrophysical environments. At the Gamow energies characteristic of stellar burning, charged-particle reaction cross sections are strongly suppressed by the Coulomb barrier, and direct measurements are limited by both extremely low reaction yields and environmental backgrounds [1, 2]. Underground laboratories substantially sup-press cosmic-ray-induced backgrounds and thereby provide favorable conditions for extending direct measurements towards lower energies [3, 4, 5]. For nuclides such as hydrogen, helium, and neon that are commonly employed in gaseous form, gas targets provide an important experimental approach. Conventional gas cells confine the target gas with entrance foils, but the additional beam-energy loss and energy straggling introduced by the foil increase the uncertainty in the reaction energy and become particularly detrimental at low beam ener-2gies. Windowless gas targets avoid this limitation by using differential pumping to connect a finite-pressure target chamber directly to the high-vacuum accel-erator beam line [6]. Windowless gas targets have enabled a number of important measurements in nuclear astrophysics. At LUNA, differentially pumped recirculating gas targets have been used for direct measurements of the key pp-chain reaction 
+
+> 3
+
+He( α, γ )7Be [7, 8], the CNO-cycle bottleneck reaction 14 N( p, γ )15 O [3], and 
+
+> 22
+
+Ne( p, γ )23 Na [9, 10]. In particular, the windowless-gas-target measurement of 14 N( p, γ )15 O extended the direct determination of the total cross section to-wards stellar energies and substantially improved the experimental constraint on the CNO-cycle reaction rate. In addition to extended static gas targets, facilities such as JENSA have developed high-density windowless gas-jet tar-gets for reaction studies in inverse kinematics and with rare-isotope beams [11]. These developments demonstrate that windowless gas targets can provide suf-ficient target thickness while eliminating the entrance-foil contribution to the beam-energy uncertainty. At beam currents approaching the milliampere level, however, the main chal-lenges shift from the entrance window to target operation and beam-on diagnos-tics. The increased gas load must be handled while maintaining both the target pressure and the high vacuum required by the accelerator, and enriched target gas must be efficiently recovered and purified. Beam heating reduces the local gas density along the beam path, causing the effective target thickness to differ from that inferred from static pressure and temperature measurements [12]. In addition, charge exchange between the beam and target gas modifies the trans-mitted charge-state distribution and can compromise beam normalization based on Faraday-cup charge integration [13, 14]. High-current windowless gas targets therefore require not only stable differential pumping and gas circulation, but also independent diagnostics of the incident-particle number and effective target thickness under beam-on conditions. The Jinping Underground Nuclear Astrophysics facility (JUNA) was estab-lished at the China Jinping Underground Laboratory to perform direct low-3energy nuclear-reaction measurements with intense light-ion beams [15, 16, 17]. In this work, we present a windowless gas-target system developed for high-current operation at JUNA, incorporating three-stage differential pump-ing, closed-loop gas recovery and purification, a constant-temperature power-compensation calorimeter, and a position-resolved target-thickness monitor based on secondary elastic scattering. Off-beam circulation tests and gas-transport simulations are used to characterize the pressure stability and static axial pres-sure distribution in the target chamber under closed-loop operation. Exper-imental measurements and thermal simulations are used to characterize the calorimeter response and determine the sensitivity correction required for beam-power measurement. Beam commissioning with 14 N( p, γ )15 O and 12 C( p, γ )13 N
+
+was performed using the 600 kV Cockcroft–Walton accelerator at the China In-stitute of Atomic Energy (CIAE) to evaluate the combined operation of the windowless gas target and the γ-ray detection system and to investigate the target response under beam irradiation. 
+
+2. Windowless gas-target design and diagnostic development 
+
+JUNA exploits the low-background environment of the Jinping underground laboratory and its high-intensity beams to perform direct measurements of key nuclear reactions relevant to stellar evolution and nucleosynthesis. Several reac-tions of interest, including the neutron-source reaction 22 Ne( α, n )25 Mg in mas-sive stars and the solar-fusion reaction 3He( α, γ )7Be , require isotopically en-riched gaseous targets. Accordingly, in addition to the 90 ◦ solid-target station, JUNA is equipped with a windowless gas-target station located on the 45 ◦ beam line. The overall layout of the JUNA accelerator and experimental stations is shown in Fig. 1 At the low energies relevant to nuclear astrophysics, the small reaction cross sections impose stringent requirements on beam intensity, effective target thick-ness, target stability, and reaction-energy control. For example, LUNA em-ployed a windowless 3He gas target operated at approximately 0.7, mbar , to-4Gas target  
+
+> Detection terminal
+> (solid target) Quadrupole
+> lenses
+> Analyzing magnet
+> Acceleration
+> tube Figure 1: Schematic layout of the JUNA experimental terminal.
+
+gether with a 4He + beam of about 250 , μ A, for direct measurements of the 
+
+> 3
+
+He( α, γ )7Be reaction [8]. JUNA, in comparison, can provide helium beams at the milliampere level [18]. While the increased beam intensity improves the achievable reaction yield, it also places more stringent requirements on the op-eration and diagnostics of a windowless gas target. The larger gas load requires stable differential pumping and gas circulation, beam heating modifies the lo-cal gas density along the beam path and hence the effective target thickness, and charge exchange between the beam and target gas reduces the reliability of conventional Faraday-cup measurements. High-current operation therefore requires not only a stable pressure gradient between the target chamber and the accelerator beam line, but also dedicated diagnostics for the effective target thickness and incident-particle flux. To address these requirements, the present system was developed in three ar-eas: gas circulation, effective target-thickness monitoring, and incident-particle flux determination. It comprises a closed-loop gas-recovery and purification system, a position-resolved target-thickness monitor based on secondary elastic scattering, and a constant-temperature power-compensation calorimeter. The following sections describe the design and operating principles of these subsys-tems, together with the corresponding experimental tests and numerical simu-5lations. 
+
+2.1. Gas Circulation System 
+
+During operation of a windowless gas target, target gas continuously escapes through the conductance-limiting tubes into the differential-pumping stages and is removed by the corresponding pump trains. Direct discharge of the pump exhaust would result in substantial consumption of isotopically enriched gas. Recirculation is therefore necessary for long-duration operation, but repeated circulation may introduce or accumulate residual impurities from outgassing and small leaks. The present system consequently combines gas recovery with purification in a closed loop: the exhaust from the differential-pumping stages is collected, purified, and returned to the target chamber. The windowless gas-target station is shown in Fig. 2. Gas 
+
+Purification System 
+
+ECODRY Plus 
+
+HP 700 
+
+ACP 28 
+
+WS 2001 
+
+WS 501 
+
+ATH 1603M 
+
+Beam 
+
+Gas Chamber 
+
+> Figure 2: Windowless gas-target station.
+
+A schematic of the target chamber, three differential-pumping stages, and gas-circulation and purification unit is shown in Fig. 3. The first differential 6stage receives the largest gas load and is evacuated by a Roots-pump train. The second and third stages employ turbomolecular pumps backed by dry pumps to progressively reduce the pressure towards the accelerator beam line. The exhaust lines of the pump trains are combined into a common recovery line. The recovered gas passes through condensation and zeolite-adsorption units to remove condensable species and residual impurities accumulated during circu-lation. A make-up gas branch between the purification and gas-supply units compensates for unavoidable gas losses during operation and maintenance. The purified gas is then returned to the target chamber through a regulating valve controlled by an MKS 250 unit. In this way, differential pumping, gas recovery, purification, loss compensation, and controlled gas supply form a continuous closed-loop system. Source Gas          
+
+> MKS 250
+> Calorimeter Target Chamber 1st Stage 2nd Stage
+> PT
+> P1P2P3
+> HP 700
+> ACP 28
+> ACP 28
+> ECODRY Plus
+> ATH 1603M
+> WS 2001
+> WS
+> 501
+> 3rd Stage
+> Gas Purification
+> System
+> Figure 3: Schematic of the target chamber, three-stage differential-pumping system, and closed-loop gas-circulation and purification unit.
+
+Gas recovery and pressure control are also important features of other win-dowless gas-target systems used for nuclear astrophysics. The recirculating 7static gas target at LUNA has been operated over target pressures of approxi-mately 0.5–4.0 mbar , with the gas inlet regulated to maintain the target pres-sure at the 0.5% level [10]. The windowless gas-target system developed for CASPAR also incorporates recovery, cleaning, and recompression of enriched target gas, although quantitative long-term pressure-stability data were not re-ported in the original system description [19]. As a complementary example of differential-pumping performance under a high gas load, the Felsenkeller gas-jet target maintains a pressure of approximately 4.5 × 10 −8 hPa in the third differ-ential stage over nozzle-inlet pressures up to 6 bar [20]. This value characterizes the isolation of the accelerator vacuum rather than the long-term stability of a recirculating target. To characterize the long-term stability of the JUNA system, closed-loop circulation tests were performed at target-chamber pressures of approximately 1, 2 and 3 mbar . Each operating condition was maintained continuously for 
+
+8 h , while the pressures in the target chamber and the first two differential stages were recorded simultaneously. Figure 4 shows the pressure histories. During stable operation, the target-chamber pressure fluctuated by less than 
+
+1% .Throughout these measurements, the pressure in the third differential stage on the accelerator side remained at approximately 10 −4 Pa , demonstrating that the required high-vacuum condition could be maintained simultaneously with mbar-level target operation. The gas-circulation flow rate was recorded simultaneously during the cir-culation tests. To investigate gas transport between the target chamber and the differential-pumping region under closed-loop operation, a numerical model including the target chamber, conductance-limiting tube, and first differential stage was established [21]. As the pressure decreases from the mbar range in the target chamber to the Pa range in the first differential stage, the Slip Flow for-mulation was adopted to account for wall-slip effects in the low-pressure region. For a representative operating condition with the target chamber stabilized at 
+
+2 mbar , the measured circulation flow rate was 1052 sccm , and the calculated pressures in the target chamber and first differential stage agreed with the cor-81.0e+00 2.0e+00 3.0e+00 mbar target pressure 4.0e-02 8.0e-02 1.2e-01 mbar 1st stage pressure 0 2 4 6 85.0e-05 1.5e-04 2.5e-04 Hours mbar 2nd stage pressure Figure 4: Pressure histories during eight-hour gas-circulation stability tests at target-chamber pressures of approximately 1, 2 and 3 mbar .
+
+responding experimental values. The simulated velocity and pressure fields are shown in Fig. 5. Under this condition, the static pressure variation along the beam direction within the effective beam region remained below 1.6% , which is of the same order of magnitude as the spatial pressure non-uniformity reported for the LUNA windowless gas target [6]. 
+
+(a) (b) Figure 5: Slip-flow simulation at 1052 sccm : (a) gas-speed field; (b) pressure field. 
+
+92.2. Target Thickness Monitoring System 
+
+Beam heating increases the gas temperature in the vicinity of the beam axis and consequently reduces the local gas number density [12]. Under beam-on conditions, the gas density along the interaction region can therefore differ from that inferred from the static target-chamber pressure and temperature. As a result, the effective target thickness cannot in general be determined solely from the measured pressure, temperature, and geometrical length. To obtain position-dependent information on the gas density during beam operation, a target-thickness monitoring system based on secondary elastic scat-tering was developed, as shown in Fig. 6. A movable sampling tube is installed at an angle of 20 ◦ with respect to the beam axis and can be translated along the interaction region by a motorized drive. A thin carbon foil is mounted at the bend of the tube. Taking the 3He( α, γ )7Be measurement as an example, incident α particles are first elastically scattered by 3He nuclei in the target gas. A fraction of the scattered particles enters the sampling tube and subse-quently undergoes a second elastic-scattering process on the carbon foil before reaching the downstream silicon detector. Scanning the sampling tube along the beam axis therefore provides a position-dependent probe of the gas target under beam-on conditions. The secondary-scattering stage is introduced primarily to reduce the particle rate incident on the silicon detector. According to the elastic-scattering mea-surements of Paneru et al. [22], the 3He + 4He cross section below Eα = 900 keV 
+
+is largely described by Rutherford scattering. Using this approximation, the rate of primary elastically scattered α particles at Eα = 900 keV and a beam current of 2 mA is estimated to be Rpri ≈ 9.6 × 10 8 s−1. This corresponds to a mean interval of approximately 1.0 ns between successive events, far below the characteristic processing time of conventional silicon-detector spectroscopy electronics. For the geometry shown in Fig. 6, a 15 μg/cm 2 12 C foil is used as the secondary-scattering foil, and 4He particles scattered by approximately 20 ◦ are selected. The estimated counting rate at the silicon detector is thereby reduced 10 Figure 6: Geometry of the target-thickness monitoring system. The movable sampling tube scans along the beam axis, while secondary elastic scattering from the carbon foil provides additional geometrical and rate selection before the particles reach the silicon detector. 
+
+to Rsec ≈ 2.5 × 10 3 s−1, corresponding to a transmission fraction of 
+
+Rsec 
+
+Rpri 
+
+≈ 2.6 × 10 −6.
+
+The resulting rate is within the practical operating range of conventional sili-con charged-particle spectroscopy electronics, allowing the position-dependent scattering yield to be recorded without excessive detector count rate. 
+
+2.3. Calorimeter Structure and Simulation 
+
+Charged particles undergo charge exchange while traversing the target gas. For the effective gas length of the present system, the charge-state distribu-tion of the transmitted beam approaches equilibrium at a target pressure of approximately 1 mbar . Based on the measurements of Meckbach et al. [14], an approximate estimate for an α beam at Ecm = 380 keV indicates that the particle number inferred from the Faraday-cup charge is only about 73% of the actual value. Gas ionization can further affect the collected charge [23], 11 as can secondary-electron emission from beam-line components. We therefore developed a constant-temperature power-compensation calorimeter that is in-dependent of the transmitted charge-state distribution. The calorimeter body is made of copper, with four cartridge heaters installed near the beam entrance to provide adjustable compensation power. Three ther-mocouples are arranged along the beam axis, and a water-cooling channel at the downstream end provides a stable heat-sink boundary. The overall struc-ture and beam direction are shown in Fig. 7(a). The residual kinetic energy of particles reaching the calorimeter is deposited as heat. The number of particles reaching the calorimeter can therefore be determined from the deposited thermal power as 
+
+Ncal =
+
+Z Wb(t)
+
+Ecal 
+
+dt, 
+
+where Wb(t) is the deposited beam power and Ecal is the energy deposited by each particle in the calorimeter. The calorimeter operates in a constant-temperature power-compensation mode. Without beam, the cartridge-heater power is first set to W0. After the temperature at monitoring point i reaches a steady value, this temperature, 
+
+Ti, 0, is taken as the reference. Following beam injection, the heater power is gradually reduced to Wh until the monitoring point returns to and remains at 
+
+Ti, 0. Because the beam and cartridge heaters differ in both source location and energy-deposition profile, equal changes in beam and heater power generally do not produce identical temperature responses at the same monitoring point. The thermal sensitivities of monitoring point i to heater power and deposited beam power are therefore defined as 
+
+Sh,i = ∆Ti
+
+∆Wh
+
+, Sb,i = ∆Ti
+
+∆Wb
+
+.
+
+For conditions relevant to the 3He( α, γ )7Be experiment, a centre-of-mass en-ergy of Ecm = 380 keV and a 4He 2+ beam intensity of 0.5 pmA correspond to an incident beam power of approximately 443 W . The simulated axial temperature 12 distribution under this representative condition is shown in Fig. 7(b). All three thermocouples are located in smoothly varying regions of the temperature field, away from the steep gradient near the beam-deposition region, making them suitable reference points for constant-temperature power compensation. Beam  
+
+> Copper Calorimeter Body
+> Cartridge Heaters
+> Cooling Channel
+> Thermocouples
+> (a) (b) Figure 7: Calorimeter structure and thermal simulation: (a) cutaway view of the calorimeter assembly; (b) simulated axial temperature distribution under the representative beam condi-tion.
+
+The thermal model was evaluated under heater-only operation using both transient and steady-state measurements. Figure 8(a) shows the temperature evolution at the three monitoring points when a total heater power of 1000 W 
+
+was applied at t = 30 s and switched off at t = 8 min . Figure 8(b) compares the measured temperatures with the corresponding model predictions over a cartridge-heater power range of 200 –1200 W . The calculated temperature re-sponses agree closely with the measurements over the investigated power range. A temperature-reading uncertainty of 0.1 K was propagated through the local temperature–power relation to estimate the corresponding uncertainty in the inferred power. The model accurately reproduces not only the heating and cooling transients but also the absolute steady-state temperatures at all three monitoring points over the tested power range, demonstrating its capability to 13 quantitatively describe both the transient and steady-state thermal responses of the calorimeter. Together with the approximately linear temperature–power response over the investigated operating range, these results support treating 
+
+Sh,i and Sb,i as constants within their corresponding working ranges. With unchanged cooling boundaries, the temperature changes produced by the reduction in heater power and by the deposited beam power balance when monitoring point i returns to its reference temperature. The deposited beam power is therefore given by 
+
+Wb = ( W0 − Wh) Sh,i 
+
+Sb,i 
+
+.
+
+Thus, the sensitivity ratio Sh,i /S b,i provides the conversion between the change in compensation-heater power and the deposited beam power. The thermal model was used to determine the responses of the different monitoring positions to the two heat sources and thereby obtain the sensitivity correction required for constant-temperature power compensation. Near the representative beam power of 443 W , the beam powers obtained from the sensitivity relation when each of the three monitoring points is used in turn as the constant-temperature reference are shown in Fig. 8(c). When moni-toring point 2 is used as the compensation reference, the simulated sensitivities to beam power and heater power are Sb = 0 .0404 K /W and Sh = 0 .0379 K /W,respectively, giving a sensitivity ratio of Sh/S b ≈ 0.938 . Thus, directly equating the reduction in heater power with the deposited beam power would introduce a systematic deviation of approximately 6.2% . The sensitivity correction arising from the different spatial distributions of the two heat sources must therefore be included in constant-temperature power-compensation measurements. These results demonstrate the necessity of the model-based power-conversion relation and provide the basis for quantitatively determining the particle flux reaching the calorimeter. 14 0 2 4 6 8 10 12 14 16 Time (min) 010 20 30 40 Temperature (°C) 
+
+> Experiment Simulation
+
+(a) 0 200 400 600 800 1000 1200  
+
+> Heating power (W)
+> 010 20 30 40 50
+> Temperature (°C)
+> Experiment Simulation
+
+(b) 480 520 560 600 640 Heating power (W) 380 420 460 500 Beam power (W)  
+
+> Point 1 Point 2 Point 3
+
+(c) 
+
+Figure 8: Calorimeter response and beam-power conversion. (a) Transient temperature re-sponse; (b) steady-state temperature versus heater power; (c) beam power inferred using each monitoring point as the compensation reference. Symbols denote experimental measurements, while lines represent the thermal-model calculations. The shaded bands indicate the propa-gated power uncertainty associated with a 0.1 K uncertainty in the temperature measurement. 
+
+3. Beam commissioning measurements 
+
+3.1. Experimental setup and calibration 
+
+Ground-level beam commissioning was performed using the 600 , kV Cockcroft– Walton accelerator at the China Institute of Atomic Energy (CIAE) to charac-terize the operation of the windowless gas target under beam irradiation. The narrow resonance in 14 N( p, γ )15 O and the direct-capture reaction 12 C( p, γ )13 N
+
+were selected as benchmark reactions to examine the target response under different operating conditions. 15 Both measurements used the same windowless gas-target assembly. The proton beam passed through the three differential-pumping stages and the conductance-limiting tube before entering the target chamber. Reaction γ rays were detected by an external LaBr 3(Ce) detector [24], and the transmitted beam was collected by a downstream Faraday cup. Target and differential-stage pres-sures, Faraday-cup current, live time, and γ-ray spectra were recorded for each run. The detector energy response and full-energy peak efficiency were calibrated using a 152 Eu source. The source spectrum and the live-time-normalized back-ground spectrum are shown in Fig. 9. Peak centroids and net areas were ob-tained after background subtraction. The isolated peaks indicated by the red arrows were used for the energy and efficiency calibrations, whereas the closely spaced peaks indicated by the blue arrows were excluded because their areas could not be determined reliably. A linear relation between channel number and the known γ-ray energies was used for the energy calibration. 500 750 1000 1250 1500 1750 2000  
+
+> Eγ(keV) 10 0
+> 10 1
+> 10 2
+> 10 3
+> 10 4
+> 10 5
+> 10 6
+> 10 7
+> Counts / 10 keV 778.9 keV 867.38 keV 964.08 keV 1299.14 keV 1408.0 keV 1085.87 keV 1112.07 keV Source Background
+
+Figure 9: Energy-calibrated 152 Eu source spectrum (black) and live-time-normalized back-ground spectrum (green). Peaks indicated by red arrows were included in the energy and full-energy peak-efficiency calibrations, whereas closely spaced peaks indicated by blue arrows were excluded because reliable peak separation was not possible. 
+
+The source activity at the measurement time was calculated as 
+
+A(texp ) = A0 exp 
+
+
+
+− texp 
+
+T1/2
+
+(ln 2) 
+
+
+
+,
+
+16 where A0 is the certified source activity and T1/2 is the half-life of 152 Eu . The absolute full-energy peak efficiency was then obtained from 
+
+εE (Eγ ) = Nγ
+
+tlive A(texp )Iγ
+
+,
+
+where Nγ , Iγ , and tlive are the net peak area, emission probability, and live time, respectively. Its energy dependence was fitted using 
+
+ln εE (Eγ ) = 
+
+> 3
+
+X
+
+> k=0
+
+ak (ln Eγ )k .
+
+The axial response was measured by placing the 152 Eu source at several positions along the beam axis. At each position, the efficiency relative to the detector-centre position was determined from the selected γ-ray lines. The de-tector geometry was also implemented in Geant4 to calculate the corresponding position dependence. As shown in Fig. 10(b), the Geant4 calculation repro-duces the measured axial variation over the investigated range. The position-dependent efficiency used in the subsequent analysis was written as 
+
+ε(Eγ , z ) = εE (Eγ )fz (z). (1) Here, fz (z) is the relative axial response obtained from the Geant4 calculation and normalized at the detector-centre position. The absolute full-energy peak efficiency and axial response are shown in Fig. 10. In Fig. 10(a), the points represent the 152 Eu measurements and the curve shows the fitted energy dependence. In Fig. 10(b), the points represent the measured relative efficiencies and the dashed line shows the Geant4 calculation. 17 800 900 1000 1100 1200 1300 1400 
+
+Eγ (keV) 
+
+> 1.0 1.1 1.2 1.3 1.4 1.5
+> εE (%)
+
+(a) −100 −50 0 50 100 
+
+z (mm)  
+
+> 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+> η(z)/ η(0)
+
+(b)      
+
+> Figure 10: LaBr 3(Ce) detector efficiency calibration: (a) absolute full-energy peak efficiency as a function of γ-ray energy, with the curve representing the efficiency fit; (b) relative axial efficiency, with points representing the 152 Eu measurements and the dashed line representing the Geant4 calculation.
+
+3.2. 14 N( p, γ )15 O commissioning measurement 
+
+The 14 N( p, γ )15 O commissioning measurement was performed using N2 as the target gas, with the incident proton energy scanned over 300 –310 keV . After losing energy in the upstream beam line and target gas, the beam passed through the well-known narrow resonance at Ep = 278 keV , corresponding to the Ex =7556 keV excited state in 15 O [25, 26, 27, 28, 29]. The dominant decay branch of this state populates the 6171 .86 keV level with a branching ratio of 58 .4 ±
+
+0.3% [25]. The corresponding primary γ ray at approximately 1384 keV was therefore selected for the yield analysis. A representative γ-ray spectrum over the full measured energy range is shown in Fig. 11. The primary transitions from the 7556 keV resonance state to the 
+
+6791 , 6172 , and 5181 keV levels are identified, together with the subsequent transitions from these excited states to the ground state. The 511 keV annihi-lation peak and the intrinsic 138 La background feature are also indicated in the spectrum. The simultaneous observation of the primary and secondary transi-tions provides a clear identification of the 14 N( p, γ )15 O reaction and confirms the spectroscopic response of the γ-ray detection system during beam commis-18 sioning. Among these transitions, the strong 7556 → 6172 primary transition near 1384 keV was used for the subsequent yield analysis. 0 1000 2000 3000 4000 5000 6000 7000 Eγ (keV) 05000 10000 15000 20000 25000 Counts / 10 keV 
+
+> 511 keV 7556 - 6791 7556 - 6172 ¹³ ⁸La (1436+32 keV) 7556 - 5181 5181 - 0 6172 - 0 6791 - 0
+
+Figure 11: Representative γ-ray spectrum from the 14 N( p, γ )15 O commissioning measurement over the full measured energy range. The principal primary and secondary transitions associ-ated with the Ex = 7556 keV resonance are indicated, together with the 511 keV annihilation peak and the intrinsic 138 La background feature. 
+
+For each scan point, the net area of the 1384 keV peak was extracted and normalized to the charge collected by the downstream Faraday cup. As the incident proton energy increased, the position at which the beam reached the narrow-resonance energy moved through the gas target towards the detector. Because the detection efficiency varies with the reaction position, the measured yield exhibited a corresponding energy dependence. A Bayesian analysis was performed to describe the multi-energy scan data. The model incorporated the adopted resonance strength [28, 29], effective stop-ping power, the 1384 keV branching ratio [25], and the position-dependent de-tection efficiency shown in Fig. 10(b). The beam-energy loss before the effective target region and an overall normalization factor were treated as free parameters and jointly constrained by the measured yields at all scan energies. Figure 12 compares the charge-normalized measured yields with the poste-rior predictions. Over Ep = 300 –310 keV , the resonance-reaction position moved through the target region towards the detector as the incident energy increased. 19 The measured yield varied consistently with the detection efficiency at the cor-responding reaction position, and the model reproduced this energy dependence well. These results show that the observed yield variation is consistent with the movement of the narrow-resonance reaction position within the target region. 300 302 304 306 308 310 Ep (keV) 0.6 0.8 1.0 1.2 1.4 1.6 1.8 1384 keV yield (10 6 counts / C)     
+
+> 68% credible interval Posterior median Experimental data
+> Figure 12: Bayesian analysis of the charge-normalized 1384 keV yield as a function of incident proton energy. Points denote the measured data, the solid line represents the posterior median prediction, and the shaded band indicates the 68% posterior predictive interval.
+
+3.3. 12 C( p, γ )13 N commissioning measurement 
+
+Recent prompt-γ and activation measurements have provided high-precision data for the low-energy excitation function of 12 C( p, γ )13 N [30, 31, 32, 33], making this reaction a suitable benchmark for studying beam-heating effects in the gas target. Measurements were performed at Ep ≈ 315 keV , and the corresponding γ-ray spectrum is shown in Fig. 13. The ground-state direct-capture peak of 12 C( p, γ )13 N is clearly identified near 2.2 MeV .Within the effective target region to which the detector has appreciable sen-sitivity, the proton energy loss along the beam direction is approximately 9 keV ,corresponding to a change in the reaction cross section of less than 9% . In com-parison, the detection efficiency varies more strongly with the reaction position, as shown in Fig. 10(b). The measured γ-ray yield is therefore predominantly 20 500 750 1000 1250 1500 1750 2000 2250  
+
+> Eγ(keV)
+> 10 1
+> 10 2
+> 10 3
+> 10 4
+> Counts / 10 keV
+> 12 C(p, γ)13 N
+> Beam Background
+
+Figure 13: Measured 12 C( p, γ )13 N spectrum at Ep = 315 keV . The ground-state capture peak used to determine the effective proton energy in the target is indicated. 
+
+weighted by the position-dependent detection efficiency, with reactions occur-ring closer to the detector contributing more strongly. This spatial weighting allows the centroid energy of the direct-capture peak to be used to infer the local proton energy in the effective reaction region near the detector. For γ rays observed at approximately 90 ◦ with respect to the beam direction, the local proton energy in the laboratory frame, Ep, lab , is obtained by including the recoil of 13 N:
+
+Ep, lab = M13 
+
+M13 − mp
+
+Eγ + E2
+
+> γ
+
+2M13 c2 − Q
+
+!
+
+,
+
+where mp and M13 are the proton and 13 N masses, respectively, and Q is the reaction Q value. The corresponding effective beam-energy loss within the gas target was then determined as 
+
+∆Ebeam = Ep, in − Ep, lab ,
+
+where Ep, in denotes the proton energy at the entrance of the effective gas-target region after accounting for the upstream beam-energy loss, and Ep, lab is the effective proton energy inferred from the measured γ-ray peak centroid. 21 To quantify the change in effective gas density caused by beam heating, a beam-heating factor was defined as 
+
+hbeam = ∆Ebeam 
+
+∆Etheory 
+
+,
+
+where ∆Etheory is the proton energy loss calculated for the static target-gas density in the absence of beam heating. The molecular number density was obtained from the measured target pressure and temperature using the ideal-gas equation of state, and proton stopping powers in CO 2 were taken from SRIM [34] and interpolated to the corresponding proton energies. Since the stopping power varies only weakly over the relevant energy interval, hbeam 
+
+approximately represents the ratio of the effective beam-on gas density to the static gas density. The extracted hbeam values are shown in Fig. 14 as a function of the nominal beam-power deposition per unit target length estimated from the Faraday-cup current, 
+
+ dW dx 
+
+
+
+> F C
+
+= dE dx IF C 
+
+e ,
+
+where dE/dx is the proton stopping power in CO 2, IF C is the current col-lected by the Faraday cup, and e is the elementary charge. The error bars were obtained by propagating the uncertainties of the fitted γ-ray peak centroids through the calculation of hbeam . The measured hbeam decreases systematically with increasing deposited power per unit length, providing a direct characteri-zation of the reduction in effective gas density induced by beam heating during gas-target operation. 22 0 200 400 600 800 
+
+> μ
+
+dW dx 
+
+> ¶
+> FC
+
+(mW/cm) 0.7 0.8 0.9 1.0 1.1 1.2 
+
+> hbeam
+
+P = 0.75 mbar P = 1.05 mbar P = 1.11 mbar Figure 14: Effective beam-heating factor as a function of the nominal beam-power deposition per unit target length estimated from the Faraday-cup current, (dW/dx )F C . Different symbols denote the target pressures, and the error bars include the propagated uncertainties of the fitted peak centroids. 
+
+4. Implications for high-current gas-target operation 
+
+The commissioning measurements provide direct information on the response of the gas target under beam irradiation. In the 14 N( p, γ )15 O scans, the mea-sured yield follows the change in detection efficiency as the narrow-resonance position moves through the target. The 12 C( p, γ )13 N measurements similarly show a systematic reduction in effective gas density with increasing deposited beam power. These results establish the main trends associated with reaction position and beam heating under the tested operating conditions. In both analyses, however, the beam intensity was derived from the charge collected by the downstream Faraday cup. For an extended gas target, charge exchange changes the charge-state distribution of the transmitted beam, while ionization of the target gas can introduce additional contributions to the col-lected charge. The Faraday-cup current therefore does not provide a sufficiently direct measure of the incident-particle number for an absolute comparison with other measurements. The commissioning results are consequently used here 23 to characterize the relative response of the system rather than to establish an absolute beam-normalized benchmark. The calorimeter and target-thickness monitor developed in this work extend these measurements toward a fully quantitative treatment. The calorimeter determines the beam intensity from deposited power without relying on the transmitted charge state, while the secondary elastic-scattering monitor pro-vides position-dependent target information under beam irradiation. Together, they allow the beam normalization and effective target thickness to be deter-mined independently, providing the additional constraints required for subse-quent high-current measurements at JUNA. 
+
+5. Conclusions 
+
+A high-current windowless gas-target system has been developed for low-energy nuclear-reaction measurements at JUNA. The system combines three-stage differential pumping, closed-loop gas recovery and purification, and dedi-cated diagnostics for beam intensity and effective target thickness. Stable circu-lation in the mbar pressure range was achieved while maintaining high vacuum on the accelerator side, demonstrating the capability required for extended op-eration with valuable isotopic gases. Gas-transport studies provided an estimate of the pressure variation within the target region, while thermal measurements and simulations established the sensitivity correction required for calorimetric beam determination. The position-resolved target-thickness monitor provides a dedicated approach for future beam-on characterization of the effective tar-get density. Commissioning measurements with 14 N( p, γ )15 O and 12 C( p, γ )13 N
+
+demonstrated the combined operation of the gas target and γ-ray detection system and provided experimental information on the target response under beam conditions. Together, these results establish the principal operating and diagnostic capabilities of the JUNA windowless gas-target system. The system is intended for subsequent measurements with isotopic gases, including 3He( α, γ )7Be and 22 Ne( α, n )25 Mg . Efficient gas recovery and purifi-24 cation will reduce the consumption of 3He and enriched 22 Ne and help maintain stable target conditions during extended measurements, while calorimetric beam normalization and position-resolved target monitoring provide the diagnostics required for precision measurements. Combined with the high-current beams and low-background underground environment of JUNA, these capabilities pro-vide a basis for extending direct measurements of key nuclear-astrophysics re-actions toward lower energies. 
+
+Acknowledgements 
+
+This work was supported by the National Natural Science Foundation of China (Grant Nos. 12435010, 12605238, 11490560, 12475120, 12441507, 11875329, 12405162), the National Key R&D Program of China (Grant No. 2022YFA1602301), the Jinping Deep Underground Frontier Science and Dark Matter Key Labora-tory of Sichuan Province (Grant No. YLDC-ZBA-Z2025459), and the CNNC Fundamental Research Project. 
+
+References 
+
+[1] E. G. Adelberger, A. García, R. G. Hamish Robertson, et al., Solar fusion cross sections. II. the pp chain and CNO cycles, Reviews of Modern Physics 83 (2011) 195–245. doi:10.1103/RevModPhys.83.195. [2] M. Aliotta, R. Buompane, M. Couder, et al., The status and future of di-rect nuclear reaction measurements for stellar burning, Journal of Physics G: Nuclear and Particle Physics 49 (2022) 010501. doi:10.1088/1361-6471/ac2b0f. [3] H. Costantini, A. Formicola, G. Imbriani, M. Junker, C. Rolfs, F. Strieder, LUNA: a laboratory for underground nuclear astrophysics, Reports on Progress in Physics 72 (2009) 086301. doi:10.1088/0034-4885/72/8/086301. 25 [4] T. Szűcs, D. Bemmerer, T. Cowan, et al., Shallow-underground acceler-ator sites for nuclear astrophysics: Is the background low enough?, The European Physical Journal A 48 (2012) 8. doi:10.1140/epja/i2012-12008-7. [5] C. Broggini, D. Bemmerer, A. Caciolli, D. Trezzi, LUNA: Status and prospects, Progress in Particle and Nuclear Physics 98 (2018) 55–84. doi:10.1016/j.ppnp.2017.09.002. [6] C. Casella, H. Costantini, A. Lemut, et al., A new setup for the un-derground study of capture reactions, Nuclear Instruments and Methods in Physics Research Section A 489 (2002) 160–169. doi:10.1016/S0168-9002(02)00577-6. [7] F. Confortola, D. Bemmerer, H. Costantini, et al., Astrophysical 
+
+S factor of the 3He( α,γ)7Be reaction measured at low energy via prompt and delayed γ detection, Physical Review C 75 (2007) 065803. doi:10.1103/PhysRevC.75.065803. [8] H. Costantini, D. Bemmerer, F. Confortola, A. Formicola, G. Gyürky, et al., The 3He( α,γ)7Be S-factor at solar energies: The prompt 
+
+γ experiment at LUNA, Nuclear Physics A 814 (2008) 144–158. doi:10.1016/j.nuclphysa.2008.09.014. [9] F. Cavanna, R. Depalo, M.-L. Menzel, et al., A new study of the 
+
+> 22
+
+Ne(p, γ)23 Na reaction deep underground: Feasibility, setup, and first ob-servation of the 186 kev resonance, The European Physical Journal A 50 (2014) 179. doi:10.1140/epja/i2014-14179-5. [10] F. Ferraro, M. P. Takács, D. Piatti, et al., A high-efficiency gas target setup for underground experiments, and redetermination of the branching ratio of the 189.5 kev 22 Ne(p, γ)23 Na resonance, The European Physical Journal A 54 (2018) 44. doi:10.1140/epja/i2018-12476-7. [11] K. Schmidt, K. A. Chipps, S. Ahn, et al., Status of the JENSA gas-jet target for experiments with rare isotope beams, Nuclear Instru-26 ments and Methods in Physics Research Section A 911 (2018) 1–9. doi:10.1016/j.nima.2018.09.052. [12] J. Gorres, K. U. Kettner, H. Krawinkel, C. Rolfs, The influence of intense ion beams on gas target densities, Nuclear Instruments and Methods 177 (1980) 295–303. doi:10.1016/0029-554X(80)90036-1. [13] S. K. Allison, Experimental results on charge-changing collisions of hydrogen and helium atoms and ions at kinetic energies above 0.2 kev, Reviews of Modern Physics 30 (4) (1958) 1137–1168. doi:10.1103/RevModPhys.30.1137. [14] W. Meckbach, I. B. Nemirovsky, Charge equilibrium of helium ions in helium gas from 60 to 840 kev, Physical Review 153 (1) (1967) 13–18. doi:10.1103/PhysRev.153.13. [15] W. Liu, Z. Li, J. He, et al., Progress of jinping underground laboratory for nuclear astrophysics (JUNA), in: EPJ Web of Conferences, Vol. 109, 2016, p. 09001. doi:10.1051/epjconf/201610909001. [16] W. Liu, Z. Li, J. He, et al., Commissioning of underground nuclear astro-physics experiment JUNA in china, in: EPJ Web of Conferences, Vol. 260, 2022, p. 08001. doi:10.1051/epjconf/202226008001. [17] T. Kajino, Underground laboratory JUNA shedding light on stel-lar nucleosynthesis, Nuclear Science and Techniques 34 (2023) 42. doi:10.1007/s41365-023-01196-1. [18] W. Liu, JUNA Collaboration, Progress of underground nu-clear astrophysics JUNA, Nuclear Physics A 1060 (2025) 123112. doi:10.1016/j.nuclphysa.2025.123112. [19] D. Robertson, M. Couder, U. Greife, F. Strieder, M. Wiescher, Under-ground nuclear astrophysics studies with CASPAR, in: EPJ Web of Con-ferences, Vol. 109, 2016, p. 09002. doi:10.1051/epjconf/201610909002. 27 [20] A. Yadav, D. Bemmerer, F. Donat, J. Dudutis, S. Göhler, M. Görler, M. Hilz, A. Irman, M. Mackeviči¯ ut˙ e, K. Schmidt, M. Sobiella, V. Tomkus, K. Zuber, Gas-jet target with online interferometric thickness measurement for nuclear astrophysics, Nuclear Instruments and Methods in Physics Re-search Section A 1082 (2026) 171034. doi:10.1016/j.nima.2025.171034. [21] Y. Jiang, G. Lian, X. Fang, Y. Li, F. Cao, W. Nan, S. Zeng, Y. Shen, W. Liu, Study on differential structure and thermal effects of win-dowless gas target for deep-underground nuclear astrophysical exper-iments, Atomic Energy Science and Technology 58 (S) (2024) 1–8. doi:10.7538/yzk.2024.youxian.0170. [22] S. N. Paneru, C. R. Brune, D. Connolly, et al., Elastic scattering of 
+
+> 3
+
+He+ 4He with the SONIK scattering chamber, Physical Review C 109 (2024) 015802. doi:10.1103/PhysRevC.109.015802. [23] M. E. Rudd, R. D. DuBois, L. H. Toburen, C. A. Ratcliffe, T. V. Goffe, Cross sections for ionization of gases by 5–4000-kev protons and for electron capture by 5–150-kev protons, Physical Review A 28 (6) (1983) 3244–3257. doi:10.1103/PhysRevA.28.3244. [24] E. V. D. van Loef, P. Dorenbos, C. W. E. van Eijk, K. W. Krämer, H. U. Güdel, Scintillation properties of LaBr 3:Ce 3+ crystals: fast, efficient and high-energy-resolution scintillators, Nuclear Instruments and Methods in Physics Research Section A 486 (1–2) (2002) 254–258. doi:10.1016/S0168-9002(02)00712-X. [25] A. Formicola, G. Imbriani, H. Costantini, et al., Astrophysi-cal S-factor of 14 N(p, γ)15 O, Physics Letters B 591 (2004) 61–68. doi:10.1016/j.physletb.2004.03.092. [26] R. C. Runkle, A. E. Champagne, C. Angulo, C. Fox, C. Iliadis, R. Longland, J. Pollanen, Direct measurement of the 14 N(p, γ)15 O S factor, Physical Review Letters 94 (2005) 082503. doi:10.1103/PhysRevLett.94.082503. 28 [27] D. Bemmerer, F. Confortola, A. Lemut, et al., Low energy measurement of the 14 N(p, γ)15 O total cross section at the LUNA underground facility, Nu-clear Physics A 779 (2006) 297–317. doi:10.1016/j.nuclphysa.2006.09.001. [28] M. Marta, E. Trompler, D. Bemmerer, et al., Resonance strengths in the 
+
+> 14
+
+N(p, γ)15 O and 15 N(p, αγ )12 C reactions, Physical Review C 81 (2010) 055807. doi:10.1103/PhysRevC.81.055807. [29] G. Gyurky, Z. Halasz, G. G. Kiss, et al., Resonance strengths in the 
+
+> 14
+
+N(p, γ)15 O astrophysical key reaction measured with activation, Physi-cal Review C 100 (2019) 015805. doi:10.1103/PhysRevC.100.015805. [30] G. Gyurky, L. Csedreki, T. Szucs, G. G. Kiss, Z. Halasz, Z. Fulop, Cross section measurement of the 12 C(p, γ)13 N reaction with activation in a wide energy range, The European Physical Journal A 59 (2023) 59. doi:10.1140/epja/s10050-023-00974-0. [31] J. Skowronski, E. Masha, D. Piatti, et al., Improved S factor of the 
+
+> 12
+
+C(p, γ)13 N reaction at E = 320 –620 keV and the 422 kev resonance, Phys-ical Review C 107 (2023) L062801. doi:10.1103/PhysRevC.107.L062801. [32] L. Csedreki, G. Gyürky, T. Szűcs, Precise resonance parameter mea-surement in the 12 C(p, γ)13 N astrophysically important reaction, Nuclear Physics A 1037 (2023) 122705. doi:10.1016/j.nuclphysa.2023.122705. [33] K.-U. Kettner, H. W. Becker, C. R. Brune, R. J. deBoer, J. Gör-res, D. Odell, D. Rogalla, M. Wiescher, Absolute cross section of the 12 C(p, γ)13 N reaction, Physical Review C 108 (2023) 035805. doi:10.1103/PhysRevC.108.035805. [34] J. F. Ziegler, M. D. Ziegler, J. P. Biersack, SRIM—the stopping and range of ions in matter (2010), Nuclear Instruments and Meth-ods in Physics Research Section B 268 (11–12) (2010) 1818–1823. doi:10.1016/j.nimb.2010.02.091. 29

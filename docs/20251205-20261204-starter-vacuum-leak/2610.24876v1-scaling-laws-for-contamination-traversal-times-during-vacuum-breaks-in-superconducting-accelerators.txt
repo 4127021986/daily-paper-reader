@@ -1,0 +1,696 @@
+Title: Scaling laws for contamination traversal times during vacuum breaks in superconducting accelerators
+
+URL Source: https://arxiv.org/pdf/2610.24876v1
+
+Published Time: Tue, 20 Oct 2026 01:21:53 GMT
+
+Number of Pages: 11
+
+Markdown Content:
+# Scaling laws for contamination traversal times during vacuum breaks in superconducting accelerators 
+
+Yinghe Qi, 1, 2 Qutadah Rababah, 1, 2 and Wei Guo 1, 2, a) 
+
+> 1)
+
+National High Magnetic Field Laboratory, Tallahassee, FL 32310, USA 
+
+> 2)
+
+Department of Mechanical and Aerospace Engineering, FAMU-FSU College of Engineering, Florida State University, Tallahassee, FL 32310, USA 
+
+A sudden loss of vacuum in a superconducting radio-frequency (SRF) accelerator drives warm gas into the evacuated beamline, where it propagates through interconnected SRF cavities cooled by liquid helium, caus-ing surface contamination, intense heat deposition, and dangerous pressure buildup. Yet predicting how such a failure propagates through realistic multicell cavities has remained difficult because compressible gas dy-namics, condensation and cryogenic heat transfer are strongly coupled. Here we develop and experimentally validate a multidimensional computational framework that resolves these processes, and apply it to a full-scale nine-cell SRF cavity. We find that the repeated cell geometry produces staircase-like gas-front propagation, as impingement, recirculation and localized cryopumping strongly retard the bulk flow within each cell. Across a broad range of breach sizes, the cavity traversal time follows a robust power-law scaling with leakage area, providing quantitative guidance for the response time of beamline isolation and protection systems. The simulations also reveal a geometry-confined Mach disk whose position and size track the advancing gas front, suggesting that its acoustic emission could potentially enable rapid, non-invasive detection and localization of vacuum failures. These findings pave the way for a new generation of predictive diagnostics and protection strategies to safeguard large-scale superconducting accelerators. 
+
+INTRODUCTION 
+
+Superconducting radio-frequency (SRF) cavities form the backbone of many modern high-energy particle accelera-tors, where reliable operation requires ultraclean beam-lines maintained under ultra-high vacuum and at cryo-genic temperatures 1–3 . As shown in Fig. 1a, a typical SRF cryomodule contains a string of multicell cavities connected through a common beam vacuum and cooled by surrounding liquid helium (LHe), with many cry-omodules linked in series to form an extended accelerator beamline. In facilities such as the European XFEL and LCLS-II, these beamlines extend over kilometer scales 4,5 ,making a sudden loss of beamline vacuum (SLV) a partic-ularly serious failure scenario. Following a breach, room-temperature gas rushes into the evacuated beamline and rapidly condenses on the cryogenic cavity inner surfaces. The resulting heat load drives intense helium boil-off and pressure buildup, while the advancing gas can transport frost, particulates, and other contaminants deep into the cavity string 6–10 . Such an event threatens both cryogenic safety and the stringent cleanliness required for SRF op-eration, potentially degrading cavity performance and causing prolonged accelerator downtime. Limiting its extent requires rapid detection, isolation, and pressure relief 7,9,11–13 . The effectiveness of these protection mea-sures ultimately depends on a fundamental time scale: how rapidly does the invading contamination front prop-agate through a cryogenic accelerator beamline? Predicting this propagation time turns out to be a challenging task because the underlying processes are 
+
+> a) Email: wguo@famu.fsu.eng.edu
+
+strongly coupled. Cryocondensation continuously re-moves mass, momentum, and energy from the invad-ing gas, causing the cryogenic wall to act as a dis-tributed cryopump 14,15 . Meanwhile, the growing frost layer and associated heat transfer alter the wall temper-ature and local condensation rate, creating a dynamic feedback between gas flow, deposition, and the surround-ing LHe 16–18 . This coupling is further complicated by the repeated contractions and expansions of multicell SRF cavities, which produce jets, recirculation, and shocks. The contamination traversal time is thus governed not simply by gas expansion, but by the complex, transient interplay of all these physical processes. Early vacuum-loss experiments at CEBAF, the Euro-pean XFEL, Fermilab, and other facilities established that gas propagation during an SLV can be dramati-cally slower than expansion into a warm vacuum 6–8,12,19 .These experiments provided valuable insight under realis-tic accelerator conditions, but their scale and complexity make systematic variation of the governing parameters difficult. This motivated our controlled laboratory stud-ies using uniform LHe-cooled tubes, where the leak con-ditions and helium state could be varied systematically. These experiments quantified the strong deceleration of the gas front and enabled one-dimensional models that successfully reproduced measured gas-front trajectories, determined the characteristic heat load, and predicted the freeze range 16,17,20–26 . The uniform-pipe simplifica-tion that made these studies systematic, however, also removed the repeated expansions and restrictive irises of actual SRF cavities, where multidimensional flow can substantially alter gas transport and deposition. A pre-dictive, cavity-resolved framework connecting leak con-ditions to contamination traversal time in realistic SRF beamlines has therefore remained lacking. arXiv:2610.24876v1 [physics.acc-ph] 17 Oct 2026 2Here we bridge this gap by developing a cavity-resolved numerical framework, validating it against controlled vacuum-break measurements in both uniform and non-uniform tube systems, and applying it to a full-scale nine-cell TESLA-type SRF cavity. The simulations reveal how the repeated cavity geometry reshapes the advancing flow through strong impingement and recirculation, produc-ing a distinct cell-by-cell progression of the macroscopic contamination front. By varying the leakage area, we identify a robust scaling law for the cavity traversal time that links breach severity to the response time window available for beamline isolation. The simulations further reveal an intriguing Mach disk confined near the cav-ity iris whose position and size evolve with the advanc-ing contamination front. This coupling between a local-ized shock structure and the global propagation dynamics suggests that its acoustic signature could potentially en-able rapid, non-invasive tracking of vacuum-break events. Together, these results connect cavity-scale SLV dynam-ics to practical strategies for protecting and monitoring superconducting accelerator beamlines. 
+
+> RESULTS
+
+Multidimensional modeling of vacuum-break propagation 
+
+To describe SLV propagation beyond the uniform-tube approximation, we extended our previous one-dimensional model 16,17,26 to a two-dimensional axisym-metric framework that resolves both axial and radial mo-mentum transport. This allows flow separation, recir-culation, jetting, and shock formation to emerge natu-rally in non-uniform beamline geometries. We adopt the Reynolds-averaged conservation equations for mass, mo-mentum, and total energy to describe the transient evo-lution of the compressible gas flow 27,28 :
+
+∂ρ g
+
+∂t + ∇ · (ρgu) = Sm, (1) 
+
+∂(ρgu)
+
+∂t + ∇ · (ρguu ) = −∇ Pg + ∇ · τ eff + Su, (2) 
+
+∂(ρgE)
+
+∂t + ∇ · 
+
+[
+
+u(ρgE+Pg )
+
+]
+
+= ∇ · (keff ∇Tg)+ ∇ · (τ eff · u) + Sh.
+
+(3) Here ρg , u, and Tg denote the gas density, velocity, and temperature, respectively. The total specific energy is 
+
+E = Ei + 12 |u|2, where the specific internal energy Ei and gas pressure Pg can be obtained from tabulated property data as functions of ρg and Tg.The effective stress tensor τ eff and effective thermal conductivity keff appearing in Eqs. (2) and (3) are defined as τ eff = μeff 
+
+[∇u + ( ∇u)T − 23 (∇ · u)I] and keff = kg +
+
+cpμt/P r t, respectively 27,28 . Here μeff = μ + μt is the effective dynamic viscosity, with μ and μt denoting the gas molecular and turbulent viscosities, respectively; kg
+
+is the molecular thermal conductivity of the gas, cp is its specific heat, and P r t is the turbulent Prandtl number. The turbulent viscosity μt, which enters both μeff and 
+
+keff , is evaluated using the standard k–ε model 29,30 as 
+
+μt = Cμρgk2/ε , where k is the turbulent kinetic energy, 
+
+ε is its dissipation rate, and Cμ = 0 .09 is the standard model constant 30 . The transport equations for k and 
+
+ε are solved concurrently with the mean-flow equations; their full forms together with the turbulence-production term are provided in Methods. The remaining source terms in Eqs. (1)–(3) describe the coupling of cryocondensation to the gas dynamics. An wall-surface condensation flux ˙mc produces a volu-metric mass sink Sm = − ˙mc/δ grid in the first layer of fluid cells adjacent to the cryogenic wall, where δgrid is the wall-normal thickness of the adjacent cell. The asso-ciated momentum and energy sinks are Su = Smu and 
+
+Sh = SmE, respectively. Cryocondensation is treated consistently in the turbulence equations through the cor-responding sinks Sk = Smk and Sε = Smε. Thus, deposi-tion removes mass together with the momentum, energy, and turbulent quantities carried by that mass. For closure, the wall-surface condensation flux is de-termined using the Hertz–Knudsen relation 31 :˙mc =
+
+√ Mg
+
+2πR 
+
+[
+
+σc
+
+Pg
+
+√Tg
+
+− σe
+
+Psat (Ts)
+
+√Ts
+
+]
+
+, (4) where Mg is the gas molar mass, R is the universal gas constant, Ts is the instantaneous frost-surface tempera-ture, and Psat (Ts) is the corresponding saturation vapor pressure. The coefficients σc and σe are the condensa-tion and evaporation coefficients, respectively. While σe
+
+is typically close to unity 17 , σc depends on the local de-gree of supercooling, which we model as σc = SD h. Here, 
+
+SD = [ Tsat (Pg ) − Ts]/T sat (Pg ) is the degree of supercool-ing, and h is an empirical exponent to be determined from the uniform-tube validation described below. Through-out our simulations, the frost surface remains supercooled (SD > 0); as it warms, SD decreases and cryocondensa-tion weakens. The frost-surface temperature Ts in Eq. (4) is not pre-scribed, but evolves dynamically through the coupled thermal response of the growing frost layer, the solid wall, and the surrounding LHe bath. The frost thickness increases according to ∂δ SN /∂t = ˙mc/ρ SN , where ρSN is the density of frost layer 16,17 . Meanwhile, Ts and the wall temperature Tw are obtained simultaneously from tran-sient energy balances that account for energy deposited by the condensing gas, gas-to-frost heat transfer, conduc-tion through the frost layer, and heat rejection from the outer wall to the LHe bath. This thermal coupling closes the feedback between cryocondensation and wall heating. The full thermal model and its numerical implementation are given in Methods. 
+
+Experimental validation of the model 
+
+We validated the model in two stages, beginning with the extensively characterized uniform-tube configuration, 3
+
+cadb                 
+
+> tr (s)
+> x(m) 0123540.0 0.5 1.0 1.5 2.0 Exp Sim
+> t(s)
+> Tw (K) 00.25 1.25 1.5 246810 12 14 16 Exp Sim LHe Kapton Heater LN 2Shield S.S. Trasition Section Uniform Helical Tube Test Section N2Tank Pump Vent
+> Vacuum Vessel 70 K Shield 5 K Shield Support Post Helium Gas Return Pipe A SRF Cavity: LHe Vessel Cernox Sensors Tube-cell Test Section Solenoid Valve Venturi Tube 0.5 0.75 1.0
+> Cer Sen S1
+> S2S3
+> Sen
+> Tube-cell
+> Cer
+> Sen S4
+> S5
+> S6
+> S7
+> S6
+> S5
+> S4
+> S3
+> S2
+> S1S1
+> S7
+> A Cavity Cell
+
+Fig. 1. Experimental apparatus and uniform-tube validation of the vacuum-break model. a Schematic of a TESLA-type cryomodule showing the string of multicell superconducting radio-frequency (SRF) cavities connected through a common beam vacuum. b Schematic of our vacuum-break experimental apparatus. The uniform helical tube is shown installed in the LHe cryostat, while the alternative tube-cell test section is illustrated separately at left, together with the surface thermometers used to track gas-front propagation indicated along the tube. c Measured and simulated transient wall-temperature responses at the sensor locations along the uniform tube following a 100-kPa vacuum breach. d Corresponding gas-front arrival time tr
+
+as a function of streamwise distance x, with the local arrival defined by Tw = 4 .7 K. 
+
+where the streamwise propagation provides a controlled setting for constraining the cryocondensation model and determining the optimal parameter h. We then tested the model with the fixed h against the helix-cavity configu-ration to assess its ability to capture geometry-induced multidimensional transport. For the first stage, we used the uniform helical copper tube, with an inner diameter of Di = 25 .4 mm and a length of 5.75 m, previously characterized over a broad range of vacuum-break conditions 17,24,25,32 . The experi-mental apparatus (Fig. 1b) consists of a 230-L nitrogen reservoir initially at 100 kPa, a fast-acting solenoid valve, and an inline venturi that regulates the mass flow. The incoming gas passes through a temperature-controlled stainless-steel transition section maintained above 77 K before entering the copper test section immersed in a 4.2-K LHe bath. Although operational SRF cavities are generally cooled by superfluid helium (He II), our previ-ous uniform-tube measurements showed only minor dif-ferences in gas-front propagation between normal LHe and He II 17,24 .For a 100-kPa vacuum breach, the calculated transient wall-temperature responses closely reproduce the mea-surements at the sensor locations along the uniform tube (Fig. 1c). We define the local arrival of the gas front by the wall-temperature threshold Tw = 4 .7 K. The corre-sponding arrival times increase strongly and nonlinearly with streamwise distance as continuous cryocondensation progressively removes mass from the advancing gas and decelerates the front. The simulation captures this be-havior closely (Fig. 1d). An optimal value of h = 1 .3 was obtained by minimizing the overall discrepancy between the measured and calculated arrival times. For the second stage, the uniform helical tube test section was replaced by a custom tube-cell section con-taining a cylindrical copper cell between the third and fourth turns (Fig. 1b). The tube inner diameter remains 
+
+Di = 25 .4 mm, while the cell inner diameter and length are set to 3 Di and 1 .8Di, respectively, to mimic the char-acteristic geometric proportions of a typical SRF cavity cell 1. The remaining apparatus and the 100-kPa vent-ing condition were unchanged. Six surface thermome-ters were mounted along the test section, with S4 lo-cated immediately upstream of the cell, S5 on the cell lateral wall, and S6 immediately downstream of the cell exit (Fig. 1b), allowing axial penetration through the cell and radial spreading toward the wall to be detected ex-perimentally. The corresponding two-dimensional com-putational domain and thermal boundary conditions are shown in Fig. 2a and b. The cell produces a clear departure from the mono-tonic propagation observed in the uniform tube. Exper-imentally, the gas front reaches the downstream sensor 
+
+S6 before the lateral-wall sensor S5 (see Fig. 2), even though S6 lies farther from the cell inlet. This arrival-time inversion indicates that the incoming gas penetrates rapidly through the central region of the expanded cell and reaches the downstream exit before sufficient radial transport occurs for substantial condensation on the cell lateral wall. The distinct time scales of axial penetration and radial filling provide direct experimental evidence of multidimensional SLV propagation. Using the same h = 1 .3 determined from the uniform-tube data, our tube-cell simulation reproduces the exper-4        
+
+> 2.6 2.8 3.0 0.44 0.48 0.52
+> LHe bath Gas front Tube heated by gas Steel section N㙱 Frost layer MLI Insulation Outlet N㙱 Gas Venturi Convection/Boiling GN㙱 Cell Inlet
+> OABCDEA1A2
+> A3C1
+> C2
+> C4
+> C3
+
+bc d                
+
+> 0.5 1.0 1.5 2.0 2.5 3.0 00.1 0.2 0.3 0.4 0.5 0.6
+> x(m)
+> tr (s) Exp Sim 00.2 0.4 0.6 0.8
+> t(s) 010 20 30 40 50
+> Tw (K) S1S2S3
+> S4(before cell) S5(cell) S6(after cell) 0.7
+
+a              
+
+> Fig. 2. Multidimensional model and tube-cell validation. a Schematic of the coupled gas-flow, cryocondensation, frost-growth, wall-heating, and LHe heat-transfer processes included in the model. bTwo-dimensional axisymmetric computational domain for the tube-cell test section. Detailed dimensions and boundary conditions are provided in Supplementary Table S1. c
+> Simulated transient wall-temperature responses at the experimental sensor locations (see Fig. 1b). dMeasured and simulated gas-front arrival times as a function of sensor position x, with the local arrival defined by Tw= 4 .7 K. The inset enlarges the region around the cell to resolve the arrival times at the closely spaced sensors S4,S5, and S6.
+
+imentally observed behavior nicely. The calculated wall-temperature traces at the sensor locations recover the 
+
+S4 → S6 → S5 arrival sequence (Fig. 2c), while the ar-rival times extracted from these traces closely match the measured values at the corresponding positions (Fig. 2d). This agreement demonstrates that our model captures the coupled axial and radial transport responsible for the observed arrival-time inversion, without any geometry-specific adjustment. 
+
+Multidimensional propagation and traversal-time scaling in a realistic SRF cavity 
+
+With the model validated, we next applied it to a full-scale nine-cell TESLA-type SRF cavity, adopting the standard niobium cavity geometry and dimensions shown in Fig. 3a 2. A vacuum breach was introduced at the inlet, with its severity characterized by the leakage-area ratio 
+
+LA = Srupture /S tube , where Srupture denotes the rupture area and Stube = πD 2 
+
+> i
+
+/4. We model the vacuum breach as a choked inlet, prescribing P0 = 100 kPa, T0 = 300 K, and an inlet Mach number Ma in = |u|/c g = 1, where cg
+
+is the local speed of sound. The cavity is initially evac-uated and cooled to 4.2 K, while the upstream steel sec-tion spans the thermal gradient from room temperature to the cryogenic cavity. We first examine a representa-tive severe breach with LA = 0 .2 and subsequently vary 
+
+LA from 0.05 to 0.50 to determine how the propagation depends on breach size. For LA = 0 .2, the macroscopic gas front traverses the nine-cell cavity in approximately 40 ms, but the propaga-tion is far from a simple axial advance. The axial mass-flux fields plotted in Fig. 3b reveal a repeated sequence of jetting, impingement, flow separation, and recircula-tion. After passing through each restrictive iris, the gas expands into the larger cell volume and impinges on the downstream wall near the junction of the elliptical and circular arcs. The flow then separates into two branches: an outer branch turns radially outward and recirculates toward the equator, producing regions of negative ρu x
+
+(see corresponding velocity-vector fields in Supplemen-tary Fig. S1), whereas an inner branch turns toward the axis and converges into a strong forward jet approach-ing the next iris. This sequence repeats from cell to cell, demonstrating how the cavity geometry continuously re-distributes axial momentum into radial motion and recir-culation. The full temporal evolution of the axial mass-flux field for LA = 0 .1, 0.3, and 0.5 are shown in Supple-mentary Video 1. The same flow structure strongly shapes the initial deposition of solid nitrogen. As shown in Fig. 3c, the frost thickness δSN is highly non-uniform when the gas first enters a cell, with deposition concentrated on the downstream wall near the impingement region. The spatial correspondence among the frost thickness, mass-deposition rate, and wall-temperature response (Supple-mentary Fig. S2) confirms that this localization is driven by the impinging flow. As the cell progressively fills, the deposition spreads over a larger surface area and the ini-tial aerodynamic bias weakens. By 40 ms, the frost layer in the first several upstream cells has become substan-tially more uniform, reaching a characteristic thickness of about 20 μm in the first three cells. Thus, the cav-ity geometry controls not only how the gas propagates but also where contamination and heat deposition are concentrated during the early stages of an SLV. To quantify this complex propagation, we integrate the local axial mass flux across each transverse section of the axisymmetric domain, ˙m = ∫ ρg ux 2πr dr , at axial inter-vals of ∆ x = 1 mm. The resulting instantaneous mass-flow profiles for LA = 0 .2 are shown in Fig. 4a. Their 5
+
+a
+
+Pressure inlet (100 kPa, 300 K, Ma in = 1) SS tube ( Twall from 300 K to 4.2 K) Nb cavity (LHe immersed, Twall = Ts(x, t) Pressure outlet (0 Pa) Central axis Cavity axis 
+
+l Riris 
+
+Requator 
+
+Rc ba
+
+x (m) 
+
+> r (m)
+
+0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 00.1 
+
+x (m) 010 20 0510 15 0510 
+
+> δSN  (μm) δSN  (μm) δSN  (μm)
+
+t = 5 ms 
+
+t = 20 ms 
+
+t = 40 ms 
+
+t = 5 ms 020 40 
+
+t = 40 ms 
+
+t = 20 ms 
+
+x (m) 
+
+ρgux (kg/m㙡·s) -0.1 00.1 
+
+> r (m)
+
+-0.1 00.1 
+
+> r (m)
+
+-0.1 00.1 
+
+> r (m)
+
+0.3 0.4 0.5 0.6 0.7 0.8 0.9 1 1.1 1.2 1.3 020 40 60 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 
+
+020 40 60 
+
+b c Cell iris 
+
+Fig. 3. Transient gas-flow and frost-deposition dynamics in a nine-cell TESLA cavity. a Computational domain and cavity geometry. The full nine-cell cavity and representative half-cell are shown with the standard TESLA mid-cell dimensions 2 :half-cell length l = 57 .7 mm, equator radius Requator = 103 .3 mm, iris radius Riris = 35 mm, circular-arc radius Rc = 42 mm, and elliptical-arc semi-axes a = 12 mm and b = 19 mm. The segmented thermal boundaries and choked inlet condition are also indicated. b Transient axial mass-flux ( ρg ux) fields at 5, 20, and 40 ms for a vacuum breach with leakage-area ratio LA = 0 .2. 
+
+c Spatiotemporal evolution of the solid-nitrogen frost thickness δSN along the cavity wall at 5, 20, and 40 ms. 
+
+oscillatory spatial structure reflects the repeated cavity geometry: although ρg ux becomes large near an iris be-cause the flow converges there, the integrated mass flow ˙m exhibits a local minimum because of the strongly re-duced cross-sectional area. We then introduce the macro-scopic gas-front position, xf , defined as the downstream-most axial location where ˙m(x, t ) reaches a threshold value of 10 −3 kg s −1 (see Fig. 4a). The resulting xf (t) trajectories for LA = 0 .05–0 .50 re-veal two distinct propagation scales (Fig. 4b). During the first few milliseconds, a low-density precursor ad-vances through the evacuated cavity much faster than the bulk gas, with an apparent propagation speed of or-der 10 3 m s −1. Because this precursor carries very little mass, however, the subsequent motion of the bulk front governs the transport of contamination through the cav-ity. In contrast to the smooth deceleration observed in a uniform tube, the bulk front advances in a pronounced staircase-like manner. Each plateau corresponds to a period during which the incoming gas expands into a cell, impinges on the downstream wall, recirculates, and undergoes intense cryocondensation before sufficient gas reaches the next iris for the front to advance into the sub-sequent cell. The staircase trajectory therefore provides a macroscopic manifestation of the repeated multidimen-sional flow pattern resolved in Fig. 3b. The duration of these cell-by-cell delays depends strongly on the breach size. We define the cavity traver-sal time ttrav as the time at which the bulk front reaches the exit of the ninth cell. As LA decreases, ttrav rises rapidly and nonlinearly (Fig. 4c). Over the simulated range, the dependence is described remarkably well by 
+
+ttrav = (5 .4 ms) · L−1.19 A ,
+
+with R2 > 0.999. This scaling directly connects the size of a vacuum breach to the time available before the macroscopic contamination front traverses the nine-cell cavity, providing a quantitative basis for evaluating the response times required for beamline isolation and machine-protection systems. 
+
+Shock dynamics and Mach-disk propagation 
+
+Besides the macroscopic gas transport, the simulations also reveal pronounced supersonic flow and shock for-mation within the cavity. The large pressure ratio be-tween the incoming gas and the evacuated beamline drives strongly underexpanded flow through the restric-tive irises. Simulated Schlieren fields based on ∇ρg
+
+and the corresponding centerline Mach-number profiles 6                              
+
+> t= 5 ms
+> t= 10 ms
+> t= 20 ms
+> t= 30 ms
+> t= 40 ms
+> LA= 0.20 0.20 0.00 0.05 0.10 0.15
+> ṁ (kg/s)
+> x(m) 1.3 1.1 0.3 0.5 0.7 0.9
+> t(ms) 050 100 150 200 0.0 0.2 0.4 0.6 0.8 1.0 1.2
+> xf (m)
+> LA=Srupture /Stube
+> 00.1 0.2 0.3 0.4 160 020 40 60 80 100 120 180
+> ttrav  (ms) Simulated ttrav at various LA
+> Fitted curve ttrav = a ∙LAb
+
+a b c1.4 0.05 0.10 0.20 0.30 0.40 0.50        
+
+> 0123450.4 0.6 0.8 1.0 1.2 1.4
+> 200 0.5 1.5
+> xf
+> P0= 100 kPa
+> LA:
+> T0= 300 K
+
+Fig. 4. Macroscopic gas-front propagation and traversal-time scaling in a nine-cell TESLA cavity. a Instantaneous axial mass-flow-rate ( ˙ m) profiles at selected times for a vacuum breach with leakage-area ratio LA = 0 .2. Vertical grey dashed lines mark the cavity irises. The macroscopic gas-front position xf is defined by the threshold ˙m = 0 .001 kg s −1 and indicated by + symbols. b Trajectories of xf for leakage-area ratios LA = 0 .05–0 .50. The inset enlarges the first 5 ms, revealing a rapidly propagating low-density precursor ahead of the bulk gas front. The subsequent trajectories exhibit a staircase-like progression associated with cell-by-cell propagation through the cavity. c Cavity traversal time ttrav , defined by the arrival of xf at the exit of the ninth cell, as a function of LA. The dashed curve is a power-law fit ttrav = aL b
+
+> A
+
+, with a = 5 .4 ms and b = −1.19. 
+
+(Fig. 5a and b) reveal two distinct classes of shock struc-tures. The first class consists of transient shocks that develop near the advancing gas front and migrate down-stream as successive cells fill. At 10 ms, pronounced supersonic-to-subsonic transitions are evident across the first several irises; by 50 ms the dominant transient signa-tures have shifted toward the sixth and seventh irises, and by 70 ms toward the final cells. These downstream shocks progressively weaken as the local cavity pressure rises and the pressure ratio across the preceding irises decreases, eventually disappearing as the pressure field relaxes. The full evolution of the Schlieren field for LA = 0 .1, 0.3, and 0.5 are shown in Supplementary Video 2. The second class consists of persistent shocks confined near the first two irises, where the continuous gas sup-ply from the 100-kPa upstream source maintains a large pressure difference. The most prominent of these shocks develops into a well-defined Mach disk near the first iris (Fig. 5c), exhibiting the characteristic structure of an underexpanded supersonic jet 33,34 , including an incident shock, a central normal Mach disk, a reflected shock, a triple point, and a slip line (Fig. 5d). In conventional free underexpanded jets, the Mach-disk position and diame-ter vary strongly with the jet-to-ambient pressure ratio. In the present cavity, however, the converging wall and restrictive iris geometrically confine the shock structure near the first-cell exit, similar to the confined Mach disks observed in convergent ducts 35 . The Mach disk therefore remains spatially anchored while its precise axial posi-tion xMD and diameter DMD evolve as the downstream pressure field changes. A striking connection emerges when these Mach-disk dimensions are compared with the position of the macro-scopic gas front. Across the simulated leakage-area ratios for which the Mach disk is resolved ( LA = 0 .05–0 .50), both xMD and DMD collapse onto approximately linear relationships with xf (Fig. 5e and f). Thus, although the primary Mach disk remains confined to a small region near the first iris, its subtle displacement and change in diameter encode the much larger-scale progression of the gas through the entire cavity. This establishes a direct coupling between a localized supersonic structure and the global SLV propagation state. 
+
+DISCUSSION 
+
+The traversal-time scaling and Mach-disk correlation of-fer complementary insights into two critical challenges in protecting superconducting accelerators: determining the time available for isolation, and enabling early de-tection of a vacuum breach. The traversal-time scaling can be understood from a simple physical argument. Un-der choked inflow at fixed upstream conditions, the gas supply rate is approximately proportional to the rupture area. If the amount of gas removed by cryocondensation as the contamination front advances through each cell varies only weakly with breach size, the traversal time should, to leading order, scale inversely with the gas sup-ply rate, yielding ttrav ∼ L−1A . The simulated exponent of −1.19 is close to this prediction, with the modest devi-ation likely reflecting the nonlinear evolution of cryocon-densation and wall heating. Importantly, this scaling re-lates breach size to the time available for protective ac-tion: detection, decision-making, and valve closure must all be completed before the contamination front reaches 7
+
+a b         
+
+> 024Ma Ma =u/cg@r= 0 012Ma
+> t= 50 ms
+> t= 70 ms 012Ma 01
+
+2 
+
+> Ma
+> t= 100 ms
+
+c                       
+
+> 1.1 1.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1
+> x(m)
+> r (m)
+> x(m) t = 100 ms -0.1 0.3 0.4 0.5 0.6 0.7 0.8 0.9 11.1 1.2 1.3 00.1 1.3 0.35 0.4 0.45 0.5 -0.04 -0.02 00.02 0.04
+> r (m)
+> 1
+
+1
+
+> 1
+
+1
+
+d             
+
+> LA:0.10 0.20 0.30 0.40 0.50 Linear fit 40.0 40.5 41.0 41.5 42.0
+> xMD  (cm) 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5
+> xf(m) x(m)
+
+e        
+
+> 345678
+> DMD  (cm) 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5
+> xf(m)
+
+f     
+
+> -0.1 00.1 t = 70 ms
+> r (m) -0.1 00.1 t = 50 ms
+> r (m) t = 10 ms -0.1 00.1
+> Δ|  ρ| (kg/m 4)
+> r (m) 010 20
+> 010 20
+> 010 20
+> 010 20
+> t= 10 ms Ma = 1
+
+12345  
+
+> 0.05
+> xf(t=10 ms)
+> Ma = 1
+
+Fig. 5. Supersonic flow dynamics and Mach-disk kinematics in a nine-cell TESLA cavity. a Simulated Schlieren fields ( |∇ ρ|) at selected times for a vacuum breach with LA = 0 .2. The displayed range is limited to 0–20 kg m −4 to enhance the visibility of shock structures. Persistent shocks remain near the first two irises, whereas downstream shocks propagate with the advancing gas front and weaken as the cavity fills. b Corresponding Mach-number profiles along the cavity centerline ( r = 0). Sharp transitions from supersonic to subsonic flow coincide with the stationary and propagating shock structures identified in 
+
+a. c Magnified Mach-number contours showing the primary Mach disk near the first iris at t = 100 ms. d Structure of the confined shock system, showing the incident shock (1), normal Mach disk (2), reflected shock (3), triple point (4), and slip line (5). e Axial position xMD and f, diameter DMD of the primary Mach disk as functions of the macroscopic gas-front position xf
+
+for LA = 0 .05–0 .50. Both quantities follow approximately linear trends with xf ; solid lines denote linear fits. 
+
+the protected boundary. The validated model thus pro-vides a means of assessing this response time window in realistic cavity geometries relevant to large-scale super-conducting accelerators such as the European XFEL and LCLS-II 4,5 .On the other hand, knowing the available response time is of limited use unless the breach can be de-tected sufficiently early. Conventional surface thermome-ters respond only when the slowly advancing contamina-tion front reaches their locations. Along kilometer-scale beamlines, widely spaced thermometers may therefore introduce substantial detection delays, while sufficiently dense sensor coverage would be impractical. The con-fined Mach disk identified here suggests a promising al-ternative. Its unsteady pressure field could excite elastic waves in the niobium cavity walls that propagate at kilo-meters per second 36 , orders of magnitude faster than the contamination front. These waves could reach sparsely distributed piezoelectric sensors long before the gas front arrives, potentially enabling rapid detection and local-ization of the breach through acoustic signal analysis. More intriguingly, our simulations reveal that the Mach-disk position and diameter correlate strongly with the ad-vancing gas-front position, suggesting that changes in the associated acoustic signatures could also reveal how far the contamination has propagated. This opens a promis-ing avenue for using a sparse acoustic sensor network not only to detect vacuum failures rapidly, but also to track their progression remotely. Future work will couple the predicted shock dynamics to the structural-acoustic re-sponse of the cavity and evaluate the feasibility of this approach. 8
+
+REFERENCES 
+
+> 1
+
+Padamsee, H. Design topics for superconducting RF cavities and ancillaries. In Bailey, R. (ed.) CAS–CERN Accelerator School: Superconductivity for Accelerators , 141–169 (CERN, Geneva, 2014). 
+
+> 2
+
+Aune, B. et al. Superconducting TESLA cavities. Phys. Rev. ST Accel. Beams 3, 092001 (2000). 
+
+> 3
+
+Peterson, T. J. et al. LCLS-II 1.3 GHz cryomodule design– modified TESLA-style cryomodule for CW operation. In Pro-ceedings of the 17th International Conference on RF Supercon-ductivity (SRF2015) , 1417–1421 (JACoW, Geneva, 2015). 
+
+> 4
+
+Decking, W. et al. A MHz-repetition-rate hard X-ray free-electron laser driven by a superconducting linear accelerator. 
+
+Nat. Photonics 14 , 391–397 (2020). 
+
+> 5
+
+Galayda, J. N. The new LCLS-II project: status and challenges. In Proceedings of the 27th International Linear Accelerator Con-ference (LINAC2014) , 404–408 (JACoW, Geneva, 2014). 
+
+> 6
+
+Wiseman, M. et al. Loss of cavity vacuum experiment at CEBAF. In Kittel, P. (ed.) Advances in Cryogenic Engineering , vol. 39, 997–1003 (Plenum Press, New York, 1994). 
+
+> 7
+
+Vandoni, G., Ady, M., Hermann, M. A., Kersevan, R. & Ziemi-anski, D. T. Leak propagation dynamics for the HIE-ISOLDE superconducting linac. In Proceedings of the 5th International Particle Accelerator Conference (IPAC’14) , 2351–2353 (JACoW, Geneva, 2014). 
+
+> 8
+
+Boeckmann, T. et al. Experimental tests of fault conditions dur-ing the cryogenic operation of an XFEL prototype cryomodule. In Proceedings of the 22nd International Cryogenic Engineering Conference (ICEC 22) , 723–728 (2008). 
+
+> 9
+
+Seidel, M., Trines, D. & Zapfe, K. Failure analysis of the beam vacuum in the superconducting cavities of the TESLA main lin-ear accelerator. Technical Report TESLA 2002-06, DESY (2002). 
+
+> 10
+
+Wiseman, M., Bundy, R., Kelley, J. P., Lee, T. & Schneider, W. CEBAF cryounit loss of vacuum experiment. In Kelley, J. P. (ed.) 
+
+Applications of Cryogenic Technology , vol. 10, 287–303 (Plenum Press, New York, 1991). 
+
+> 11
+
+Zapfe, K. et al. The vacuum system of the European X-ray free-electron laser (XFEL). J. Phys.: Conf. Ser. 100 , 092001 (2008). 
+
+> 12
+
+Dalesandro, A. A., Theilacker, J. & Van Sciver, S. Experiment for transient effects of sudden catastrophic loss of vacuum on a scaled superconducting radio frequency cryomodule. AIP Conf. Proc. 1434 , 1567–1574 (2012). 
+
+> 13
+
+Lehmann, W. & Zahn, G. Safety aspects for LHe cryostats and LHe transport containers. In Proceedings of the 7th International Cryogenic Engineering Conference (ICEC 7) , 569–579 (IPC Sci-ence and Technology Press, London, 1978). 
+
+> 14
+
+Dawson, J. P. & Haygood, J. D. Cryopumping. Cryogenics 5,57–67 (1965). 
+
+> 15
+
+Welch, K. Capture Pumping Technology (Elsevier, Amsterdam, 2001), 2nd edn. 
+
+> 16
+
+Bao, S., Garceau, N. & Guo, W. Heat and mass transfer during a sudden loss of vacuum in a liquid helium cooled tube—part II: theoretical modeling. Int. J. Heat Mass Transf. 146 , 118883 (2020). 
+
+> 17
+
+Garceau, N., Bao, S. & Guo, W. Heat and mass transfer during a sudden loss of vacuum in a liquid helium cooled tube—part III: heat deposition in He II. Int. J. Heat Mass Transf. 181 , 121885 (2021). 
+
+> 18
+
+Van Sciver, S. W. Helium Cryogenics (Springer, New York, 2012), 2nd edn. 
+
+> 19
+
+Dalesandro, A. A., Dhuley, R. C., Theilacker, J. C. & Van Sciver, S. W. Results from sudden loss of vacuum on scaled super-conducting radio frequency cryomodule experiment. AIP Conf. Proc. 1573 , 1822–1828 (2014). 
+
+> 20
+
+Dhuley, R. C. & Van Sciver, S. W. Sudden vacuum loss in long liquid helium cooled tubes. IEEE Trans. Appl. Supercond. 25 ,9000305 (2015). 
+
+> 21
+
+Dhuley, R. C. & Van Sciver, S. W. Propagation of nitrogen gas in a liquid helium cooled vacuum tube following sudden vacuum loss—part I: experimental investigations and analytical model-ing. Int. J. Heat Mass Transf. 96 , 573–581 (2016). 
+
+> 22
+
+Dhuley, R. C. & Van Sciver, S. W. Propagation of nitrogen gas in a liquid helium cooled vacuum tube following sudden vacuum loss—part II: analysis of the propagation speed. Int. J. Heat Mass Transf. 98 , 728–737 (2016). 
+
+> 23
+
+Dhuley, R. C. Gas propagation in a liquid helium cooled vacuum tube following a sudden vacuum loss . Ph.D. thesis, The Florida State University, Tallahassee, FL (2016). 
+
+> 24
+
+Garceau, N., Bao, S. & Guo, W. Heat and mass transfer during a sudden loss of vacuum in a liquid helium cooled tube—part I: interpretation of experimental observations. Int. J. Heat Mass Transf. 129 , 1144–1150 (2019). 
+
+> 25
+
+Garceau, N., Bao, S. & Guo, W. Effect of mass flow rate on gas propagation after vacuum break in a liquid helium cooled tube. 
+
+IOP Conf. Ser. Mater. Sci. Eng. 755 , 012112 (2020). 
+
+> 26
+
+Bao, S., Tang, Y., Rababah, Q. & Guo, W. Freeze range of a con-densing gas propagating in a liquid helium-cooled tube. Therm. Sci. Eng. Prog. 47 , 102328 (2024). 
+
+> 27
+
+Pope, S. B. Turbulent Flows (Cambridge University Press, Cam-bridge, 2000). 
+
+> 28
+
+Ferziger, J. H. & Peri´ c, M. Computational Methods for Fluid Dynamics (Springer, Berlin, 2002), 3rd edn. 
+
+> 29
+
+Launder, B. E. & Spalding, D. B. Lectures in Mathematical Models of Turbulence (Academic Press, London, 1972). 
+
+> 30
+
+Launder, B. E. & Spalding, D. B. The numerical computation of turbulent flows. Comput. Methods Appl. Mech. Eng. 3, 269–289 (1974). 
+
+> 31
+
+Schrage, R. W. A Theoretical Study of Interphase Mass Transfer 
+
+(Columbia University Press, New York, 1953). 
+
+> 32
+
+Garceau, N., Bao, S., Guo, W. & Van Sciver, S. W. The design and testing of a liquid helium cooled tube system for simulating sudden vacuum loss in particle accelerators. Cryogenics 100 ,92–96 (2019). 
+
+> 33
+
+Franquet, E., Perrier, V., Gibout, S. & Bruel, P. Free underex-panded jets in a quiescent medium: A review. Prog. Aerosp. Sci. 
+
+77 , 25–53 (2015). 
+
+> 34
+
+Muraoka, R. & Hiejima, T. Onset conditions for Mach disk for-mation in underexpanded jet flows. Phys. Fluids 34 , 116125 (2022). 
+
+> 35
+
+Gounko, Y. P. Patterns of steady axisymmetric supersonic com-pression flows with a Mach disk. Shock Waves 27 , 495–506 (2017). 
+
+> 36
+
+della Ventura, N. M. et al. Mechanisms of spall failure in nio-bium subjected to high-throughput laser-driven micro-flyer im-pact. Acta Mater. 293 , 121079 (2025). 
+
+> 37
+
+Stachowiak, P., Sumarokov, V. V., Mucha, J. & Je˙ zowski, A. Thermal conductivity of solid nitrogen. Phys. Rev. B 50 , 543– 546 (1994). 
+
+> 38
+
+Konstantinov, V. A., Manzhelii, V. G., Revyakin, V. P. & Sagan, V. V. Isochoric thermal conductivity of solid nitrogen. Low Temp. Phys. 31 , 419–422 (2005). 
+
+> 39
+
+Stephan, K., Krauss, R. & Laesecke, A. Viscosity and thermal conductivity of nitrogen for a wide range of fluid states. J. Phys. Chem. Ref. Data 16 , 993–1023 (1987). 
+
+> 40
+
+Flynn, T. Cryogenic Engineering, Revised and Expanded (CRC Press, Boca Raton, 2004), 2nd edn. 
+
+> 41
+
+Koechlin, F. & Bonin, B. Parametrization of the niobium ther-mal conductivity in the superconducting state. Supercond. Sci. Technol. 9, 453–460 (1996). 
+
+> 42
+
+Arblaster, J. W. The thermodynamic properties of niobium. J. Phase Equilib. Diffus. 38 , 707–722 (2017). 
+
+> 43
+
+Smith, R. V. Review of heat transfer to Helium I. Cryogenics 9,11–19 (1969). 
+
+> 44
+
+Lantz, J. Heat transfer correlations between a heated surface and liquid and superfluid helium: For better understanding of the thermal stability of the superconducting dipole magnets in the LHC at CERN . Master’s thesis, Link¨ oping University, Link¨ oping, Sweden (2007). 9   
+
+> 45 Zuber, N., Tribus, M. & Westwater, J. W. The hydrodynamic cri-sis in pool boiling of saturated and subcooled liquids. In Interna-tional Developments in Heat Transfer, Part II , 230–236 (ASME, New York, 1961).
+> 46 Breen, B. P. & Westwater, J. W. Effect of diameter of horizontal tubes on film boiling heat transfer. Chem. Eng. Prog. 58 , 67–72 (1962).
+
+METHODS 
+
+Frost–wall thermal model 
+
+To determine the frost-surface temperature entering the cryocondensation law in Eq. (4), we coupled transient en-ergy balances for the deposited solid-nitrogen (SN 2) layer and the underlying metal wall. At each cryogenic wall lo-cation, δSN denotes the frost thickness, Ts the tempera-ture at the gas–frost interface, and Tw the temperature of the metal beneath the frost. The mean frost temperature was approximated as Tc = ( Ts + Tw)/2. Using the frost-growth relation given in Results, the local frost energy balance is 
+
+ρSN CSN δSN 
+
+∂T c
+
+∂t = qflux − qcon , (5) where ρSN and CSN are the frost density and specific heat, 
+
+qflux is the heat flux delivered by the gas to the frost, and 
+
+qcon is the heat conducted from the frost into the metal. These fluxes are evaluated as 
+
+qflux = ˙ mc
+
+( |u|2
+
+2 + hg − hs
+
+)
+
++ hConv (Tg − Ts), (6) 
+
+qcon = kSN 
+
+δSN 
+
+(Ts − Tw), (7) where hg and hs are the specific enthalpies of gaseous and solid nitrogen, respectively, hConv is the convective heat transfer coefficient, and kSN is the frost thermal conduc-tivity. Thus, heat enters the frost through the kinetic and enthalpy contributions of the deposited gas and through gas-side convection, and leaves by conduction into the wall. The convective heat transfer coefficient is calcu-lated as hConv = kgN u/D i, where N u is the gas-side Nusselt number 16 , kg the gas thermal conductivity, and 
+
+Di the local inner diameter of the corresponding wall el-ement. For the cylindrical tube, Di is constant, whereas for the cavity, it varies with the axial position x according to the cavity geometry. The heat conducted through the frost layer raises the temperature of the underlying metal wall, while heat is simultaneously transferred from its outer surface to the surrounding LHe bath. Building on the wall thermal model developed in our previous studies 16,17 , we express the local energy balance in a generalized form to accom-modate the varying wall geometry of the multicell cavity: 
+
+ρwCwVw
+
+∂T w
+
+∂t = Aiqcon − AoqHe , (8) where ρw and Cw are the density and specific heat of the wall material, respectively, and qHe is the heat flux transferred from the outer wall surface to the LHe bath. Here Vw denotes the volume of a local metal-wall element, while Ai and Ao are its inner surface area exposed to the condensing gas and outer surface area in contact with LHe, respectively. These quantities account for the local wall geometry, including the curved surfaces and nearly vertical end walls of the cavity. The wall temperature 
+
+Tw is assumed to be uniform across the wall thickness, and heat conduction along the wall surface is neglected. For a straight cylindrical tube with inner diameter Di
+
+and outer diameter Do, the geometric ratios reduce to 
+
+Vw/A i = ( D2 
+
+> o
+
+− D2 
+
+> i
+
+)/4Di and Ao/A i = Do/D i, recover-ing the cylindrical-wall energy balance used in our earlier model 16 . Unlike this cylindrical formulation, the gener-alized balance allows the thermal response of different cavity surfaces to be evaluated using their corresponding local wall geometry. Temperature-dependent properties of solid nitrogen were obtained from Refs. 37,38 , those of nitrogen gas, cop-per, and stainless steel from Refs. 39,40 , and those of nio-bium from Refs. 41,42 . Frost properties were evaluated at 
+
+Tc, while wall properties were evaluated at Tw.
+
+Heat transfer to liquid helium 
+
+The heat flux qHe from the metal wall to the surrounding liquid helium was evaluated following the heat-transfer model developed in our previous study 16 . Since ther-mal relaxation in liquid helium occurs much faster than gas propagation, quasi-steady heat-transfer correlations were adopted 18,43 . The heat-transfer regime depends on the wall superheat ∆ Tw = Tw − Tb, where Tb is the helium bath temperature. For ∆ Tw < 0.1 K, natu-ral convection was assumed, with qHe = hHe ∆Tw and 
+
+hHe = 375 W/m 2K44 . At higher superheat, nucleate boiling occurs and was described by the Kutateladze cor-relation 18 . Beyond a critical heat flux of q∗ = 7 .5 kW/m 2
+
+as determined using the Zuber correlation 45 , film boiling occurs and was modeled using the Breen–Westwater cor-relation qHe = Bw∆T 5/4w 46 , with Bw = 130 W/m 2K−5/4
+
+following Smith 43 .
+
+Turbulence closure and transport equations 
+
+To complete the gas-flow formulation presented in Re-sults, the turbulent kinetic energy k and its dissipation rate ε were modeled using the standard k–ε turbulence model 29,30 , with the following transport equations: 
+
+∂(ρgk)
+
+∂t + ∇ · (ρguk) = ∇ · [( μ + μt/σ k)∇k]+ Pk − ρgε + Sk.
+
+(9) 
+
+∂(ρgε)
+
+∂t +∇ · (ρguε) = ∇ · [( μ + μt/σ ε)∇ε]+ εk (C1εPk − C2ερgε) + Sε.
+
+(10) Here Pk represents the production of turbulent kinetic energy by mean-velocity gradients. For axisymmetric 10 flow without swirl, it is expressed as 
+
+Pk = μt{2[( ∂r ur)2 + ( ur /r )2 + ( ∂xux)2]+ ( ∂xur + ∂r ux)2}, (11) where ux and ur denote the axial and radial velocity com-ponents, respectively. The sink terms Sk and Sε are de-fined together with the other condensation-induced sinks in Results. We used the standard turbulence-model con-stants σk = 1 .0, σε = 1 .3, C1ε = 1 .44, C2ε = 1 .92, and turbulent Prandtl number P r t = 0 .85. These values, to-gether with Cμ = 0 .09, are also listed in Supplementary Table S1. 
+
+Computational domains and boundary conditions 
+
+All simulations were performed in two-dimensional ax-isymmetric x-r domains. For the experimental valida-tion, the uniform-tube and tube–cell configurations were represented by equivalent axisymmetric geometries that preserved their streamwise lengths and cross-sectional profiles while neglecting the mild curvature of the he-lical winding. The tube–cell computational domain in-cluded the inlet venturi, the upstream stainless-steel transition section, and the LHe-immersed copper test section (Fig. 2b). Detailed dimensions and boundary conditions for the individual segments, as well as the time-dependent inlet mass flux reconstructed from the measured nitrogen-reservoir pressure decay, are provided in Supplementary Table S1. For the nine-cell SRF cav-ity simulations, the computational domain followed the TESLA cavity profile and the thermal boundary seg-mentation shown in Fig. 3a 2. The wall thicknesses were 2.5 mm for our experimental copper tubes and 2.83 mm for the niobium cavity. Initially, the cryogenic walls and surrounding LHe bath were at 4.2 K, while the upstream wall sections were as-signed thermal conditions appropriate to each configura-tion. No-slip conditions were imposed at all solid bound-aries, with the gas-side temperature of the cryogenic sur-faces determined by the evolving frost-surface tempera-ture Ts. Along the symmetry axis ( r = 0), the radial velocity vanished ( ur = 0), together with the radial gra-dients of axial velocity, pressure, temperature, k, and ε.At the downstream boundary, a pressure-outlet condition was imposed, with zero axial gradients of velocity, tem-perature, k, and ε. The inlet conditions differed between the experimental validation and the nine-cell cavity simu-lations. For the validation cases, the inlet pressure, tem-perature, and velocity varied with time according to the measured discharge of the nitrogen reservoir 16,32 . For the nine-cell cavity, the incoming flow was assumed to be choked at the vacuum breach (Ma in = 1), with stagna-tion pressure P0 = 100 kPa and temperature T0 = 300 K, as described in Results. 
+
+Numerical solution and convergence 
+
+The gas equations were solved in ANSYS Fluent with a pressure-based coupled solver. User-defined functions linked the flow calculation to the local condensation and frost–wall thermal models. Within each physical time step, gas pressure, temperature, and velocity in the wall-adjacent cells were passed to the condensation model. The resulting mass-deposition and heat fluxes were used to update the frost and wall temperatures; the revised frost-surface temperature and deposition sinks were then returned to the gas solver. This outer coupling was it-erated typically about 20 times per time step (Supple-mentary Fig. S3a). Because the condensation sink was confined to the first wall-adjacent cell layer, the induced radial velocity arose from the evolving flow field rather than being imposed as a separate boundary condition (Supplementary Fig. S3b). The frost was represented as a subgrid layer: its computed thickness remained smaller than the first fluid-cell height, so its growth did not alter the computational mesh. The frost and wall energy balances, Eqs. (5) and (8), were integrated using first-order backward Eu-ler time stepping. For a time step ∆t, we define 
+
+A = ρSN CSN δSN /(2∆ t), B = kSN /δ SN , and W =
+
+ρwCwVw/(Ai∆t). Although the frost thickness was ini-tially zero, a minimum value of δSN = 10 −9 m was used to avoid any numerical singularities. With this treatment, the updated frost-surface and wall temperatures satisfy: 
+
+[A + B A − B
+
+−B W + B
+
+] [ T n+1 s
+
+T n+1 w
+
+]
+
+=
+
+[ 2AT n 
+
+> c
+
++ qn+1 flux 
+
+W T n 
+
+> w
+
+− βq n+1 He 
+
+]
+
+, (12) where β = Ao/A i and n indexes physical time steps. Because the thermal properties and heat fluxes depend on Ts and Tw, the coupled equations were solved us-ing a fixed-point iteration at each time step. Starting from the temperatures obtained at the previous time step, the thermal coefficients and heat fluxes were up-dated iteratively until the changes in both Ts and Tw
+
+between successive iterations were below 10 −4 K. This implicit approach ensures numerical stability during the initial stages of frost growth, when the conductive cou-pling kSN /δ SN is particularly strong. The validation domains used structured quadrilateral meshes; the nine-cell cavity used a mixture of quadrilat-eral and triangular elements. In the nine-cell grid study, the coarse, adopted, and fine meshes contained 71,849, 90,238, and 158,172 cells, respectively. Supplementary Fig. S4 compares the integrated mass-flow histories at the third and ninth irises; the adopted and fine meshes gave closely agreeing results. A typical physical time step was ∆ t = 10 −6 s, and the scaled flow-solver resid-uals were reduced below 10 −6 except during the initial breach transient. 
+
+Extraction of gas-front and shock characteristics 
+
+To quantify gas-front propagation from the simulated flow fields, the cross-sectionally integrated axial mass-flow rate ˙m(x, t ) was evaluated at 1-mm intervals along the cavity, as described in Results. The integration accounts for both forward and reverse axial transport, with recirculating flow contributing negatively to the net 11 mass-flow rate. At each time, the macroscopic gas-front position xf (t) was determined from the axial distribu-tion ˙m(x, t ) using a threshold of 0 .001 kg s −1. Because the mass-flow rate can vary nonmonotonically along the cavity, particularly near the irises, multiple axial loca-tions may satisfy this threshold. In such cases, the downstream-most threshold crossing was selected to de-fine xf . The resulting front trajectories were used to de-termine the cavity traversal times presented in Fig. 4. For shock characterization, the simulated density-gradient magnitude |∇ ρg | and local Mach number Ma = 
+
+|u|/c g, where cg is the local sound speed, were used to identify shock structures. The primary Mach disk near the first iris was identified by its approximately normal shock front and the associated supersonic-to-subsonic transition along the cavity axis. Its axial position xMD 
+
+was determined from the intersection of the normal shock with the symmetry axis, while its diameter DMD was calculated as twice the radial distance from the axis to the shock triple point (Fig. 5d). The extracted values of xMD and DMD were compared with the correspond-ing gas-front position xf at the same simulation times to obtain the relationships presented in Fig. 5e and f. 
+
+> DATA AVAILABILITY
+
+The experimental and simulation data supporting the findings of this study are available from the correspond-ing author upon reasonable request. 
+
+> CODE AVAILABILITY
+
+All computer codes used in this study are available from the corresponding author upon reasonable request. 
+
+> ACKNOWLEDGMENTS
+
+The authors acknowledge the support from the U.S. Department of Energy under Grant No. DE-SC0020113. The work was conducted at the National High Magnetic Field Laboratory at Florida State University, which is supported by the National Science Foundation Cooper-ative Agreement No. DMR-2128556 and the state of Florida. 
+
+> AUTHOR CONTRIBUTIONS
+
+W.G. conceived and supervised the research; Y.Q. and Q.R. conducted the experiments and performed the numerical simulations. W.G. and Y.Q drafted the manuscript; all authors discussed the results and reviewed the final manuscript. 
+
+> COMPETING INTERESTS
+
+The authors declare no competing interests.

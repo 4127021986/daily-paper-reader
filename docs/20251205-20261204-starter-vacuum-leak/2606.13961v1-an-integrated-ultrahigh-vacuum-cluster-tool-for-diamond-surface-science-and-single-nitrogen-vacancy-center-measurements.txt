@@ -1,0 +1,1583 @@
+An integrated ultrahigh vacuum cluster tool for diamond surface science
+and single nitrogen-vacancy center measurements
+Zhiyang Yuan,1 Sorawis Sangtawesin,1 Lila V. H. Rodgers,1 Kalliope Zervas,1 James J. Allred,1 Jared Rovny,1
+Patryk Gumann,2 and Nathalie P. de Leon1
+1)Department of Electrical and Computer Engineering, Princeton University, Princeton, New Jersey 08544,
+USA
+2)IBM T.J. Watson Research Center, Yorktown Heights, New York 10598, USA
+(*Electronic mail: npdeleon@princeton.edu.)
+(Dated: 15 June 2026)
+We present a custom-designed ultrahigh vacuum (UHV) cluster tool developed for studying shallow nitrogen–vacancy
+(NV) centers in diamond, enabling in situ diamond surface preparation, characterization, and single NV center dynam-
+ics measurements within a single connected platform. The system combines a surface science chamber for controlled
+surface modification and analysis with a cryogenic confocal microscope chamber dedicated to NV spin and optical mea-
+surements. This integrated approach enables a direct correlation between diamond surface chemistry and the resulting
+NV spin and charge properties. The instrument provides a versatile platform for systematic studies of surface-induced
+decoherence mechanisms and charge dynamics for shallow NV centers, and establishes a pathway toward reproducible
+surface engineering for quantum sensing applications.
+I.
+INTRODUCTION
+Nitrogen–vacancy (NV) centers in diamond have emerged
+as a leading solid-state platform for quantum sensing and
+quantum information applications due to their long spin co-
+herence times, optical addressability, and compatibility with
+ambient and cryogenic operation.1–4 In particular, shallow
+NV centers—located within a few nanometers of the dia-
+mond surface—enable high-sensitivity nanoscale sensing of
+magnetic,5–7 electric,8,9 and thermal signals10,11 from exter-
+nal systems. However, the diamond surface can host contami-
+nants and defects that shorten shallow NV lifetimes and cause
+NV charge-state instability.12–15
+Previous works have demonstrated that diamond surface
+chemistry and structure play a critical role in determining the
+properties of shallow NV centers. Surface termination, ad-
+sorbates, reconstruction, and subsurface damage can all af-
+fect NV center properties.12,16–20 As a result, reproducible
+control and detailed characterization of the diamond surface
+are essential for understanding and mitigating surface-related
+decoherence mechanisms. Most NV experiments rely on ex
+situ surface treatments followed by optical measurements per-
+formed in separate systems, with unavoidable exposure to
+ambient conditions between preparation and characterization
+steps. The presence of uncontrolled surface adsorbates com-
+plicates the direct correlation between surface properties and
+NV center behavior, and leaves unaddressed the question of
+how much surface noise can be attributable to extrinsic sur-
+face adsorbates versus intrinsic surface defects.
+To address this challenge, we have designed, constructed,
+and validated an ultrahigh vacuum (UHV) cluster tool that
+integrates diamond surface modification and characterization
+with cryogenic confocal microscopy for NV measurements.
+The system consists of a surface science chamber dedicated
+to diamond surface preparation and analysis and a confocal
+microscope chamber that supports optical access and spin-
+resonance experiments on NV centers. Crucially, the UHV
+environment supports a low adventitious carbon contamina-
+tion rate, with pristine surfaces remaining contamination-free
+for more than one month. This architecture allows diamond
+samples to be prepared, characterized, and measured without
+breaking vacuum, preserving surface conditions that are oth-
+erwise difficult to maintain across separate experimental plat-
+forms, enabling direct correlation between diamond surface
+properties and shallow NV performance. Furthermore, this
+integrated platform provides a general framework for inves-
+tigating other color centers and defects in diamond, as well
+as defects in a broad range of solid-state host materials, by
+enabling controlled surface engineering and in-situ character-
+ization of defect properties under well-defined environments.
+In this paper, we describe the design, implementation, and
+capabilities of this integrated UHV cluster tool. We describe
+the vacuum chamber architecture, sample handling, the cryo-
+genic confocal microscope, and surface science instrumen-
+tation. Particular emphasis is placed on design choices that
+enable compatibility among UHV conditions, cryogenic and
+room temperature operation, high temperature surface prepa-
+ration, high Rabi frequency microwave driving, and high nu-
+merical aperture (NA) confocal optical access. We further
+demonstrate the performance of the system through represen-
+tative measurements on diamond surfaces and shallow NV
+centers, illustrating its utility for studying surface-induced ef-
+fects relevant to quantum information science applications.
+II.
+INSTRUMENT DESIGN
+A.
+Overview
+The UHV cluster tool comprises three interconnected
+chambers (Fig. 1): a load-lock chamber for introducing sam-
+ples from ambient conditions, a surface science chamber ded-
+icated to diamond surface modification and characterization,
+and a cryogenic confocal microscope chamber for NV mea-
+arXiv:2606.13961v1  [quant-ph]  11 Jun 2026
+
+
+2
+surements.
+The surface science chamber is equipped with
+X-ray photoelectron spectroscopy (XPS) for chemical state
+analysis, low-energy electron diffraction (LEED) for surface
+crystallography, a heating stage for UHV annealing, and a
+gas cracker for introducing reactive atomic species to termi-
+nate the surface.12,21,22 The cryogenic confocal microscope
+chamber enables detailed characterization of NV centers and
+their local noise environment under UHV conditions across
+a temperature range from liquid helium temperature to room
+temperature. The setup supports measurements of spin dy-
+namics including spin–lattice relaxation (T1), spin dephasing
+(T2), and coherence under dynamical decoupling sequences
+for noise spectral decomposition, providing quantitative in-
+sight into surface-related noise mechanisms.12,15,23,24 The sur-
+face science chamber and the cryogenic confocal microscope
+chamber are maintained at approximately 5×10−10 mbar, en-
+suring the diamond surface remains clean throughout the ex-
+periments. Residual gas analyzer (RGA) measurements indi-
+cate that the base pressure is dominated by hydrogen, while
+the partial pressures of water and hydrocarbons are more than
+two orders of magnitude lower (see Appendix A for vacuum
+details).
+The three chambers are arranged in a linear cluster con-
+figuration and mounted on an optical table together with the
+optical components of the confocal microscope (Fig. 3). Di-
+amond samples are mounted on custom-machined holders at-
+tached to standardized flag plates compatible with all cham-
+bers in the tool (Fig. 2(c)). Sample transfer between cham-
+bers is performed using a magnetically coupled transfer arm
+equipped with two sample slots, enabling efficient handling
+of multiple samples without breaking vacuum. Within each
+chamber, the sample holder can be manipulated using a wob-
+ble stick designed to interface with the flag plate geometry,
+allowing reliable pickup and placement on chamber-specific
+stages. This unified mounting and transfer scheme ensures re-
+producible sample positioning and seamless operation across
+all modules.
+A typical experiment proceeds by loading a diamond sam-
+ple through the load lock, performing surface preparation and
+characterization in the surface science chamber, and transfer-
+ring the sample under UHV to the cryogenic confocal micro-
+scope for NV measurements, enabling direct correlation be-
+tween surface conditions and NV properties. In the following
+subsections, we first describe the design of the cryogenic con-
+focal microscope chamber and then the surface science cham-
+ber.
+B.
+Cryogenic confocal microscope chamber
+The cryogenic confocal microscope chamber (Fig. 2) is
+designed to enable optical and spin measurements of single
+NV centers under UHV conditions.
+The chamber is con-
+nected to the surface science chamber via a gate valve, al-
+lowing diamond samples to be transferred under vacuum us-
+ing the shared transfer arm. This configuration preserves sur-
+face cleanliness and termination during transfer from surface
+preparation and characterization to optical measurement.
+There are three central design challenges in performing sin-
+gle NV center measurements in UHV conditions: high-NA
+imaging, microwave delivery for high Rabi frequency spin
+driving, and precise magnetic field alignment to the NV center
+quantization axis. The chamber is optimized for simultaneous
+high-NA imaging and high-Rabi-frequency microwave driv-
+ing by imaging through an aperture in a microwave printed
+circuit board (PCB) with an objective that can be heated to
+150 ◦C. In-vacuum permanent magnets attached to an external
+positioning assembly allow for precise static field alignment.
+These elements allow full optical initialization, manipulation,
+and readout of NV spin states. The chamber is also coupled to
+a cryostat that provides stable low-temperature operation, en-
+abling studies of temperature-dependent NV optical and spin
+properties.
+1.
+Confocal optics
+High-NA optical access is essential for efficient excitation
+and collection of fluorescence from single NV centers.25 To
+achieve the required NA under UHV conditions, the micro-
+scope objective is placed inside the cryogenic confocal mi-
+croscope chamber (Fig. 2(a) and Fig. 3). The system em-
+ploys an Attocube LT-APO/VISIR (NA = 0.82) objective de-
+signed for UHV compatibility and low-temperature opera-
+tion. This objective provides apochromatic correction over
+the 565–770 nm range, closely matching the NV fluores-
+cence spectrum. To optimize transmission and minimize chro-
+matic aberration between the excitation and emission paths, a
+561 nm laser is used instead of the more commonly employed
+532 nm excitation. In addition, the collimation of the excita-
+tion beam is adjusted to compensate for the residual chromatic
+focal shift of the objective. The objective is also compatible
+with UHV bakeout, withstanding temperatures up to 150 ◦C.
+Optical excitation of the NV centers and collection of their flu-
+orescence are performed through a UHV-compatible viewport
+equipped with an anti-reflection coating (550–1100 nm) opti-
+mized for the excitation and emission wavelengths. The view-
+port assembly also incorporates SMA electrical feedthroughs
+for microwave signals.
+Conventional confocal microscopes implemented in high
+vacuum environments often rely on multi-axis piezoelectric
+stages inside the vacuum chamber for raster scanning.26 Such
+approaches increase mechanical complexity within the UHV
+volume and complicate thermal management, particularly in
+the context of sample mounts that are compatible with high
+temperature annealing for surface preparation. In contrast, the
+present design adopts an alternative architecture based on ex-
+ternal scanning optics. The objective assembly is mechani-
+cally coupled to a three-axis translation stage located outside
+the UHV chamber (Fig. 2(b) and Fig. 3). The optical assem-
+bly and translation stages are connected to the chamber via a
+flexible bellows, allowing controlled relative motion of the ob-
+jective with respect to the sample while maintaining vacuum
+integrity.
+The external translation stages provide coarse manual
+alignment of the objective relative to the diamond surface.
+
+
+3
+Transfer arm and 
+load lock
+Surface science 
+chamber
+Cryogenic confocal 
+microscope chamber
+To confocal optics
+FIG. 1. Schematic (top view) of the ultrahigh vacuum (UHV) cluster tool for diamond surface science and nitrogen-vacancy (NV) center
+characterization. The system is configured in a linear cluster geometry and comprises three main modules: a load lock, a surface science
+chamber, and a cryogenic confocal microscope chamber. To accommodate multiple tools, the surface science chamber has a body outer
+diameter (OD) of 16.5 in. (419 mm) and a height of 18 in. (457 mm). The specific tools are labeled and described in Fig. 7. The cryogenic
+confocal microscope chamber has a body OD of 10 in. (254 mm) and a height of 17.5 in. (445 mm).
+Fine lateral scanning across the sample is achieved using a
+pair of galvo mirrors (Thorlabs, GVS012) located outside
+the vacuum chamber.
+The galvo and two relay lenses are
+arranged in a 4- f optical configuration with respect to the
+objective back aperture, enabling diffraction-limited lateral
+scanning with minimal beam walk or aberrations at the sam-
+ple plane.
+Precise axial scanning is implemented using a
+piezoelectric actuator (Thorlabs, PK4GA3P2) mounted on the
+translation stage. Because the objective assembly is mechan-
+ically coupled to the chamber through the bellows (Fig. 3),
+the axial translation stage and piezo are designed to oper-
+ate against the vacuum-induced force acting on the viewport
+flange (DN63CF), which is estimated to be around 320 N for
+a 4.5 in. (114 mm) outer diameter (OD) flange with a bore
+diameter of 2.5 in. (64 mm).
+With this configuration, diffraction-limited confocal imag-
+ing is achieved over a field of view of 100×100 µm2. Differ-
+ent regions of the sample can be accessed by translating the
+objective using translation stages. The saturation PL count
+rate of a single NV center is measured to be 46.5 kcps, with a
+saturation power of 2.5 mW under the 561 nm laser excitation.
+2.
+Sample mount
+The sample mount (Fig. 2(c)) is designed to be compatible
+with both high-temperature surface processing in the surface
+science chamber and low-temperature optical measurements
+in the cryogenic confocal microscope chamber. These dual re-
+quirements impose significant constraints on material choice,
+geometry, and thermal integration. The mount must be UHV
+compatible, capable of withstanding annealing temperatures
+exceeding 1000◦C, efficiently thermally coupled to the cryo-
+stat for cooling to liquid-helium temperatures, and compatible
+with the short working distance of the objective.
+Molybdenum (Mo) is selected as the material for the sam-
+ple mount due to its low vapor pressure, excellent UHV com-
+patibility, high melting point (2623 ◦C), and mechanical sta-
+bility at elevated temperatures. Its good thermal conductiv-
+ity also facilitates efficient heat transfer during both annealing
+and cryogenic operation.
+The diamond sample is secured by a side-clamping geome-
+try, leaving the top surface fully exposed for surface process-
+ing, optical measurement, and microwave delivery. This con-
+figuration avoids the use of top clamps or adhesives that could
+interfere with the high-NA optical access. The geometry is
+further constrained by the short working distance (0.65 mm)
+of the UHV objective and the presence of the microwave PCB
+positioned between the objective and the sample. To prevent
+mechanical interference, the mount is designed such that no
+portion of the holder protrudes above the sample surface or
+contacts the PCB during operation.
+To accommodate diamond substrates of varying thick-
+nesses, interchangeable shims are placed beneath the sam-
+ple. These shims are machined to different heights so that,
+regardless of sample thickness, the diamond surface remains
+the highest and most forward-facing element of the assembly.
+
+
+4
+(a)
+(b)
+Wobble stick
+Magnets
+Cryostat
+Ion gauge
+Objective
+Microwave PCB
+Sample mount
+Flange to confocal chamber
+Objective assembly
+Bellows
+Microwave feedthroughs
+Translational stages
+Relay lens
+Viewport
+(c)
+Flag style plate
+Diamond
+Clamping frame
+Wedge
+Shim
+Ion pump port
+Screw counterbore
+FIG. 2. (a) Top view of the cryogenic confocal microscope cham-
+ber, imaged through the top viewport. (b) Design of the translation
+stages for the UHV confocal microscope. The objective assembly
+is mounted on the viewport flange, which is connected to the cryo-
+genic confocal microscope chamber via a bellows to allow flexible
+movement. Two mirrors are mounted on different levels of the trans-
+lation stages to preserve the optical alignment during stage move-
+ment. (c) Diamond sample mount for sample processing and confo-
+cal measurement. The clamping frame is rendered semi-transparent
+to show the underlying shim and wedge. Assembly parts are made
+of molybdenum. The assembly is mounted on a standard flag style
+plate through four tantalum screws. Tantalum is selected to prevent
+high-temperature diffusion bonding (galling) with the molybdenum
+components during thermal processing. The diamond shown in this
+figure measures 2 × 2 × 0.5 mm3. Different diamond sizes can be
+accommodated by replacing the wedge and shim with appropriately
+sized components.
+3.
+Microwave PCB
+Microwave delivery for coherent control of NV spin states
+is implemented using a custom-designed UHV-compatible
+PCB integrated into the cryogenic confocal microscope cham-
+ber. Efficient microwave driving of NV center spin states re-
+quires the microwave antenna to be positioned in close prox-
+imity to the diamond surface while maintaining compatibility
+with UHV, cryogenic operation, and high-NA optical access.
+To meet these requirements, the PCB is mounted as part of
+an assembly attached to the objective holder, allowing precise
+and reproducible positioning relative to the sample (Fig. 4(a)).
+During operation, the PCB is positioned between the objective
+and the diamond sample. By tuning the length of the support
+rods, the PCB is placed approximately 0.17 mm from the dia-
+mond surface, ensuring a finite gap to avoid mechanical con-
+tact while providing sufficiently strong microwave fields for
+efficient NV spin manipulation.
+The PCB is implemented as a microstrip structure with a
+loop geometry surrounding a central aperture (Fig. 4(b)). This
+aperture allows transmission of the excitation laser and collec-
+tion of NV fluorescence, preserving compatibility with high-
+NA confocal imaging. To accommodate the limited working
+distance of the objective (0.65 mm) and minimize optical ob-
+struction, the PCB is fabricated using the thinnest practical
+substrate (thickness: 0.0050 ± 0.0005 in. (0.13 ± 0.01 mm)).
+To enhance mechanical rigidity and minimize bending during
+operation, a metallic plate is mounted behind the PCB. Me-
+chanical stability of the assembly is verified through operation
+at high microwave powers. A similar PCB configuration has
+been described earlier in reference27.
+A confocal scan of a diamond sample is shown in Fig. 4(c),
+where single NV centers appear as diffraction-limited spots.
+NV photoluminescence (PL) saturation curves are measured
+for two comparable NV centers with and without the PCB
+in place (Fig. 4(d)). The nearly identical saturation behav-
+ior confirms that the central aperture enables efficient trans-
+mission of both the excitation laser and the emitted NV PL.
+The copper trace on the PCB is designed for efficient mi-
+crowave transmission. The microwave signal reflects at the
+open end of the trace, forming standing waves along its length.
+The trace length is chosen such that antinodes occur near the
+central aperture at frequencies commonly used in NV exper-
+iments. As shown in Fig. 4(e,f), this design enables efficient
+driving of the NV spin, achieving π-pulse durations of 35–
+75 ns (corresponding to Rabi frequencies of 6.7–14.3 MHz
+and driving field amplitudes (B1) of 2.4–5.1 G) over a fre-
+quency range of 1.5–2.8 GHz, in agreement with the numeri-
+cal simulations27. In this configuration, the PCB is attached to
+the objective and remains centered relative to the field of view.
+It maintains a consistently high Rabi frequency driving when
+scanning across the sample, in contrast to other microwave de-
+livery approaches such as fabricated transmission lines or wire
+bonds on the diamond, where the relative distance between the
+NV center and the antenna limits the area over which efficient
+microwave driving can be achieved.
+A critical design choice is the PCB material. During ear-
+lier chamber design iterations, increased chamber pressure
+
+
+5
+Fiber
+Fiber
+collimator
+Relay lens 1
+f = 500 mm
+AOM
+Camera
+Flip mirror
+APD
+561 nm laser
+Lens
+Mirror
+Dichroic mirror
+Lens
+Galvo mirrors
+Relay lens 2
+f = 500 mm
+Translational stages
+Bellows
+Magnets
+Diamond
+PCB
+Objective
+Cryogenic confocal
+microscope chamber
+54.7°
+Viewport
+FIG. 3. Optical setup of the confocal microscope. A 561 nm laser is coupled to an acousto-optic modulator (AOM) to enable pulsed optical
+excitation for fast spin readout of NV centers. The beam is focused onto the AOM with a plano-convex lens to achieve a rise time of around
+20 ns. In the confocal configuration, a pair of galvanometer (galvo) mirrors scans the lateral beam position at the objective focal plane. Two
+relay lenses arranged in a 4-f configuration image the scanning point from the galvo mirrors onto the back aperture of the UHV objective.
+Distances in the schematic are not to scale. The UHV objective can be translated relative to the diamond sample using external translation
+stages. The objective is coupled to the stages through a lens tube and a viewport flange, and mirrors are also mounted on the translation
+stages to maintain beam alignment during motion. NV fluorescence is collected by the same objective and propagates backward along the
+excitation path. A long-pass dichroic mirror separates the fluorescence from the excitation beam, and the signal is coupled into a single-
+mode fiber connected to an avalanche photodiode (APD). The single-mode fiber also serves as the confocal pinhole to reject out-of-focus
+background. Reflected green light can be directed to a camera to assist in focusing on the diamond surface; this imaging path is disabled
+during measurements using a flip mirror. The vertical optical path (see Fig. 2(b)) is simplified in this two-dimensional schematic for clarity.
+and changes in diamond surface PL were observed during
+high-power microwave operation, indicating significant out-
+gassing from the PCB substrate when heated by microwave
+dissipation (Fig. 5(a)). To mitigate this effect, four PCB sub-
+strate materials with low outgassing ratings, based on NASA
+outgassing data,28 were evaluated:
+ROGERS Corporation
+RO4350B, RT/duroid 6202, RT/duroid 5880, RO3010.
+Outgassing tests were conducted in a dedicated UHV test
+chamber equipped with an RGA. For each PCB substrate
+material, the chamber was baked under identical conditions
+(around 130 ◦C for 48 hours) to ensure consistent starting
+conditions.
+Microwave signals were subsequently applied
+through UHV-compatible feedthroughs, and the resulting out-
+gassing spectra were recorded using the RGA. The averaged
+RGA mass spectra for the four PCB substrate materials are
+shown in Fig. 5(b). The substrate used in an earlier design,
+RO4350B (widely used in trapped ion experiments29–31) ex-
+hibited significant outgassing at masses around 40 and above
+50, likely associated with hydrocarbon species. In contrast,
+the other three substrate materials showed dominant peaks
+only at mass = 2 (H2), 18 (H2O), 28 (N2 / CO), and 44 (CO2).
+These species are not expected to induce measurable PL from
+the diamond surface under our experimental conditions.
+Among the three PCB substrate materials that exhibit low
+outgassing, RO3010 has the lowest coefficient of thermal ex-
+pansion, which helps minimize PCB deformation during mi-
+crowave operation. Therefore, RO3010 was selected as the
+substrate material for use in the cryogenic confocal micro-
+scope chamber. The PCB demonstrated good mechanical sta-
+bility, and no measurable diamond surface PL was observed
+
+
+6
+(c)
+(e)
+(d)
+(f)
+2 μm
+20
+40
+PL (kcps)
+PCB
+Objective
+Lens tube
+Stabilizer
+Rods
+SMA
+(a)
+(b)
+0
+100
+200
+300
+Time (ns)
+0.7
+0.8
+0.9
+1.0
+Normalized PL (Arb.)
+1.5
+2.0
+2.5
+Frequency (GHz)
+40
+50
+60
+70
+π-pulse length (ns)
+0.0
+2.5
+5.0
+Laser power (mW)
+0
+10
+20
+30
+40
+PL (kcps)
+Copper trace
+no PCB
+with PCB
+Adapter
+Aperture
+FIG. 4. (a) PCB mount assembly. The PCB is mounted to a metallic plate for mechanical stability, which is connected to the adapter via three
+support rods. The plate has an opening larger than the objective diameter, enabling the PCB to be positioned in close proximity to the objective.
+Venting holes in the plate are designed to prevent gas trapping between the PCB and the plate under UHV conditions. The support rods are
+symmetrically arranged around the objective on the adapter. Openings in the adapter provide access for microwave cables. An aperture in the
+lens tube allows viewing of the back aperture of the objective during optical alignment. All components are fabricated from 316L stainless
+steel. (b) UHV microwave PCB design. ROGERS RO3010 laminate is used as the PCB substrate material. The copper trace has a width
+of 96.5µm and a thickness of 35µm, corresponding to a characteristic impedance of 50 Ω. The backside of the PCB is fully coated with
+35µm thick copper to serve as a ground plane. The central aperture has a diameter of 1.2 mm. Additional openings accommodate screws for
+attaching the support rods and securing the PCB to the metal plate. (c) UHV confocal scan showing individual NV centers as bright spots. The
+excitation laser wavelength is 561 nm with a power of 1.3 mW. The acquisition time for each pixel is 5 ms. The total scan time is around 50 s.
+(d) NV photoluminescence (PL) saturation curves measured with (yellow) and without (blue) the PCB, indicating no significant obstruction
+of the excitation laser or emitted NV PL. (e) NV Rabi oscillations obtained using the UHV PCB, yielding a Rabi π-pulse length of 35 ns at a
+microwave power of approximately 16 W. The microwave frequency is 2.388 GHz, resonant with the NV spin ms = 0 to ms = −1 transition.
+Experimental data (points) are fitted to a sinusoidal function (solid line). (f) Frequency dependence of the Rabi π-pulse length, demonstrating
+efficient microwave driving of the NV spin from 1.5 GHz to 2.8 GHz. The applied microwave power is held constant at around 16 W for all
+measurements.
+during microwave operation.
+4.
+Magnetic field alignment
+A static bias magnetic field is applied in the cryogenic con-
+focal microscope chamber using permanent magnets to enable
+NV center spin manipulations. Permanent magnets provide a
+compact UHV-compatible solution for generating stable mag-
+netic fields without introducing electrical noise or additional
+heat load to the cryogenic environment.
+Custom NdFeB disc magnets are used, with dimensions of
+0.625 in. (15.88 mm) in diameter. The magnets are grade
+N45SH and are gold plated (Ni–Cu–Ni–Au) for improved cor-
+rosion resistance and UHV compatibility. This magnet grade
+has a maximum operating temperature of 150 ◦C and a Curie
+temperature of 340 ◦C, allowing bakeout at temperatures re-
+quired for UHV operation without degradation of magnetic
+performance.
+The permanent magnets are mounted on a three-axis posi-
+tioning assembly to allow precise control of the magnetic field
+magnitude and direction at the sample position. The XYZ
+manipulator consists of a Pfeiffer XY-axis precision manip-
+ulator (420MXY040-12) combined with a UHV Design lin-
+ear bellows drive (LBD35-100-h) for axial positioning. This
+configuration enables reproducible positioning of the magnet
+assembly relative to the diamond sample while maintaining
+UHV integrity.
+Within the cryogenic confocal microscope chamber, the
+magnet assembly is oriented at the magic angle (54.7◦) rela-
+tive to the sample surface (Fig. 2(a) and Fig. 3). For (100)-
+oriented diamond samples, this geometry enables efficient
+alignment of the magnetic field with one of the NV axes. Us-
+ing this setup, the magnetic field strength at the sample posi-
+tion can be continuously tuned from approximately 18 G to
+525 G by adjusting the magnet–sample separation.
+Magnetic field alignment and magnitude are verified us-
+ing NV center spectroscopy.
+Alignment can be confirmed
+by monitoring the transition frequencies of NV centers with
+different orientations. Fine alignment near the excited-state
+
+
+7
+0
+20
+40
+60
+80
+100
+Mass
+10
+−10
+10
+−9
+10
+−8
+10
+−7
+Pressure (mbar)
+(a)
+(b)
+5 μm
+25
+50
+75
+100
+125
+150
+PL (kcps)
+After laser parking
+RO4350B
+RT 6202
+RT 5880
+RO3010
+2 (H2)
+18 (H2O)
+28 (N2/CO)
+44 (CO2)
+FIG. 5. (a) A confocal scan of the diamond surface after high power
+microwave through a PCB made of RO4350B. The dark regions show
+the increased background surface PL can be quenched by scanning
+the green laser.
+(b) Averaged residual gas analyzer (RGA) mass
+spectra during continuous microwave operation for 2 hours showing
+outgassing partial pressures from different PCB substrate materials:
+blue: RO3010, yellow: RT/duroid 5880, light blue: RT/duroid 6202,
+green: RO4350B. The top three curves have been vertically shifted
+for clarity.
+(a)
+(b)
+1.6875 1.6900 1.6925
+Frequency (GHz)
+0.85
+0.90
+0.95
+1.00
+Normalized PL (Arb.)
+1.6850 1.6875 1.6900
+Frequency (GHz)
+0.90
+0.95
+1.00
+Normalized PL (Arb.)
+Misaligned
+Aligned
+FIG. 6. Pulsed optically detected magnetic resonance (ODMR) mea-
+surements of the 15N hyperfine splitting of the NV center when the
+magnetic field is misaligned (a) and aligned (b) with the NV axis.
+The magnets are moved laterally by 0.2 mm between (a) and (b).
+Microwave π-pulse width of 504 ns is used for these measurements.
+The magnetic field strength is 422 G.
+level anticrossing (ESLAC) can be assessed through the polar-
+ization of the hyperfine splitting of the nitrogen nuclear spin
+states. Using these methods, an alignment precision better
+than 0.5◦relative to the NV axis can be achieved.32,33 Exam-
+ple data showing the 15NV hyperfine-splitting polarizations
+for aligned and slightly misaligned magnetic fields are pre-
+sented in Fig. 6. This approach provides a reliable and in situ
+method for calibrating the magnetic field for NV spin mea-
+surements.
+5.
+UHV-compatible cryostat
+The cryogenic confocal microscope chamber is equipped
+with a UHV-compatible Janis ST-400 cryostat, enabling low-
+temperature measurements of NV centers under UHV con-
+ditions.
+The cryostat supports cooling of the sample to
+liquid-helium temperatures, providing access to temperature
+regimes relevant for studies of NV optical linewidths,34 spin
+relaxation,35 and thermally activated surface noise processes.
+The cryostat cold head is connected to the sample mount
+via flexible copper braids (Fig. 2(a)), which provide efficient
+thermal conduction while minimizing the transmission of me-
+chanical vibrations to the sample. This decoupling is essential
+for maintaining stable confocal alignment and reproducible
+optical measurements at low temperature.
+Unlike conventional cryostats that initiate cooling under
+rough vacuum conditions, the UHV-compatible ST-400 al-
+lows the cooling process to be carried out while maintain-
+ing UHV in the measurement chamber. This capability en-
+ables cryogenic NV measurements to be performed on atom-
+ically clean and well-defined diamond surfaces prepared in
+situ, without exposure to ambient gases during cooldown.
+With continuous helium flow, a base temperature of ap-
+proximately 4 K is achieved at the cryostat cold head. High-
+resolution photoluminescence excitation (PLE) measurements
+of the NV zero-phonon line confirm that the diamond sample
+temperature remains below 20 K during operation.34,36 The
+sample temperature was estimated from the PLE linewidth
+of a shallow implanted NV center (30 keV implantation en-
+ergy). Because surface effects can contribute to additional
+linewidth broadening, this estimate represents a conservative
+upper bound, and the actual sample temperature is likely lower
+than 20 K. This combination of UHV compatibility and cryo-
+genic operation provides a unique platform for studying the
+interplay between diamond surface chemistry, temperature,
+and NV center optical and spin properties.
+C.
+Surface science chamber
+The surface science chamber is designed for controlled
+modification and characterization of diamond surfaces un-
+der UHV conditions.
+Surface preparation capabilities in-
+clude in situ heating, enabling removal of surface contami-
+nation and chemical desorption of diamond surfaces. A ther-
+mal gas cracker is integrated for controlled exposure to re-
+active species, allowing modification of the diamond surface
+
+
+8
+(a)
+(b)
+Ion pump
+Flood gun
+X-ray gun
+Gas cracker
+LEED
+XPS analyzer
+XPS analyzer
+LEED
+X-ray gun
+Gas cracker
+Flood gun
+Ion pump
+Wobble stick
+Sample manipulator
+To load lock
+To confocal
+chamber
+Viewport
+FIG. 7. Schematic of the surface science chamber: (a) side view; (b)
+top view with the lid and sample manipulator removed. Surface sci-
+ence tools are mounted to flange ports welded into the chamber body.
+Several viewports are incorporated to facilitate sample manipulation
+and inspection within the chamber. The load-lock chamber and the
+cryogenic confocal microscope chamber are connected through gate
+valves and are not shown here.
+termination.22 Surface characterization is performed in situ
+using XPS and LEED, which provide complementary infor-
+mation on surface chemical composition and crystalline order,
+respectively.
+These tools are integrated into the surface science cham-
+ber through placement at different angular orientations and
+heights relative to the sample (see Fig. 7). The diamond sam-
+ple is mounted on a manipulator (UHV Design, MC-17315-
+001) that provides translational motion within the chamber as
+well as rotational control, enabling alignment with each char-
+acterization and processing tool.
+1.
+Heater
+A UHV-compatible heating system (HEAT3, PREVAC)
+is integrated into the sample manipulator to enable con-
+trolled thermal processing of diamond samples. The heater
+is mounted behind the sample plate on a dual-level sample re-
+ceiver of the manipulator, providing direct radiative coupling
+to the diamond sample while maintaining compatibility with
+surface characterization tools. The heater foil assembly it-
+self is mounted on a standardized flag plate, allowing it to be
+transferred, unloaded, and serviced through the sample trans-
+fer arm without venting the chamber.
+The heating system supports two operating modes: resistive
+heating and electron-beam (e-beam) heating. In the resistive
+mode, the heater provides sufficient radiative power to raise
+the sample temperature to approximately 800◦C. For higher-
+temperature processing, the heater can be operated in e-beam
+mode, enabling sample temperatures exceeding 1000 ◦C. This
+dual-mode capability allows a wide range of thermal treat-
+ments to be performed within the same chamber.
+The system temperature is monitored using a K-type ther-
+mocouple in thermal contact with the sample plate. Calibra-
+tion between the thermocouple reading and the actual sample
+temperature was performed for both heating modes. Custom
+control software was developed to regulate the sample temper-
+ature ramp rates and dwell times during annealing, enabling
+highly repeatable thermal processing protocols.
+Moderate-
+temperature annealing above 300 ◦C is used to remove surface
+adsorbates from diamond samples, while higher-temperature
+annealing can be employed to desorb surface termination
+species and modify the surface chemical state.37,38
+Thermal processing can be performed concurrently with in
+situ surface characterization using XPS or LEED, allowing di-
+rect observation of temperature-dependent surface processes.
+Representative XPS measurements illustrating oxygen des-
+orption from the diamond surface during annealing are pre-
+sented in Sec. III C. Resistive heating is compatible with si-
+multaneous XPS and LEED measurements; however, e-beam
+heating is disabled during XPS operation, as electrons emitted
+from the heater can saturate the XPS electron analyzer.
+2.
+Thermal gas cracker
+The surface science chamber is equipped with a Mantis
+MGC75 Thermal Gas Cracker, designed to generate atomic
+species such as hydrogen and oxygen from molecular gas
+precursors under UHV conditions. The source operates via
+thermally activated “catalytic” dissociation: the precursor gas
+passes through a heated capillary, where collisions with the
+hot surfaces lead to a high degree of dissociation into reactive
+atomic species. This approach enables controlled delivery of
+atomic hydrogen, oxygen, or other species to the diamond sur-
+face for modification of surface terminations.
+The thermal gas cracker provides a new avenue for diamond
+surface termination, complementing conventional methods
+such as gas-flow furnaces or plasma etching. Unlike high-
+temperature furnace treatments, the gas cracker allows in
+
+
+9
+situ surface modification under UHV conditions, and unlike
+plasma etching, it generates reactive species without introduc-
+ing significant subsurface damage. This capability is particu-
+larly valuable for preparing surfaces for shallow NV centers,
+where maintaining crystalline integrity and minimizing near-
+surface defects is critical.
+3.
+XPS
+XPS is implemented in the surface science chamber to en-
+able in situ analysis of the chemical composition and termina-
+tion of diamond surfaces. The XPS system consists of three
+primary components: an X-ray source, an electron flood gun,
+and a hemispherical electron energy analyzer.
+The X-ray source is an RS 40B1 (PREVAC), equipped with
+a Mg/Al twin anode and dual filaments. This configuration
+enables selection between Mg Kα (1253.4 eV) and Al Kα
+(1486.6 eV) excitation and supports continuous operation at
+source powers of up to 300 W (Mg) and 400 W (Al), pro-
+viding sufficient photon flux for surface-sensitive measure-
+ments under UHV conditions. Having two photon sources can
+help cross-check XPS spectrum peak assignments and iden-
+tify Auger peaks. For radiation safety, the chamber viewports
+are fitted with lead-glass shielding.
+Because diamond is an insulating material and is suscepti-
+ble to significant surface charging under X-ray illumination,
+a flood gun (FS40A, PREVAC) is incorporated to provide
+charge compensation during XPS measurements. The flood
+gun supplies low-energy electrons (< 500eV) to neutralize ac-
+cumulated positive charge on the sample surface, enabling re-
+liable acquisition of core-level spectra without excessive peak
+shifting or broadening.
+Photoelectrons emitted from the sample are analyzed using
+a SIGMA Surface Science Aspect electron analyzer, which
+provides energy-resolved detection of emitted electrons with
+high sensitivity. Together, these components enable quantita-
+tive analysis of the elemental composition and chemical bond-
+ing states at the diamond surface.
+The three XPS components are mounted at the same verti-
+cal height within the surface science chamber to ensure proper
+alignment at the sample position. The X-ray source is in-
+stalled at the magic angle of 54.7◦relative to the electron ana-
+lyzer. During XPS operation, the diamond surface is oriented
+to face the electron analyzer to maximize signal collection and
+measurement sensitivity.
+Representative XPS scans of a clean oxygen terminated di-
+amond surface acquired by this tool are shown in Fig. 8. XPS
+measurements are used to assess surface cleanliness, detect
+residual contamination, and verify surface termination follow-
+ing thermal annealing or exposure to atomic species generated
+by the thermal gas cracker. This capability is essential for cor-
+relating diamond surface chemistry with the optical and spin
+properties of shallow NV centers measured in the cryogenic
+confocal microscope chamber.
+0
+200
+400
+600
+800
+1000
+1200
+0.0
+0.2
+Survey
+270
+280
+290
+0
+20
+C1s, 94.9%
+520
+530
+540
+1
+2
+3
+O1s, 5.1%
+1060
+1070
+1.0
+1.5
+Na1s
+190
+200
+0.1
+0.2
+Cl2p
+670
+680
+690
+1.00
+1.25
+F1s
+90
+100
+0.10
+0.15
+Si2p
+160
+170
+Binding energy (eV)
+0.10
+0.15
+S2p
+390
+400
+Binding energy (eV)
+0.6
+0.8
+N1s
+(a)
+(b)
+(c)
+(d)
+(e)
+(f)
+(g)
+(h)
+(i)
+FIG. 8. (a) X-ray photoelectron spectroscopy (XPS) survey scan
+and (b–i) high-resolution scans of individual core-level peaks for
+an oxygen-terminated diamond surface measured under UHV con-
+ditions. The spectra indicate a clean diamond surface with no de-
+tectable contamination. Atomic percentages of carbon and oxygen
+are extracted from the integrated peak areas.12 Intensities in the sur-
+vey and high-resolution scans are not on the same scale. XPS survey
+and high-resolution scans are acquired with analyzer dwell times of
+0.2 s and 0.1 s, respectively.
+4.
+LEED
+The surface science chamber is also equipped with a LEED
+system (LPS075-D, OCI Vacuum Microengineering) for char-
+acterization of diamond surface structure and crystallographic
+order.
+The beam energy of this tool is tunable from 5 to
+750 eV.
+LEED provides direct information on surface periodicity,
+reconstruction, and long-range order, making it a comple-
+mentary technique to XPS for diamond surface studies. In
+particular, LEED is used to distinguish between different dia-
+mond surface orientations, such as (111) and (100) (see Fig. 9
+(a,b)), and to verify surface reconstruction following thermal
+annealing or surface termination procedures (see Fig. 9 (c,d)).
+The presence and symmetry of diffraction patterns allow as-
+sessment of surface quality and ordering prior to transfer to
+the cryogenic confocal microscope chamber for NV measure-
+
+
+10
+(a)
+(b)
+(100)
+(111)
+(c)
+(d)
+Hydrogen
+Oxygen
+FIG. 9. (a,b) Low-energy electron diffraction (LEED) patterns of (a)
+the diamond (100) surface at a beam energy of 100 eV and (b) the di-
+amond (111) surface at 200 eV. The characteristic four-fold (square)
+symmetry in (a) and six-fold (hexagonal) symmetry in (b) clearly
+distinguish the two crystallographic orientations. (c,d) LEED pat-
+terns of hydrogen-terminated (100) diamond surface at 137 eV (c)
+and oxygen-terminated (100) diamond surface at 150 eV (d). The
+hydrogen-terminated surface exhibits the characteristic 2 × 1 recon-
+struction. The hydrogen and oxygen terminations are prepared by
+annealing the diamond samples in gas-flow furnaces.12,39,40
+ments.
+III.
+RESULTS
+A.
+Laser induced diamond surface PL
+For diamond samples directly loaded into the cryogenic
+confocal microscope chamber, an increase in surface back-
+ground PL intensity was observed in the region surrounding
+the laser parking position (Fig. 10(a)). Notably, this localized
+PL increase occurred only when the laser was parked on an
+NV center; no comparable effect was observed when parking
+the laser on positions without NV emission. After the for-
+mation of the increased surface background PL region, long
+laser exposure of that region could locally suppress the ele-
+vated surface background PL at the laser spot.
+Following in situ annealing at 350◦C for 1 hour in the sur-
+face science chamber, we repeated the laser parking for an-
+other 20 min in a different area of the sample surface, and
+this surface background PL enhancement around the parking
+NV center spot was no longer observed (Fig. 10(b)).
+The
+suppression of the effect after moderate-temperature anneal-
+ing suggests that the phenomenon is associated with surface
+(a)
+2 μm
+10
+20
+30
+40
+PL (kcps)
+2 μm
+(b)
+2 μm
+2 μm
+10
+20
+30
+40
+PL (kcps)
+(c)
+2 μm
+2 μm
+10
+20
+30
+40
+PL (kcps)
+As loaded
+20 min
+20 min
+20 min
+After anneal
+After load lock parking
+FIG. 10. Confocal PL maps showing the evolution of the surface
+background under 561 nm excitation (1.45 mW). (a) As loaded: Con-
+tinuous laser exposure for 20 minutes on an NV center creates a pro-
+nounced local background PL “halo.” (b) After UHV Anneal: No
+obvious increased surface background PL is observed after 1 hour
+annealing at 350◦C in the surface science chamber, indicating re-
+moval of surface adsorbates. (c) Load lock Exposure: After 19 hours
+in the high vacuum load lock, the increased surface background PL
+partially returns, suggesting re-contamination of the diamond surface
+even under high vacuum environment. In all cases, the excitation
+laser is parked on the NV center located at the center of each confo-
+cal map.
+adsorbates or contamination that can be removed by thermal
+treatment under UHV conditions.
+Interestingly, the PL enhancement could be partially re-
+stored after re-exposing the sample to non-UHV environ-
+ments. Following the UHV annealing in the surface science
+chamber, the sample was kept in the load-lock chamber for
+19 hours. The load-lock chamber pressure remained around
+6×10−8 mbar during this period. Subsequent confocal mea-
+surements showed similar increased surface background PL
+near the parking position, although the magnitude of the in-
+creased PL was reduced compared to that of the as-loaded
+surface (Fig. 10(c)).
+The laser-induced surface PL enhancement varies for dif-
+ferent diamond surfaces. In our measurements, a sample with
+an as-grown 12C-enriched layer exhibited a more pronounced
+PL increase than a polished electronic-grade diamond sample
+prepared according to Ref.12. This difference indicates that
+
+
+11
+the phenomenon is strongly influenced by the specific surface
+condition of the diamond.
+We also note that similar confocal measurements of the
+same sample under ambient conditions did not exhibit this in-
+creased surface background PL, despite the expectation that
+the diamond surface is covered by atmospheric adsorbates.
+This observation indicates that a vacuum environment is nec-
+essary for this surface adsorbate-related background PL to
+manifest.
+A recent study reported laser-induced contamination and
+fluorescence at the diamond–vacuum interface.41 In contrast,
+the present experiments were performed at substantially lower
+base pressures, and the morphology of the induced fluores-
+cence differed from that previously reported. These discrep-
+ancies indicate that the phenomena observed here likely arise
+from a different physical origin. Notably, the fluorescence is
+only observed when the diamond surface is covered with ad-
+sorbates and the laser is parked on an NV center, indicating
+that it likely originates from surface charging effects mediated
+by interactions with these adsorbates.
+Taken together, these results demonstrate that the surface
+background PL is highly sensitive to surface exposure history
+and can be reversibly modified through adsorption and des-
+orption processes. These findings underscore the importance
+of a well-controlled UHV environment for systematic studies
+of diamond surface effects and their influence on shallow NV
+center optical properties.
+B.
+Spin characterizations of single NV centers
+To evaluate the performance of the cryogenic confocal mi-
+croscope chamber, representative spin relaxation and coher-
+ence measurements were performed on shallow single NV
+centers.
+Spin coherence times were characterized using Hahn echo
+and XY8 dynamical decoupling sequences (Fig. 11(a)). The
+Hahn echo measurement provides an estimate of the intrin-
+sic phase coherence time under refocusing of quasi-static
+noise with a central π-pulse, while the XY8 sequence ex-
+tends coherence by suppressing higher-frequency noise com-
+ponents through a train of decoupling π-pulses. Figure 11(a)
+shows representative results for an NV center with a depth of
+17.7±0.5 nm, where the XY8 sequence increases the NV T2
+by a factor of 2.6 compared to Hahn echo. Dynamical decou-
+pling sequences with more π-pulses can also be performed to
+further extend coherence and characterize the spectrum of the
+noise experienced by the NV centers.24
+Longitudinal spin relaxation times were measured in both
+the single-quantum (SQ) and double-quantum (DQ) bases
+(Fig. 11(b)). In SQ T1 measurements, the NV spin is initial-
+ized in the ms = 0 state and, after a variable relaxation time,
+the population difference between the ms = 0 and ms = −1
+states is read out using a π0,−1 pulse. These measurements
+probe magnetic noise transverse to the NV axis at the elec-
+tron spin resonance frequency of the ms = 0 ↔−1 transi-
+tion. In DQ T1 measurements, the NV is initialized in the
+ms = −1 state, and after relaxation, the population difference
+(a)
+(b)
+π
+π
+2
+π
+2
+π x
+π
+2
+π
+2
+Hahn echo
+XY8
+0 / π 0,-1
+SQ relaxation
+DQ relaxation
+π 0,-1
+π 0,+1 / π 0,-1
+Initialization
+Readout
+Initialization
+Readout
+10
+−7
+10
+−6
+10
+−5
+10
+−4
+10
+−3
+10
+−2
+Evolution time (s)
+0.0
+0.5
+1.0
+1.5
+Relaxation signal (Arb.)
+10
+−5
+10
+−4
+Evolution time (s)
+0.0
+0.5
+1.0
+Coherence (Arb.)
+π x
+π x
+π x
+π y
+π y π y
+π y
+FIG. 11. (a) Spin coherence measurements of a shallow NV center in
+UHV. The Hahn echo measurement (blue) yields T2=21.52±0.47 µs,
+while the XY8 dynamical decoupling sequence (orange) extends the
+coherence time to T2=56.33±1.64 µs. The applied magnetic field is
+420 G. (b) Longitudinal relaxation measurements of the same NV
+center. The single-quantum (SQ) T1 (orange) is 5.16±1.00 ms, and
+the double-quantum (DQ) T1 (blue) is 2.81±0.75 ms, measured at
+a magnetic field of 18 G. The corresponding pulse sequences are
+shown above each plot. Experimental data (points) are fitted to ex-
+ponential functions (solid lines).
+between the ms = −1 and ms = +1 states is measured by se-
+lectively applying either a π0,−1 or π0,+1 pulse. The DQ basis
+is sensitive to electric field fluctuations at the ms = −1 ↔+1
+transition frequency.23 Figure 11(b) shows the SQ and DQ
+T1 data for the same NV center as in Fig. 11(a), yielding
+T1,SQ = 5.16±1.00 ms and T1,DQ = 2.81±0.75 ms. The abil-
+ity to access both SQ and DQ relaxation channels provides
+additional information about the spectral characteristics and
+possible origins of the local noise environment experienced
+by shallow NV centers.
+These measurements establish that the integrated UHV
+platform supports quantitative NV spin characterization com-
+parable to conventional confocal systems,12 while uniquely
+preserving a well-defined surface environment. In future ex-
+periments, direct comparison of NV relaxation and coher-
+
+
+12
+529
+532
+535
+Binding energy (eV)
+200
+400
+600
+800
+Temperature (°C)
+4
+6
+8
+Intensity (Arb.)
+282
+285
+288
+Binding energy (eV)
+200
+400
+600
+800
+Temperature (°C)
+0
+20
+40
+60
+80
+Intensity (Arb.)
+(a)
+(b)
+C1s
+O1s
+FIG. 12. XPS scans of the diamond surface during thermal anneal-
+ing around the C1s peak (a) and around the O1s peak (b). Sample
+is heated to above 900◦C at a rate of around 6◦C/min. The XPS
+analyzer runs in the “Peak Monitoring” mode to allow time-resolved
+measurements of multiple peaks. The analyzer dwell time at each
+point is 0.1 s and the pass energy is 100 eV.
+ence times under different surface conditions—such as after
+thermal annealing or atomic termination via the thermal gas
+cracker—will allow isolation of noise contributions associated
+with surface chemistry and reconstruction. This approach will
+help identify potential noise sources for shallow NV centers,
+including fluctuating paramagnetic surface states, adsorbate-
+induced magnetic moments, and surface charge traps.
+C.
+In situ monitoring of oxygen desorption by XPS
+The integration of surface processing and characterization
+tools within the surface science chamber enables real-time
+monitoring of diamond surface evolution during thermal treat-
+ment. As a representative example, we investigated oxygen
+desorption from the diamond surface using in situ XPS during
+high-temperature annealing.42
+In this experiment, the diamond sample was heated to tem-
+peratures exceeding 900 ◦C while repeatedly acquiring XPS
+spectra in the vicinity of the C1s and O1s core-level peaks
+(Fig. 12). Continuous spectral acquisition during annealing
+allowed the evolution of surface chemical composition to be
+tracked without interrupting the thermal process. As the sam-
+ple temperature increased, a systematic decrease in the O1s
+peak intensity was observed (Fig. 12(b)), indicating progres-
+sive desorption of oxygen-containing surface species.
+Real-time measurements of multiple core-level peaks are
+enabled by the “Peak Monitoring” mode of the XPS ana-
+lyzer, in which the analyzer rapidly switches between dif-
+ferent energy windows within a single acquisition.
+Dur-
+ing the high-temperature anneal, small drifts in peak posi-
+tions (< 3eV) were detected, likely arising from temperature-
+dependent charging or work-function shifts. To account for
+these effects, the C1s peak—associated with the diamond lat-
+tice carbon and expected to remain chemically stable dur-
+ing oxygen desorption—was used as an internal reference for
+normalization. This normalization procedure enables reliable
+comparison of O1s signal intensity throughout the annealing
+process.
+These measurements demonstrate the capability of the clus-
+ter tool to directly correlate thermal processing with changes
+in surface chemistry under UHV conditions. Real-time obser-
+vation of oxygen desorption provides insight into the thermal
+stability of surface terminations and supports reproducible
+preparation of well-defined diamond surfaces.
+Such con-
+trol is essential for systematic studies of shallow NV centers,
+where surface oxygen termination and residual adsorbates can
+strongly influence the noise environment and NV charge-state
+stability.
+IV.
+CONCLUSION
+We have developed and implemented a modular UHV clus-
+ter tool that integrates diamond surface preparation and char-
+acterization with cryogenic confocal measurements of shal-
+low NV centers. The system combines a load-lock chamber, a
+dedicated surface science chamber equipped with thermal an-
+nealing, a thermal gas cracker, XPS, and LEED, and a cryo-
+genic confocal microscope chamber supporting high–NA op-
+tical access, microwave delivery, and bias magnetic field con-
+trol. A vacuum-transfer architecture enables samples to be
+processed, characterized, and measured without exposure to
+ambient conditions, preserving well-defined surface termina-
+tions and minimizing uncontrolled contamination.
+Representative measurements demonstrate the sensitivity
+of diamond surface PL to surface preparation and environ-
+mental exposure, underscoring the importance of in situ UHV
+surface control. Spin coherence and relaxation measurements
+further establish the capability of the platform to quantify
+how controlled surface treatments influence the local noise
+environment experienced by shallow NV centers. Real-time
+XPS measurements directly track oxygen desorption during
+high-temperature annealing, providing a clear example of pre-
+cise and reproducible diamond surface engineering within this
+UHV cluster tool. The ability to reversibly modify surface
+conditions and immediately probe their impact on NV optical
+behavior highlights the utility of the integrated platform.
+This instrument provides a versatile framework for system-
+atically investigating surface-induced noise, charge stability,
+and decoherence mechanisms in shallow NV centers. More
+broadly, it establishes a pathway toward reproducible sur-
+face engineering strategies for diamond-based quantum sens-
+ing and quantum information applications under well-defined
+UHV and cryogenic environments.
+ACKNOWLEDGMENTS
+We acknowledge useful discussions with Manik Goyal. We
+thank Mattias Fitzpatrick for his help with the microwave PCB
+design, Kai-Hung Cheng for his assistance with the bake-
+out setup, and Berthold Jack and Ali Yazdani for discus-
+sions about UHV cluster tool design. This work was sup-
+ported by the U.S. Department of Energy, Office of Science,
+
+
+13
+Office of Basic Energy Sciences, under Award Number DE-
+SC0018978, the NSF under the CAREER program (Grant No.
+DMR- 1752047), and the DARPA DRINQS program (Agree-
+ment No. D18AC00015). We also acknowledge the support
+from Princeton Imaging and Analysis Center.
+AUTHOR DECLARATIONS
+Conflict of Interest
+The authors have no conflicts to disclose.
+Author Contributions
+Zhiyang Yuan:
+Conceptualization (equal); Data cura-
+tion (equal); Formal analysis (equal); Investigation (equal);
+Methodology (equal); Resources (equal); Software (equal);
+Validation (equal); Visualization (equal); Writing – origi-
+nal draft (lead); Writing – review & editing (equal).
+So-
+rawis Sangtawesin: Conceptualization (equal); Data cura-
+tion (equal); Formal analysis (supporting); Investigation (sup-
+porting); Methodology (equal); Resources (equal); Software
+(lead); Validation (supporting); Visualization (equal); Writing
+– original draft (supporting); Writing – review & editing (sup-
+porting). Lila V. H. Rodgers: Data curation (equal); Formal
+analysis (supporting); Investigation (supporting); Methodol-
+ogy (supporting); Validation (supporting); Visualization (sup-
+porting); Writing – review & editing (supporting). Kalliope
+Zervas: Data curation (supporting); Formal analysis (sup-
+porting); Investigation (supporting); Validation (supporting);
+Visualization (supporting); Writing – review & editing (sup-
+porting). James J. Allred: Conceptualization (supporting);
+Methodology (equal); Resources (equal); Writing – review
+& editing (supporting). Jared Rovny: Data curation (sup-
+porting); Investigation (supporting); Methodology (equal);
+Writing – review & editing (supporting). Patryk Gumann:
+Conceptualization (equal); Investigation (equal); Methodol-
+ogy (equal); Resources (equal); Writing – review & edit-
+ing (supporting). Nathalie P. de Leon: Conceptualization
+(lead); Data curation (equal); Formal analysis (equal); Fund-
+ing acquisition (lead); Investigation (equal); Methodology
+(equal); Project administration (lead); Resources (lead); Soft-
+ware (equal); Supervision (lead); Validation (equal); Visual-
+ization (equal); Writing – original draft (equal); Writing – re-
+view & editing (equal).
+DATA AVAILABILITY STATEMENT
+The data that support the findings of this study are available
+from the corresponding author upon reasonable request.
+Appendix A: Vacuum details
+The load-lock chamber is evacuated using a turbomolecu-
+lar pump backed by a dry scroll pump to avoid contamina-
+tion associated with oil-sealed pumps. The chamber volume
+is minimized to enable rapid pump-down during sample load-
+ing. The load lock is isolated from the surface science cham-
+ber by gate valves, allowing samples to be transferred without
+compromising UHV conditions. During routine operation, the
+load-lock pressure stabilizes at approximately 5×10−8 mbar.
+The samples are only transferred from the load-lock chamber
+to the other two chambers after the load-lock pressure reaches
+the base pressure to minimize contamination in the other two
+chambers. The surface science and cryogenic confocal micro-
+scope chambers operate in the low UHV regime, with base
+pressures of approximately 5×10−10 mbar. Each chamber is
+maintained by an independent ion pump, with nominal pump-
+ing speeds of 300 L/s (surface science chamber) and 100 L/s
+(cryogenic confocal microscope chamber), respectively. In
+addition, the surface science chamber is equipped with a non-
+evaporable getter (NEG) pump to further enhance vacuum
+performance.
+Achieving the target base pressure requires baking the UHV
+system at temperatures above 120 ◦C for approximately one
+week to remove adsorbed gases—primarily water—from the
+chamber surfaces. To facilitate this process, a custom bake-
+out tent (Hemi Heating) was constructed to enclose the entire
+system. The tent circulates heated air to ensure a homoge-
+neous temperature distribution across all components while
+maintaining flexibility for future modifications to the cham-
+ber configuration. Components that are sensitive to thermal
+gradients, such as viewports and electrical feedthroughs, are
+wrapped in aluminum foil to minimize temperature differen-
+tials. Thermocouples are attached to critical locations to con-
+tinuously monitor temperature throughout the bake. The tem-
+perature ramp rate is limited to below 3◦C/min to prevent
+thermal stress and potential leak to the system. Following
+the bakeout, the installed instruments are powered on for de-
+gassing to release any residual gases trapped within internal
+components, including the ion gauges, XPS, LEED, and the
+gas cracker.
+RGA measurements acquired during chamber bakeout in-
+dicate that the chamber base pressure is dominated by hydro-
+gen, likely originating from outgassing of the chamber walls.
+Hydrogen is not expected to significantly impact shallow NV
+centers in diamond. The partial pressure of water is more than
+two orders of magnitude lower than the total chamber pres-
+sure, while hydrocarbon species are more than four orders of
+magnitude lower. Given a base pressure of 5×10−10 mbar in
+the cryogenic confocal microscope chamber, these conditions
+imply an extremely low flux of contaminant species imping-
+ing on the diamond surface. Based on these partial pressures,
+we estimate that the diamond surface can remain effectively
+clean for longer than one month under UHV conditions. This
+estimate is further supported by optical measurements: con-
+tinuous monitoring of the diamond surface PL in confocal
+scans shows that an increase in surface PL around the laser
+spot—used here as an indicator of adsorbate accumulation
+
+
+14
+(see Fig. 10)—does not appear for over one month following
+annealing.
+1I. Lovchinsky, A. O. Sushkov, E. Urbach, N. P. De Leon, S. Choi,
+K. De Greve, R. Evans, R. Gertner, E. Bersin, C. Muller, L. McGuinness,
+F. Jelezko, R. L. Walsworth, H. Park, and M. D. Lukin, “Nuclear mag-
+netic resonance detection and spectroscopy of single proteins using quan-
+tum logic,” Science 351, 836–841 (2016).
+2P. C. Maurer, G. Kucsko, C. Latta, L. Jiang, N. Y. Yao, S. D. Bennett,
+F. Pastawski, D. Hunger, N. Chisholm, M. Markham, D. J. Twitchen, J. I.
+Cirac, and M. D. Lukin, “Room-temperature quantum bit memory exceed-
+ing one second,” Science 336, 1283–1286 (2012).
+3B. Hensen, H. Bernien, A. E. Dreaú, A. Reiserer, N. Kalb, M. S. Blok,
+J. Ruitenberg, R. F. L. Vermeulen, R. N. Schouten, C. Abellán, W. Amaya,
+V. Pruneri, M. W. Mitchell, M. Markham, D. J. Twitchen, D. Elkouss,
+S. Wehner, T. H. Taminiau, and R. Hanson, “Loophole-free Bell inequal-
+ity violation using electron spins separated by 1.3 kilometres,” Nature 526,
+682–686 (2015).
+4R. Schirhagl, K. Chang, M. Loretz, and C. L. Degen, “Nitrogen-vacancy
+centers in diamond: nanoscale sensors for physics and biology,” Annual
+review of physical chemistry 65, 83–105 (2014).
+5J. M. Taylor, P. Cappellaro, L. Childress, L. Jiang, D. Budker, P. R. Hem-
+mer, A. Yacoby, R. Walsworth, and M. D. Lukin, “High-sensitivity dia-
+mond magnetometer with nanoscale resolution,” Nature Physics 4, 810–816
+(2008).
+6D. L. Sage, K. Arai, D. R. Glenn, S. J. Devience, L. M. Pham, M. D. Lukin,
+A. Yacoby, A. Komeili, and R. L. Walsworth, “Optical magnetic imaging
+of living cells,” Nature 496, 486–489 (2013).
+7J. Rovny, S. Gopalakrishnan, A. C. B. Jayich, P. Maletinsky, E. Demler,
+and N. P. de Leon, “Nanoscale diamond quantum sensors for many-body
+physics,” Nature Reviews Physics 6, 753–768 (2024).
+8F. Dolde, H. Fedder, M. W. Doherty, T. Nöbauer, F. Rempp, G. Bala-
+subramanian, T. Wolf, F. Reinhard, L. C. Hollenberg, F. Jelezko, et al.,
+“Electric-field sensing using single diamond spins,” Nature Physics 7, 459–
+463 (2011).
+9T. Iwasaki, W. Naruki, K. Tahara, T. Makino, H. Kato, M. Ogura,
+D. Takeuchi, S. Yamasaki, and M. Hatano, “Direct nanoscale sensing of
+the internal electric field in operating semiconductor devices using single
+electron spins,” ACS nano 11, 1238–1245 (2017).
+10G. Kucsko, P. C. Maurer, N. Y. Yao, M. Kubo, H. J. Noh, P. K. Lo, H. Park,
+and M. D. Lukin, “Nanometre-scale thermometry in a living cell,” Nature
+500, 54–58 (2013).
+11P. Neumann, I. Jakobi, F. Dolde, C. Burk, R. Reuter, G. Waldherr, J. Honert,
+T. Wolf, A. Brunner, J. H. Shim, et al., “High-precision nanoscale tempera-
+ture sensing using single defects in diamond,” Nano letters 13, 2738–2742
+(2013).
+12S. Sangtawesin, B. L. Dwyer, S. Srinivasan, J. J. Allred, L. V. Rodgers,
+K. De Greve, A. Stacey, N. Dontschuk, K. M. O’Donnell, D. Hu, D. A.
+Evans, C. Jaye, D. A. Fischer, M. L. Markham, D. J. Twitchen, H. Park,
+M. D. Lukin,
+and N. P. De Leon, “Origins of Diamond Surface Noise
+Probed by Correlating Single-Spin Measurements with Surface Spec-
+troscopy,” Physical Review X 9, 031052 (2019).
+13D. Bluvstein, Z. Zhang,
+and A. C. Jayich, “Identifying and Mitigating
+Charge Instabilities in Shallow Diamond Nitrogen-Vacancy Centers,” Phys-
+ical Review Letters 122, 76101 (2019).
+14Z. Yuan, M. Fitzpatrick, L. V. Rodgers, S. Sangtawesin, S. Srinivasan, and
+N. P. De Leon, “Charge state dynamics and optically detected electron spin
+resonance contrast of shallow nitrogen-vacancy centers in diamond,” Phys-
+ical Review Research 2, 033263 (2020).
+15B. A. Myers, A. Das, M. C. Dartiailh, K. Ohno, D. D. Awschalom, and
+A. C. Bleszynski Jayich, “Probing surface noise with depth-calibrated spins
+in diamond,” Physical Review Letters 113, 027602 (2014).
+16E. Janitz, K. Herb, L. A. Völker, W. S. Huxter, C. L. Degen, and J. M.
+Abendroth, “Diamond surface engineering for molecular sensing with ni-
+trogen—vacancy centers,” Journal of Materials Chemistry C 10, 13533–
+13569 (2022).
+17J. Ristein, “Surface science of diamond: Familiar and amazing,” Surface
+Science 600, 3677–3689 (2006).
+18J. F. Barry, J. M. Schloss, E. Bauch, M. J. Turner, C. A. Hart, L. M. Pham,
+and R. L. Walsworth, “Sensitivity optimization for nv-diamond magnetom-
+etry,” Reviews of modern physics 92, 015004 (2020).
+19P. Zuo, Z. Wang, C. C. Yu, and R. Wu, “Impact of magnetic adsorbates on
+shallow nitrogen-vacancy centers: insights from diamond c (001) surface
+studies,” The Journal of Physical Chemistry C 127, 18706–18717 (2023).
+20J. Nagura, M. Onizhuk, and G. Galli, “Understanding surface-induced de-
+coherence of nv centers in diamond,” Physical Review Materials 10, 024603
+(2026).
+21N. Dontschuk, L. Rodgers, J.-P. Chou, D. Evans, K. O’Donnell, H. Johnson,
+A. Tadich, A. Schenk, A. Gali, N. de Leon, et al., “X-ray quantification of
+oxygen groups on diamond surfaces for quantum applications,” Materials
+for Quantum Technology 3, 045901 (2023).
+22R. Zulkharnay, G. Zulpukarova, and P. W. May, “Oxygen-terminated dia-
+mond: insights into the correlation between surface oxygen configurations
+and work function values,” Applied Surface Science 658, 159776 (2024).
+23B. A. Myers, A. Ariyaratne,
+and A. B. Jayich, “Double-quantum spin-
+relaxation limits to coherence of near-surface nitrogen-vacancy centers,”
+Physical review letters 118, 197201 (2017).
+24Y. Romach, C. Müller, T. Unden, L. J. Rogers, T. Isoda, K. M. Itoh,
+M. Markham, A. Stacey, J. Meijer, S. Pezzagna, B. Naydenov, L. P.
+McGuinness, N. Bar-Gill,
+and F. Jelezko, “Spectroscopy of surface-
+induced noise using shallow spins in diamond,” Physical Review Letters
+114, 017601 (2015).
+25A. Gruber, A. Drabenstedt, C. Tietz, L. Fleury, J. Wrachtrup, and C. v.
+Borczyskowski, “Scanning confocal optical microscopy and magnetic res-
+onance on single defect centers,” Science 276, 2012–2014 (1997).
+26E. Schaefer-Nolte, F. Reinhard, M. Ternes, J. Wrachtrup, and K. Kern, “A
+diamond-based scanning probe spin sensor operating at low temperature in
+ultra-high vacuum,” Review of Scientific Instruments 85 (2014).
+27Z. Yuan, S. Mukherjee, J. D. Thompson, N. P. de Leon, A. Gardill, and
+S. Kolkowitz, “An instructional lab apparatus for quantum experiments
+with single nitrogen-vacancy centers in diamond,” American Journal of
+Physics 92, 892–900 (2024).
+28W. A. Campbell Jr, R. S. Marriott, and J. J. Park, “Outgassing data for
+spacecraft materials.” Tech. Rep. (1975).
+29K. R. Brown, R. J. Clark, J. Labaziewicz, P. Richerme, D. R. Leibrandt,
+and I. L. Chuang, “Loading and characterization of a printed-circuit-board
+atomic ion trap,” Physical Review A—Atomic, Molecular, and Optical
+Physics 75, 015401 (2007).
+30N. D. Guise, S. D. Fallek, H. Hayden, C. Pai, C. Volin, K. Brown, J. Merrill,
+A. W. Harter, J. M. Amini, L. M. Lust, et al., “In-vacuum active electronics
+for microfabricated ion traps,” Review of Scientific Instruments 85 (2014).
+31U. Tanaka, R. Naka, F. Iwata, T. Ujimaru, K. Brown, I. Chuang,
+and
+S. Urabe, “Design and characterization of a planar trap,” Journal of Physics
+B: Atomic, Molecular and Optical Physics 42, 154006 (2009).
+32V. Jacques, P. Neumann, J. Beck, M. Markham, D. Twitchen, J. Meijer,
+F. Kaiser, G. Balasubramanian, F. Jelezko, and J. Wrachtrup, “Dynamic
+polarization of single nuclear spins by optical pumping of nitrogen-vacancy
+color centers in diamond at room temperature,” Physical review letters 102,
+057403 (2009).
+33D. B. Bucher, D. P. Aude Craik, M. P. Backlund, M. J. Turner, O. Ben Dor,
+D. R. Glenn,
+and R. L. Walsworth, “Quantum diamond spectrometer
+for nanoscale nmr and esr spectroscopy,” Nature protocols 14, 2707–2747
+(2019).
+34K.-M. C. Fu, C. Santori, P. E. Barclay, L. J. Rogers, N. B. Manson, and
+R. G. Beausoleil, “Observation of the dynamic jahn-teller effect in the ex-
+cited states of nitrogen-vacancy centers in diamond,” Physical Review Let-
+ters 103, 256404 (2009).
+35M. Cambria, A. Norambuena, H. Dinani, G. Thiering, A. Gardill, I. Ke-
+meny, Y. Li, V. Lordi, Á. Gali, J. Maze, et al., “Temperature-dependent
+spin-lattice relaxation of the nitrogen-vacancy spin triplet in diamond,”
+Physical Review Letters 130, 256903 (2023).
+36Y. Chu, N. P. de Leon, B. J. Shields, B. Hausmann, R. Evans, E. Togan,
+M. J. Burek, M. Markham, A. Stacey, A. S. Zibrov, et al., “Coherent optical
+transitions in implanted nitrogen vacancy centers,” Nano letters 14, 1982–
+1986 (2014).
+37R. Thomas, R. Rudder, and R. Markunas, “Thermal desorption from hy-
+drogenated and oxygenated diamond (100) surfaces,” Journal of Vacuum
+Science & Technology A: Vacuum, Surfaces, and Films 10, 2451–2457
+(1992).
+
+
+15
+38C. Su and J.-C. Lin, “Thermal desorption of hydrogen from the diamond c
+(100) surface,” Surface science 406, 149–166 (1998).
+39Z.-H. Zhang, J. A. Zuber, L. V. Rodgers, X. Gui, P. Stevenson, M. Li,
+M. Batzer, M. l. Grimau Puigibert, B. J. Shields, A. M. Edmonds, et al.,
+“Neutral silicon vacancy centers in undoped diamond via surface control,”
+Physical review letters 130, 166902 (2023).
+40L. V. Rodgers, S. T. Nguyen, J. H. Cox, K. Zervas, Z. Yuan, S. Sangtawesin,
+A. Stacey, C. Jaye, C. Weiland, A. Pershin, et al., “Diamond surface func-
+tionalization via visible light–driven c–h activation for nanoscale quan-
+tum sensing,” Proceedings of the National Academy of Sciences 121,
+e2316032121 (2024).
+41S. Parthasarathy, M. Joos, L. B. Hughes, S. A. Meynell, T. A. Morrison,
+J. Risner-Jamtgaard, D. M. Weld, K. Mukherjee, and A. C. B. Jayich, “Role
+of oxygen in laser-induced contamination at diamond-vacuum interfaces,”
+Physical Review Applied 22, 024067 (2024).
+42D. J. McCloskey, D. Roberts, L. V. Rodgers, Y. Barsukov, I. D. Kaganovich,
+D. A. Simpson, N. P. de Leon, A. Stacey, and N. Dontschuk, “Methods
+for color center preserving hydrogen-termination of diamond,” Advanced
+Materials Interfaces 11, 2400242 (2024).

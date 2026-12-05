@@ -1,0 +1,492 @@
+Title: Voronoi-Based Vacuum Leakage Detection in Composite Manufacturing
+
+URL Source: https://arxiv.org/pdf/2603.29980v1
+
+Published Time: Wed, 01 Apr 2026 01:28:44 GMT
+
+Number of Pages: 33
+
+Markdown Content:
+VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 
+
+CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Abstract. In this article, we investigate vacuum leakage detection problems in com-posite manufacturing. Our approach uses Voronoi diagrams, a well-known structure in discrete geometry. The Voronoi diagram of the vacuum connection positions partitions the component surface. We use this partition to narrow down potential leak locations to a small area, making an efficient manual search feasible. To further reduce the search area, we propose refined Voronoi diagrams. We evaluate both variants using a novel dataset consisting of several hundred one- and two-leak positions along with their corresponding flow values. Our experimental results demonstrate that Voronoi-based predictive models are highly accurate and have the potential to resolve the leakage detection bottleneck in composite manufacturing. 
+
+1. Introduction 
+
+Fiber composite materials are widely used in the production of aerospace components and other applications due to their combination of low weight and high stiffness. Prepreg materials are a specific type of fiber composite that is pre-impregnated with epoxy resin. They are commonly used to produce large-scale, high-quality structures. However, the final properties of fiber composite parts depend on more than just the raw materials used. The production process and its parameters also play a significant role. To prevent voids and ensure uniform consolidation, the fiber preform is sealed in an airtight cavity that is evacuated during the curing process. This cavity usually consists of a rigid mold and a flexible bag, which is sealed to the mold edges with tacky tape. A variety of auxiliary materials in the cavity, such as a breather layer, ensure even evacuation by the vacuum pump. For large components, several vacuum connections are typically required on the mold side to maintain uniform pressure distribution across the entire surface. In this study, we examine the prepreg manufacturing process as an example. However, we see no obstruction to apply the proposed leakage detection methodology also to the vacuum infusion manufacturing process. In the prepreg process, the component is cured in an autoclave at elevated temperature and pressure after being sealed. If the vacuum bag, tacky tape, mold, or vacuum connection leaks during this process, voids are likely to form. Such voids can permanently impair the mechanical performance of the composite structure and are therefore highly undesirable. To prevent this, the cavity is tested for leaks before curing. In principle, either pressure or volume flow measurements can be 
+
+2010 Mathematics Subject Classification. 52B55, 74A40. 
+
+Key words and phrases. Composite manufacturing, Leakage detection, Refined Voronoi diagram, Voronoi diagram.  
+
+> 1
+> arXiv:2603.29980v1 [math.MG] 31 Mar 2026 2CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF
+
+used for this purpose. In the pressure measurement method, the connection between the vacuum pump and the cavity is closed, and the subsequent pressure increase is evaluated. If the pressure rise over time is small, the cavity can be considered airtight. [HH19, Has22] For volume flow measurement , a flow sensor is integrated into the vacuum line to determine the volume flow rate. If the measured flow is very low or zero, the cavity can be considered airtight.[Has22, HMS21] While both pressure and volume flow measurements provide an indication of the cav-ity’s tightness, neither can identify the precise location of a leak. Therefore, additional methods must be used to detect leaks. The following approaches are well established in the literature and are also applied in industrial environments. The helium leak test uses a chamber that is placed on the vacuum bag and filled with helium. A sensor measuring the helium concentration is installed upstream of the vacuum pump. If a high helium concentration is detected, a leak is likely present in the area covered by the chamber. The chamber is then moved to the next section until the entire component has been in-spected. [HH19] The ultrasonic leak test exploits the fact that small leaks often generate high-frequency noise due to incoming air. A directional microphone is used to convert these inaudible frequencies into lower, audible ones. Since the microphone is portable, even large components can be examined. The thermographic leak test is based on the Joule-Thomson effect: leaks cause localized cooling of the surrounding air. An infrared camera visualizes these cooled areas and thus identifies the leak locations.[UBK +11] All of these methods allow for efficient localization of leaks in relatively small or geo-metrically simple components. However, larger components, or those with complex ge-ometrical features, typically require significantly more time and effort to inspect. As a result, leakage detection can become a bottleneck in the production of large structures such as wing covers. One strategy to address this challenge is to employ an additional technique that narrows the search area on large components to a size that can be inspected more quickly. In the past, separate flow measurements at different vacuum connections were used for this purpose. The underlying intuition is that air follows the path of least resistance from a leak location to the nearest vacuum connection. Consequently, most of the airflow will take this path, and the flow meter at the corresponding connection will indicate the highest value. In other words, if leaks are present, at least one of them is likely to be located closest to the vacuum connection with the largest measured flow. This concept can be formalized using a well-established, classical object from discrete geometry called Voronoi diagram .Previous literature on methodologies for transforming volumetric flow measurements into leak localization predictions includes knowledge-based approaches as well as machine learning models. In [HMS21], the authors investigate a hand-crafted mapping between order relation patterns in three flow measurements and specific subregions of a triangular surface. The studies [Has22, BLT22, HOS +22] rely on the same dataset captured on a 1.5-square-meter, quadratic experimental part with four vacuum connections. In [Has22], the authors subdivide the quadratic surface into regular grids of varying granularity and use machine learning-based classification models to predict whether each grid cell contains VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 3
+
+a leak. This principally enables the localization of multiple leaks simultaneously. The authors of [BLT22] integrate symmetry information into regression neural networks to predict single-leak coordinates. The comparative study [HOS +22] considers potential flow theory, different regression models and a volumetric flow matching method, all for the task of single-leak detection. The master’s thesis [Nav23], which was supervised by the authors of this work, investigates regression neural networks for multi-leak detection using the same dataset as in this article. In this paper, we propose leakage detection models based on Voronoi diagrams. Our work generalizes the partitioning approach from [HMS21], which uses a Voronoi dia-gram on a triangular surface without explicitly establishing this link, to arbitrary two-dimensional surfaces. Furthermore, we introduce refined Voronoi diagrams , a new general-ization of Voronoi diagrams that allows for a finer surface partition. Similar to [BLT22] our approach incorporates prior information about the part geometry without being limited to a specific geometry, such as a square. Technically, our predictive models are classifi-cation models. However, unlike [Has22], they are purely knowledge- and geometry-based, and, instead of using a regular grid, we use a Voronoi-based subdivision that exploits the geometric features of the part and the vacuum setup. Our numerical experiments, conducted on an industrial-scale wing dataset collected at the DLR Institute of Light-weight Systems in Stade, Germany, demonstrate that Voronoi diagrams are well-suited for leakage localization and that our methods predict Voronoi cells containing leaks with high confidence. We provide our wing dataset and the code necessary to reproduce the subsequently reported results at 
+
+https://github.com/chrbraue/leakage_detection .The remainder of this paper is structured as follows. In Section 2, we present our mathematical model of the vacuum setup and introduce classical and refined Voronoi dia-grams, as well as respective predictive models for leak localization. Section 3 includes the experimental evaluation of the proposed methods. In Section 4, we discuss and interpret the obtained results with a focus on practical implications. Section 5 concludes the main part of the paper. Subsequently, Appendix A introduces basic concepts from discrete ge-ometry, while Appendix B provides additional information on classical Voronoi diagrams. Appendix C offers a broader definition of refined Voronoi diagrams and an algorithm for constructing them since, to the best of our knowledge, they are a novel structure in both leak detection and discrete geometry (even though it is closely related to higher-order Voronoi diagrams). 
+
+Notation. The following notation is used throughout the paper. The surface of the vacuumized part is represented by a connected two-dimensional point set F , and P denotes a discrete two-dimensional point set representing the positions of vacuum connections. Vectors (namely pi ∈ P , flow measurements x ∈ Rk, and leak positions y ∈ R2) are printed in bold, and scalars are in normal font. We denote covers of F by V := {V1, . . . , V c}
+
+(or similar), where the elements V1, . . . , V c ⊂ F are disjoint subsets that together exactly cover F . To denote functions that map a vector of flow values to an element of a cover, we use f : Rk → V . Furthermore, we abbreviate [ k] := {1, . . . , k } and use [ k] × [k] to denote 4 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+the Cartesian product of the same set with itself. Finally, ∥ · ∥ refers to the Euclidean norm. Terms are introduced in great detail below as needed. 2. Methodology 
+
+In this section, we present our mathematical model of the vacuum setup. The model incorporates the surface of the evacuated component, the leak location, the locations of the vacuum connections, and the sensor data collected at these connections. We further introduce predictive models that reduce the search area for leaks from the entire surface to smaller subregions. We provide only the mathematical details necessary to understand the proposed methods. The appendix contains rigorous definitions and derivations of the underlying mathematical structures. 2.1. Mathematical model of the vacuum setup. The methods presented in this work focus on flat components or components with negligible curvature. Accordingly, the surface of the evacuated component is modeled as a two-dimensional set F ⊂ R2. If the actual surface is not perfectly flat, F denotes its two-dimensional projection. The positions of the vacuum connections are represented as a finite set of points 
+
+P := {p1, . . . , pk} ⊂ F
+
+and a leak in the vacuum bag is represented by a two-dimensional coordinate vector 
+
+y = ( y1, y 2) ∈ F . Since leaks are typically very small, their area or diameter is neglected in this model. Alternatively, y may be interpreted as the geometric center of a leak. To describe the relationship between a leak and the corresponding flow measurements, we consider a leak located at position y ∈ F . This leak causes characteristic flow values 
+
+x = ( x1, . . . , x k) that are measured at the vacuum connections located at p1, . . . , pk. Al-though measurement noise and minor variations between different realizations of the same vacuum setup may cause small deviations in the measured values, we do not explicitly take these into account. 2.2. Predictive models for leak localization. We present two approaches for nar-rowing the search area for potential leaks from the entire component surface to smaller, more manageable regions. This idea is motivated by both practical experience and math-ematical considerations. As discussed above, methods such as helium, ultrasonic, and thermographic leak testing can efficiently locate leaks in small areas, but are less effective for large or complex components such as wing covers. From a mathematical perspective, developing a model that predicts exact leak coordinates is inherently difficult, even in the case of a single leak. Instead, it is often more meaningful to determine a confidence region, which effectively narrows down the search area. When multiple leaks occur simultane-ously, as is often the case in practice, the problem is even more complex. The same set of flow measurements can then potentially be caused by different numbers or distributions of leaks. Under appropriate assumptions, this ambiguity can be proven rigorously, but a detailed analysis is beyond the scope of this paper. VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 5
+
+Figure 1. Classic Voronoi diagram of a random set of points Let V := {V1, . . . , V c} denote a cover of the surface F , that is, 
+
+[
+
+> i=1 ,...,c
+
+Vi = F and Vi ∩ Vj = ∅ for i̸ = j . 
+
+In Sections 2.2.1 and 2.2.2, we introduce two concepts for constructing such a cover based on Voronoi diagrams, together with functions f : Rk → V that map a measurement vector x to a subset f (x) = Vi of the surface that is predicted to contain a leak. The choice of the cover V is purely geometric and knowledge driven; it does not require any observed data. In Section 2.2.3, we present strategies that generalize the two concepts to the multi-leak case. 2.2.1. Classic Voronoi diagrams. Voronoi diagrams, introduced by Georgy Voronoi in 1908 (and, in the special cases of two and three dimensions, already by Dirichlet in 1850), are a well-known construct in discrete geometry; see e.g. [AKL13]. Voronoi diagrams have numerous applications in fields such as meteorology (e.g., famously applied by Al-fred H. Thiessen for the prediction of rainfall already in 1911; also referred to as Thiessen polygons ; see, e.g., [BR79]) biology (e.g., [ILTC01]), and crystallography (e.g., [Bla04]), to name a few. Below, we present the standard definition of a two-dimensional Voronoi diagram, as it is commonly found in the literature. For a more in-depth introduction to discrete geometry and Voronoi diagrams, refer to Appendices A and B, respectively. Since the following section introduces a refinement of Voronoi diagrams, we will sometimes refer to the version defined here as the classic Voronoi diagram .
+
+Definition 2.1. Let P := {p1, . . . , pk} ⊂ R2 be a finite set of points. For each i ∈ [k], the corresponding Voronoi cell is defined as 
+
+Vi := y ∈ R2 || y − pi|| ≤ || y − pj || for all j̸ = i .6 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+The collection 
+
+V (P) := {V1, . . . , V k}
+
+is called the Voronoi diagram of P. 7
+
+Example 2.2. Figure 1 illustrates the classic Voronoi diagram of a random set of points 
+
+P = {p1, . . . , p6} sampled from a uniform distribution on F = [ −1, 1] 2. As can be seen, the Voronoi diagram V (P) = {V1, . . . , V 6} partitions the surface into six subsets. The line segment between two Voronoi cells is the set of points equidistant from the two respective points from P. Accordingly, the nodes at which three line segments meet are equidistant from three points. 7
+
+We now introduce our first predictive model based on classic Voronoi diagrams. This model relies on the assumption that, if a leak is present, the largest flow will be measured at the vacuum connection closest to the leak. Conversely, when flow measurements are available and the leak location is to be inferred, the leak is expected to lie within the region of points that are closest to the vacuum connection exhibiting the largest flow value. Hence, the Voronoi diagram constructed from the vacuum connection locations provides a natural geometric framework to formalize and implement this search rule. If xi
+
+is the largest entry in the flow vector x, then the corresponding Voronoi cell Vi is predicted to contain the leak. 
+
+Definition 2.3. Let V (P) = {V1, . . . , V k} denote the classic Voronoi diagram of the vacuum connection locations p1, . . . , pk. Define 
+
+i∗(x)as the index corresponding to the largest entry of the measurement vector x ∈ Rk:
+
+xi∗(x) ≥ xj for all j ∈ [k] \ { i∗(x)}.
+
+Then, 
+
+f1(x) := V i∗(x)
+
+defines a function f1 : Rk → V (P), referred to as the classic Voronoi predictor , which maps a measurement vector x ∈ Rk to the Voronoi cell associated with the vacuum connection exhibiting the largest flow measurement. 7
+
+2.2.2. Refined Voronoi diagrams. Various generalizations of the classic Voronoi diagram have been proposed and applied in the literature. These include generalizations with re-spect to the underlying metric (other than the Euclidean ℓ2-norm), cells defined relative to objects other than single points (e.g., line segments), and extensions to spatial dimen-sions beyond two; see, for example, [AKL13] for an overview. Among these, the most extensively studied variant is arguably the higher-order Voronoi diagram , also referred to as the k-nearest neighbor Voronoi diagram . These objects were first introduced in [SH75], and remain an active field of research; see also, e.g., [CE85, CCZ24]. Order-d Voronoi cells are defined such that each point within a given cell shares the same d nearest sites, irrespective of their order. VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 7
+
+Figure 2. Order-two refined Voronoi diagram of a random set of points In this work, we introduce refined Voronoi diagrams , which, to the best of our knowl-edge, constitute a novel generalization and a refinement of both classic and higher-order Voronoi diagrams. The key distinction is that, in refined Voronoi diagrams, the ordering of the nearest sites is explicitly taken into account – each cell corresponds to a particular permutation of the d nearest sites. In the following, we present the definition of order-two refined Voronoi diagrams, which are also employed in our empirical experiments. A more general definition for arbitrary order-d refined Voronoi diagrams, along with details on their construction, is provided in Appendix C. 
+
+Definition 2.4. Let P = {p1, . . . , pk} ⊂ R2 be a finite set of points and 
+
+T2 := {(i1, i 2) ∈ [k] × [k] | i1̸ = i2}
+
+the set of ordered index pairs without repetition. For each t = ( i1, i 2) ∈ T2, the corre-sponding order-two refined Voronoi cell is defined as 
+
+Vt := y ∈ R2 ∥y − pi1 ∥ ≤ ∥ y − pi2 ∥ ≤ ∥ y − pj ∥ for all j ∈ [k] \ { i1, i 2} .
+
+The collection 
+
+V2(P) := {Vt}t∈T2
+
+is called the order-two refined Voronoi diagram of P. 7
+
+Example 2.5. Figure 2 revisits the example introduced in Figure 1. The classic Voronoi diagram is shown in orange. Consider the central cell V3, which has five edges. In the refined Voronoi diagram (black), V3 is subdivided into five refined Voronoi cells. Each of these subcells, denoted V(3 ,j ), corresponds to one of the five neighboring cells and contains the points that are closest to p3 and second-closest to pj . While V3 is adjacent to each other classic Voronoi cell, this is not true for the remaining five cells. Each of them has 8 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+only three adjacent cells and, accordingly, three edges; thus, each is subdivided into three refined Voronoi cells. For instance, the cell V1 is subdivided into V(1 ,3) , V(1 ,4) and V(1 ,6) ,whereas V(1 ,2) and V(1 ,5) are empty. The connection to the corresponding higher-order (2-nearest neighbor) Voronoi diagram is as follows: each pair of refined Voronoi cells V(i,j )
+
+and V(j,i ) is separated by an edge that also belongs to the classic Voronoi diagram. The corresponding higher-order Voronoi diagram can then be obtained by merging each such pair of cells. Informally, this means that removing all orange edges in Figure 2 yields the corresponding higher-order (2-nearest neighbor) Voronoi diagram. 7
+
+With the definition of a refined Voronoi diagram in hand, introducing our second pre-dictive model is straightforward. Building on our earlier assumption that a leak is closest to the vacuum connection with the largest flow, we extend this idea as follows: We expect the leak to be closest to the vacuum connection with the largest flow and second-closest to the connection with the second-largest flow. This notion of first- and second-closest proximity is precisely captured by order-two refined Voronoi diagrams. The following definition adapts the concept of the Voronoi predictor from classic Voronoi diagrams to order-two refined Voronoi diagrams. 
+
+Definition 2.6. Let V2(P) := {Vt}t∈T2 denote the order-two refined Voronoi diagram of the vacuum connection locations p1, . . . , pk. Define 
+
+t∗(x) := ( i∗
+
+> 1
+
+(x), i ∗
+
+> 2
+
+(x)) as the indices corresponding to the two largest entries of x, sorted in descending order: 
+
+xi∗  
+
+> 1(x)
+
+≥ xi∗  
+
+> 2(x)
+
+≥ xj for all j ∈ [k] \ { i∗
+
+> 1
+
+(x), i ∗
+
+> 2
+
+(x)}.
+
+Then, 
+
+f2(x) := V t∗(x)
+
+defines a function f2 : Rk → V2(P), referred to as the order-two refined Voronoi predictor ,which maps a measurement vector x ∈ Rk to the order-two refined Voronoi cell associated with the vacuum connections exhibiting the two largest flow measurements. 7
+
+2.2.3. Strategies for multi-leak localization. Both the Voronoi and refined Voronoi predic-tors map a set of flow values to a single region predicted to contain a leak. In practice, however, the vacuum bag often contains more than one leak, and the total number of leaks is unknown. To apply our predictive models to such situations, we introduce the strategy of repeatedly applying a Voronoi predictor . If more than one leak is possible, this strategy assumes that the region predicted by the Voronoi predictor contains at least one of them. Once the first leak is located and repaired, flow measurements change until a new flow equilibrium is established. Then, we use another application of the Voronoi predictor to locate the next leak. This procedure is repeated until the total flow drops below a certain threshold, which indicates that the setup is sufficiently tight. While the above-mentioned strategy involves fixing a leak before predicting the next one based on another measurement, it is, of course, desirable to use a single initial mea-surement to detect multiple leaks simultaneously . We can, for example, predict the classic VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 9  
+
+> (a) Upper wing cover mold
+> (b) Schematic cross-sectional view
+
+Figure 3. Experimental setup Voronoi cells corresponding to the two connections with the largest flows to detect two leaks at once with a single measurement. This principle is similar to that of the refined Voronoi predictor, except the prediction consists of two classic Voronoi cells instead of one refined Voronoi cell. However, this strategy’s capability is limited if the number of leaks is unknown. Furthermore, it is not equally applicable to the classic and refined Voronoi predictors. Therefore, we do not consider it in our experimental evaluation. Another way to predict multiple leaks based on a single measurement is training a deep learning [GBC16] model. Multi-label classification models, as used in combination with regular grid cells in [Has22], are principally suitable for this purpose. Each grid cell – or, in our case, each classic or refined Voronoi cell – then corresponds to one class. We will discuss the applicability of these models further below. However, implementing machine learning models for our current use case is beyond the scope of this paper and will be the subject of future work. 3. Experiments 
+
+We evaluate the predictive models introduced in the previous section using the upper wing cover mold shown in Figure 3a. This mold, manufactured for research purposes, 10 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Figure 4. Leak introduction and measurements (FM = Flow Meter) measures approximately 5 .2 × 16 meters. It is industrial in scale, except for the missing wingtip at the narrower end. Before data acquisition, we first cover the tool surface with breather material (Airtech Ultraweave 1332), followed by vacuum film (Airtech WL 600V). Then, we seal the setup airtight along the boundary with tacky tape (Airtech GS 213-3). Finally, we install ten vacuum connections (Airtech Multi-Valve-407) equipped with flow sensors (V¨ ogtlin Instruments GmbH red-y smart GSM) at specified positions around the perimeter. Figure 3b shows a schematic cross-sectional view of the experimental setup. We assume that the air flow caused by a leak occurs only within the breather. This assumption is based on the fact that the release film (red) between the breather and the prepreg (black) acts as a barrier. For this reason, we omit the prepreg material from the actual experimental setup. 3.1. Data acquisition. Once the setup is airtight and evacuated, the main process to acquire a measurement is as follows: While the vacuum pump is running, we use a hypo-dermic needle to pierce the vacuum bag at a specific position, as illustrated in the left part of Figure 4. Air begins to flow through the vacuum connections due to the induced leak. After a short period, the airflow at all connections stabilizes. We record the equilibrium values (see the right part of Figure 4) along with the leak position. Finally, we seal the leak with adhesive tape and repeat the process at the next location. Figure 5 shows the detailed positions of the measurement points. To generate leak locations, we use a regular grid with a step size of 250 mm, and select a random grid node for each trial. To efficiently produce two-leak samples, we take an intermediate step between two single-leak trials. Instead of immediately fixing a previously recorded single leak, we first introduce a second leak at the next selected grid node. Then, we record the equilibrium airflow along with the positions of both open leaks. After this step, we fix the previously recorded single leak, and measure the equilibrium airflow corresponding to the second single leak. We repeat this procedure as needed. Using this approach, we generated a total of 413 single-leak examples and 440 two-leak examples (some positions appear in more than one two-leak pair). VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 11 
+
+Figure 5. Experimental data 3.2. Metrics. We evaluate our predictive models in terms of two metrics: accuracy and 
+
+mean Euclidean distance . Accuracy is defined as the proportion of correct predictions among all evaluated samples. Formally, this is expressed as follows: Accuracy = Number of Correct Predictions Number of Samples .
+
+The Euclidean distance is commonly used to measure the discrepancy between two vectors, e.g., between true and predicted coordinates. However, since we are considering categorical predictions, in which each Voronoi cell corresponds to one category, the use of the Euclidean distance requires further explanation. Ultimately, we evaluate Euclidean distances between true leak coordinates and their projections onto predicted Voronoi cells. The Euclidean projection of a point y onto a Voronoi cell Vi is defined as proj Vi (y) = arg min 
+
+> z∈Vi
+
+∥z − y∥ .
+
+In other words, the Euclidean projection of y onto Vi is the point in Vi that is closest to 
+
+y in terms of Euclidean distance. Based on this, we use the following definition in our evaluation: Mean Euclidean Distance = 1Number of Samples 
+
+X
+
+> (x,y)∈Samples
+
+∥y − proj f (x)(y)∥
+
+This is precisely the mean distance between the actual leak coordinates and their projec-tions onto the predicted Voronoi cells, where either f = f1 (classic Voronoi predictor) or 
+
+f = f2 (refined Voronoi predictor). For each sample ( x, y), there are two possible cases. First, if the Voronoi predictor makes a correct prediction, then the actual leak position is inside the predicted Voronoi cell. In this case, proj f (x)(y) = y, and the Euclidean distance 12 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Figure 6. Results of outlier detection based on the Euclidean distance between the true leak positions and the classic Voronoi cell corresponding to the largest flow. Distances correspond to the lengths of the dashed lines (black for single-leak and red for multi-leak), and a sample is considered an outlier if the distance is greater than two meters. for that sample is zero. Second, if the Voronoi predictor makes an incorrect prediction, then the term ∥y − proj f (x)(y)∥ is non-zero, indicating the exact distance between the actual leak position and the predicted Voronoi cell. The factor 1 /(Number of Samples) indicates that we are averaging over all samples, including both correct and incorrect pre-dictions. Alternatively, it may be of interest to know the error restricted to incorrect pre-dictions only. In that case, the only necessary change is replacing 1 /(Number of Samples) with 1 /(Number of Incorrect Predictions). In our evaluation below, we report both val-ues. The required projections are approximated by 100 iterations of Dykstra’s projection algorithm [BD86]. The selected number of 100 iterations was tuned by hand and ensures convergence of the method according to our observations. 3.3. Data cleaning. There are several possible reasons why the data can contain outliers. For example, a momentary malfunction of a flow meter, vacuum connection, or software can cause implausible measurement records. Additionally, human error on the part of the experimenter can be a factor. Collecting the data took approximately 250 hours, requiring high concentration. Sources of human error include manually introduced leaks at positions different from the experimental design, improperly repaired leaks that cause biased measurements in subsequent steps, and typos or mix-ups when entering steady-state flows in a table. Prior to evaluation, we aim to remove such outliers from the data. To that end, we also use the Euclidean projection approach described above. Specifically, if the distance between a true leak position and the associated predicted classic Voronoi cell is greater than a manually chosen threshold of two meters, then the respective sample is considered an outlier and removed from the data. Figure 6 shows the identified out-liers, which include three single-leak samples and one two-leak sample. For the two-leak samples, a sample is considered an outlier if both leaks are more than two meters from VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 13 
+
+the corresponding classic Voronoi cell of the sensor with the largest flow. For the sake of transparency, all evaluations were conducted on both the original and cleaned data, and we report all corresponding results below. 3.4. Experimental results on single-leak data. In this section, we present the ex-perimental results obtained using classic and refined Voronoi predictors on single-leak data. As mentioned earlier, the original single-leak dataset contains 413 samples, five of which were identified as outliers during the cleaning process. Thus, the cleaned single-leak dataset contains 408 samples. Figure 7 provides an overview of the true leak locations in the cleaned single-leak dataset, along with the associated predicted Voronoi cells. Table 1 reports the corre-sponding accuracies and mean Euclidean distances, also for the original single-leak dataset. Clearly, according to the data cleaning procedure, both Voronoi predictors must perform better on the cleaned dataset in terms of both metrics. Here, we discuss the results on the cleaned single-leak dataset further. Figures 8 and 9 illustrate confusion matrices obtained using Voronoi predictors on cleaned single-leak data. The entries in the matrices are based on the frequency with which a predictor misclassifies pairs of classes in both directions. The absolute counts for each combination are then normalized either column-wise (Figures 8a and 9a) or row-wise (Figures 8b and 9b). In the case of column normalization, the values on the diagonal of the confusion matrix correspond to class-specific precision, or the estimated probability that a prediction of a particular class is correct. In the row-wise case, the diagonal values correspond to class-specific recall, or the estimated probability of a correct prediction given a particular true class. The classic Voronoi predictor achieves an accuracy of 91 .67 %. As Figure 7a shows, most leak locations are marked with circles indicating correct predictions. Most of the incorrectly predicted samples, marked with crosses, have leak locations that are only marginally outside the predicted classic Voronoi cell. The mean Euclidean distance be-tween the true leak locations and the predicted classic Voronoi cells for the incorrect predictions is 20 .58 cm. This distance must be considered relative to the total part area, which is approximately 16 × 5.2 m. False positive predictions concentrate on Voronoi cells 
+
+V1 and V10 , which lie in the upper left and lower right corners, respectively. This can also be seen in the confusion matrix in Figure 8a, where the first and last diagonal entries 
+
+Table 1. Evaluation on single-leak data Voronoi type Dataset Accuracy (%) Mean Euc. dist. (full dataset, cm) Mean Euc. dist. (incorrect only, cm) Classic Original 90.56 6.69 70.84 Classic Cleaned 91.67 1.71 20.58 Refined Original 73.85 11.53 45.69 Refined Cleaned 74.75 6.13 25.23 14 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF   
+
+> (a) Classic Voronoi predictor.
+> (b) Refined Voronoi predictor.
+
+Figure 7. Evaluation of Voronoi predictors on cleaned single-leak data. Each circle or cross indicates a leak position in the cleaned data. The circles represent correct predictions; that is, the actual leak position is within the Voronoi cell that was predicted based on the recorded flow data. Crosses represent incorrect predictions. Dashed lines connect the actual leak po-sitions (crosses) and their associated projections on the predicted classic Voronoi cells. indicate low precision for these two cells. Consequently, the classic Voronoi cells V2, V5,
+
+V6 and V9, which encompass the true leak locations corresponding to these false positive predictions, exhibit low recall, as indicated by the diagonal values in the confusion matrix in Figure 8b. The mean precision of all classic Voronoi cells is 91 .66 % (the average of the diagonal entries in Figure 8a). The mean recall is 91 .65 % (the average of the diagonal entries in Figure 8b). VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 15 
+
+(a) Column-wise normalization (b) Row-wise normalization 
+
+Figure 8. Confusion matrices obtained with the classic Voronoi predictor on single-leak data, based on the frequency with which a predictor misclas-sifies pairs of classes in both directions, and normalized such that either columns (left) or rows (right) sum up to one. The refined Voronoi predictor achieves an accuracy of 74 .75 % on the single-leak data. As with the classic Voronoi predictor, Figure 7b shows that the largest deviations between the true leak locations and the predicted refined Voronoi cells occur at the left and right boundaries of the part’s surface. The confusion matrix in Figure 9a shows that the precision values of these cells are significantly lower than the average of 72 .94 %. The mean Euclidean distance with respect to incorrect predictions is 25 .23 cm. Relative to the classic Voronoi predictor, this corresponds to a 22 .59 % increase. Furthermore, the confusion matrices in Figure 9 reveal a side effect of using refined Voronoi diagrams for leak detection: On the one hand, there are Voronoi cells that are so small they do not contain any true leak positions and also are not predicted. Specifically, these are V(2 ,6) , V(6 ,2) , V(3 ,7) , V(7 ,3) , V(3 ,9) , V(9 ,3) , V(5 ,9) , and V(9 ,5) , and the diagonal entries in the confusion matrices corresponding to these cells are zero. Using V(2 ,6) and V(6 ,2) as an example, Figure 7a shows that the corresponding classic Voronoi cells V2 and V6 are diagonally adjacent and have a relatively short common edge. Consequently, the refined cells corresponding to their direct neighbors comprise most of the original area of V2 and 
+
+V6. On the other hand, in five cases, the refined Voronoi predictor identifies cells that do not exist in the given refined Voronoi diagram, namely V(2 ,10) , V(4 ,10) (twice), V(6 ,10) , and 
+
+V(1 ,4) . These predictions, in the following referred to as invalid predictions , are summarized in the None category in Figure 9 (which has a corresponding column but no corresponding row in the confusion matrices because there are no corresponding true Voronoi cells) and illustrated in Figure 10 (they are not contained in Figure 7a). Notably, all corresponding true leak positions are located very close to one particular vacuum connection. 16 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+(a) Row-wise normalization 
+
+(b) Column-wise normalization 
+
+Figure 9. Confusion matrices obtained with the refined Voronoi predictor on single-leak data. VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 17 
+
+Figure 10. Invalid predictions of the refined Voronoi predictor. Each cross represents a case where the refined Voronoi predictor identifies a cell that does not exist in the given refined Voronoi diagram. Corresponding predictions are V(1 ,4) (top left), V(2 ,10) (top middle), V(4 ,10) (top right, 2 ×), and V(6 ,10) (bottom). 3.5. Experimental results on multi-leak data. Now, we evaluate the use of classic and refined Voronoi predictors with multi-leak data. By definition, both predictors are designed to detect single leaks. In Section 2.2.3, we introduced the repeated leak local-ization strategy to expand the capabilities of our predictors for multi-leak detection. The original dataset contains 440 two-leak examples. One example was removed during data cleaning of the two-leak data. Seven more examples were removed because they included leak positions that were removed during the cleaning of the single-leak data. This left 432 examples in the cleaned two-leak dataset. After these steps, each position of a leak in a two-leak example also appears as a single-leak example. This enables us to simulate the repeated leak detection strategy as follows: First, we apply a Voronoi predictor to the flow values induced by the two leaks and evaluate the predictor’s ability to identify one of the two leaks. If successful, we feed the flow induced by the remaining leak to the same Voronoi predictor and evaluate the second step. 
+
+Table 2. Evaluation on multi-leak data Voronoi type Dataset Accuracy (%) Mean Euc. dist. (full dataset, cm) Mean Euc. dist. (incorrect only, cm) Step 1 Step 2 Step 1 Step 2 Step 1 Step 2 Classic Original 92.95 87.04 1.97 4.42 27.93 34.12 Classic Cleaned 93.06 88.31 1.30 1.30 18.76 11.14 Refined Original 33.86 70.47 28.89 12.54 65.07 43.15 Refined Cleaned 33.80 71.23 29.20 6.07 65.63 21.45 18 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF   
+
+> (a) Classic Voronoi predictor.
+> (b) Refined Voronoi predictor.
+
+Figure 11. Evaluation of Voronoi predictors on cleaned multi-leak data. Each circle or cross indicates a leak position in the cleaned data. The circles represent a correct prediction in step 1 of the repeated leak localization approach, meaning at least one of the two true leak positions in the same sample is within the predicted cell. The crosses represent cases in which neither true leak position is within the predicted cell in step one. Only the leak position with the smaller distance to the predicted cell and its projection onto the predicted cell are shown, connected by a dashed line. Table 2 summarizes the results for multi-leak data. Step 1 accuracy is defined as the percentage of samples for which at least one true leak position falls within the predicted cell. Step 2 accuracy is defined as the percentage of samples for which the second true leak position falls within the predicted cell. The step 1 Euclidean distance is the minimum distance between the two leak positions and the predicted cell, i.e., it is non-zero only if both true leak positions are outside the predicted cell. Both step 2 accuracy and Euclidean VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 19 
+
+distance are computed only among samples for which step 1 is successful. Figure 11 illustrates the step 1 predictions for both Voronoi predictors. Again, the crosses indicate incorrect predictions, i.e., that none of the two true leak positions in a sample is within the predicted cell in step one. For each incorrectly predicted sample, only the leak position with the smaller distance to the predicted cell is shown. The classic Voronoi predictor achieves 93 .06 % accuracy in step 1, even surpassing the accuracy on single-leak data. Step 2 accuracy is 88 .31 %. Likewise, the mean Euclidean distances are even lower in the two-leak case than in the single-leak case. At first glance, Figures 7a and 11a appear similar. However, upon closer inspection, it becomes apparent that the density of the marked leak positions in Figure 11a is significantly lower toward the horizontal center of the part. The missing leak positions correspond to incorrect step 1 predictions and are those with the greater distance to the predicted cell among the two leak positions in their sample. The refined Voronoi predictor achieves an accuracy of 33 .80 % in step 1 and 71 .23 % in step 2. The significant discrepancy between the accuracy of the refined Voronoi predictor in the single-leak case and the accuracy in step 1 of the two-leak case is primarily due to invalid predictions, i.e., predictions for which the predicted refined Voronoi cell does not exist in the diagram. Of the 432 examples in the cleaned two-leak data, the refined Voronoi predictor produces 146 correct predictions in step 1 (corresponding to the 33 .80 % accuracy), 169 invalid predictions (39 .12 %, not included in Figure 11b), and 117 valid but incorrect predictions (27 .08 %). Since invalid predictions do not correspond to any cell in the refined Voronoi diagram, the respective samples were excluded from the calculation of the reported mean Euclidean distances. Among the valid predictions, the mean Euclidean distances of the refined Voronoi predictor in step 1 are significantly larger than the mean Euclidean distances in the single-leak case. This can also be seen by comparing Figures 7b and 11b. Before concluding the section on our experiments, we investigate the observed invalid predictions further. We hypothesize that these predictions may contain useful informa-tion about the spatial distribution of multiple leaks, which the refined Voronoi predictor is currently unable to exploit. This is because the predictor establishes a one-to-one correspondence between the indices of the two vacuum connections with the largest mea-surements and the corresponding refined Voronoi cell. If a corresponding refined Voronoi cell does not exist, the prediction cannot be used to draw conclusions about leak loca-tions. One possible solution is to relax the aforementioned one-to-one correspondence where appropriate. While developing further prediction models is beyond the scope of this paper, the following analysis aims to provide initial insights and directions for future development. Figure 12 shows a histogram of the 50 invalid prediction categories that occur when the refined Voronoi predictor is applied to the cleaned two-leak data. The related Voronoi diagram has 34 cells, which corresponds to the number of valid prediction categories. Since there are 90 possible orderings of two out of ten measurements, only six theoretically 20 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+possible invalid prediction categories do not occur. These missing categories are (4 , 7), (6 , 3), (6 , 10), (8 , 6), (8 , 10), and (10 , 3). Figure 13 shows the spatial distribution of leak locations associated with the three most frequent invalid prediction categories (1 , 3), (5 , 2), and (10 , 1). The leak locations in Figure 13a show that all two-leak samples associated with the prediction (1 , 3) feature one leak location in the classic Voronoi cell V1 (except in one case where the leak location is in V6 but very close to the shared edge of V1 and V6) and one leak location in the classic Voronoi cell V3. Moreover, it can be observed that most leak locations even concentrate in or close to refined Voronoi cells V(1 ,6) and V(3 ,4) . Note that two of the leak locations in V3 appear in two samples which is why there are nine locations in V1 but only seven locations in V3. Basically, the same statements hold for the leak locations illustrated in Figures 13b and 13c. 4. Discussion 
+
+Here, we discuss the experimental results reported in Section 3 and their potential implications for practical leak detection. For the sake of brevity, we focus on the main aspects. 
+
+Classic Voronoi predictor. Our results indicate that the classic Voronoi predictor reliably performs on both one-leak and two-leak data. In practice, the restriction of leak posi-tions to classic Voronoi cells already facilitates subsequent techniques, such as ultrasonic, helium, or thermographic leak tests a lot. In the event of an incorrect prediction, the true leak position is usually very close to the predicted cell (on average, less than 20 cm). Therefore, most incorrect predictions can be accounted for by introducing a small safety margin to the predicted classic Voronoi cell. 
+
+Refined Voronoi predictor. The results obtained with the refined Voronoi predictor require further differentiation. This is particularly because of the significant discrepancy between the results for one-leak and two-leak data. 
+
+One-leak data: The accuracy is lower than that of the classic Voronoi predictor, which is expected because of the smaller cells. However, the same statement as above holds true: A small security margin around the predicted refined Voronoi cells captures a significant portion of all incorrect predictions as well (the mean distance is around 25 cm). For practical applications, this indicates that a prioritized search within and around a refined Voronoi cell is effective before extending the search area to a classic Voronoi cell if necessary. 
+
+Two-leak data: While the classic Voronoi predictor has similar accuracy in steps one and two as in the single-leak case, this does not hold for the refined Voronoi predictor. The refined Voronoi predictor’s step 1 accuracy is only 33 .8 %, which is less than half of its step 2 accuracy. This suggests that the refined Voronoi predictor has limited practical use with the repeated prediction strategy. VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 21 
+
+Figure 12. Histogram of invalid prediction categories for the refined Voronoi predictor. 22 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Invalid predictions. The poor accuracy of the refined Voronoi predictor in step 1 of the repeated strategy is largely due to invalid predictions, which account for 169 out of 432 samples (39 .12%; the step 1 accuracy among only valid predictions is 55 .52 %). However, our investigation of the most frequently observed invalid prediction categories suggests that these predictions contain useful information that the refined Voronoi predictor just cannot exploit. First, our results indicate that invalid predictions are a relatively robust indicator of the presence of multiple leaks. Specifically, only five invalid predictions were observed in the one-leak case, versus 169 invalid predictions in the two-leak case. Further-more, in the two-leak case, it is often even possible to correctly predict the classic Voronoi cells containing the leaks in a single step. For 144 of the 169 invalid predictions (85 .21 %), the predicted tuple ( i1, i 2) points to classic Voronoi cells Vi1 and Vi2 which both contain a leak. For additional 20 of the 169 invalid predictions (11 .83 %), only Vi1 contains a leak. And in 5 of 169 cases (2 .96 %), only Vi2 contains a leak. The associated search strategy is the simultaneous search strategy briefly discussed above. Unlike the repeated search strategy, the simultaneous strategy only requires a single measurement. The simultaneous strategy can also be applied beyond invalid predictions of the refined Voronoi predictor. Overall, it locates both leaks correctly for 311 of 432 two-leak samples (72 .00 %). For 120 of the 432 two-leak samples (27 .78 %), it correctly locates at least one leak. In only one case out of 432, neither of the cells Vi1 and Vi2 contains a leak. However, as also mentioned above, the use of the simultaneous strategy is limited when the number of leaks is unknown. One takeaway is that if step 1 of the repeated strategy is unsuccessful, it makes sense to look at the cell corresponding to the second-largest measurement. We summarize our discussion as follows: 
+
+• The classic Voronoi predictor combined with the repeated leak localization strategy reliably predicts a cell containing a leak in the first shot with an accuracy of approximately 92 %. This reveals an effective strategy for both single and multiple leaks localization reducing the search area by a factor of about ten (number of vacuum connections). 
+
+• If the classic Voronoi cell associated with the largest flow measurement does not contain a leak, then the cell corresponding to the second largest flow measurement likely does. 
+
+• The standalone refined Voronoi predictor is less reliable but useful in a prioritized search strategy combined with the classic Voronoi predictor. 
+
+• Invalid predictions are a reliable indicator of multiple leaks. 
+
+• We expect the underlying information about the order of measurements to be a useful feature for follow-up localization strategies, e.g., based on neural networks. 5. Conclusion 
+
+In this paper, we investigated the use of Voronoi diagrams for leakage detection in vacuum setups for composite manufacturing. In addition to the classic Voronoi diagram, which is based on the positions of individual vacuum connections, we introduced a refined VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 23 
+
+version that considers the order of distances from a point to multiple connections. We derived knowledge-based predictors from both variants that can detect single or multiple leaks with a suitable repeated search strategy. These predictors were evaluated and com-pared using one- and two-leak scenarios generated on an industrial-scale wing cover mold. The classic Voronoi predictor reliably narrows down the search area for a leak from the entire mold surface to a single Voronoi cell. While the refined Voronoi predictor is less precise as a standalone predictor, our analysis revealed that the underlying order of flow measurements contains important information that can enable multi-leak detection and enhance predictive models in future work. One potential enhancement is the use of data-based strategies. First, such strategies can adapt Voronoi diagrams to experimental data, i.e., shift nodes and edges slightly to transform incorrect predictions into correct ones. Second, classification models based on flow data and Voronoi diagrams can likely improve upon the knowledge-driven predictors presented in this work, especially when the number of leaks is unknown. Finally, an important industrial use case and future direction is leak-age detection on surfaces that incorporate flow barriers or additional flow aids below the vacuum bag. Both prevent isotropic flow. Examples of this include setups with stringers or other reinforcing elements, additional hoses, and areas without breather material. We consider this work to be the foundation for the aforementioned future directions that are the subject of current activities or will be part of future research. 24 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+(a) Invalid prediction (1 , 3) 
+
+(b) Invalid prediction (5 , 2) 
+
+(c) Invalid prediction (10 , 1) 
+
+Figure 13. Spatial distribution of leak locations for the three most fre-quent invalid prediction categories of the refined Voronoi predictor. VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 25 
+
+References 
+
+[AKL13] Franz Aurenhammer, Rolf Klein, and Der-Tsai Lee, Voronoi diagrams and Delaunay triangu-lations , World Scientific, 2013. [BD86] James P. Boyle and Richard L. Dykstra, A method for finding projections onto the intersection of convex sets in Hilbert spaces , Advances in Order Restricted Statistical Inference, Springer, 1986, pp. 28–47. [Bla04] Vladislav A. Blatov, Voronoi–Dirichlet polyhedra in crystal chemistry: Theory and applica-tions , Crystallography Reviews 10 (2004), no. 4, 249–318. [BLT22] Christoph Brauer, Dirk Lorenz, and Lionel Tondji, Group equivariant networks for leakage detection in vacuum bagging , European Signal Processing Conference (EUSIPCO), IEEE, 2022, pp. 1437–1441. [BR79] Kurt E. Brassel and Douglas Reif, A procedure to generate thiessen polygons , Geographical Analysis 11 (1979), no. 3, 289–303. [CCZ24] Timothy M. Chan, Pingan Cheng, and Da Wei Zheng, An optimal algorithm for higher-order Voronoi diagrams in the plane: The usefulness of nondeterminism , Proceedings of the Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), SIAM, 2024, pp. 4451–4463. [CE85] Bernard Chazelle and Herbert Edelsbrunner, An improved algorithm for constructing k-th order Voronoi diagrams , Proceedings of the First Annual Symposium on Computational Ge-ometry, 1985, pp. 228–234. [GBC16] Ian Goodfellow, Yoshua Bengio, and Aaron Courville, Deep learning , MIT Press, 2016. [GKPS67] Branko Gr¨ unbaum, Victor Klee, Micha A. Perles, and Geoffrey C. Shephard, Convex polytopes ,vol. 16, Springer, 1967. [Has22] Anja Haschenburger, Influence and detection of vacuum bag leakages in composites manufac-turing , Ph.D. thesis, Delft University of Technology, November 2022. [HH19] Anja Haschenburger and Clemens Heim, Two-stage leak detection in vacuum bags for the production of fibre-reinforced composite components , CEAS Aeronautical Journal 10 (2019), no. 3, 885–892. [HMS21] Anja Haschenburger, Niklas Menke, and Jan St¨ uve, Sensor-based leakage detection in vacuum bagging , The International Journal of Advanced Manufacturing Technology 116 (2021), no. 7, 2413–2424. [HOS +22] Anja Haschenburger, L. Onorato, M. S. Sujahudeen, D. S. Taraczky, A. Osis, A. R. S. Bracke, M. D. Byelov, F. I. Vermeulen, and E. H. Q. Oosthoek, Computational methods for leakage localisation in a vacuum bag using volumetric flow rate measurements , Production Engineering 
+
+16 (2022), no. 6, 823–835. [ILTC01] Claude Indermitte, Thomas M. Liebling, Marc Troyanov, and Heinz Cl´ emen¸ con, Voronoi dia-grams on piecewise flat surfaces and an application to biological growth , Theoretical Computer Science 263 (2001), no. 1–2, 263–274. [Nav23] Sreerag V. Naveenachandran, Data-based leakage detection and uncertainty quantification in the manufacturing of large-scale cfrp components , Master’s thesis, TU Braunschweig, 2023. [SH75] Michael Ian Shamos and Dan Hoey, Closest-point problems , Proceedings of the 16th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1975, pp. 151–162. [UBK +11] Hakan Ucan, Jens B¨ olke, Christian Krombholz, Henrique Gobbi, and Mathias Meyer, 
+
+Robotergest¨ utzte Leckageerkennung an Vakuumaufbauten mittels Thermografie , Deutscher Luft- und Raumfahrtkongress, 2011. [Zie07] G¨ unter M. Ziegler, Lectures on polytopes , Springer, New York, 2007. 26 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Appendix A. Discrete Geometry 
+
+We review some basic concepts and notations from discrete geometry. Fur further details, see introductory sources such as [GKPS67, Zie07]. Let A be an arbitrary subset of Rn. The convex hull of A is given as conv( A) := 
+
+( kX
+
+> i=1
+
+λiai ai ∈ A, λ i ≥ 0,
+
+> k
+
+X
+
+> i=1
+
+λi = 1 , k ∈ N
+
+)
+
+.
+
+Moreover, A is called convex if conv( A) = A. Geometrically, A is convex if and only if it holds for every line segment connecting two points a, b ∈ A that the entire line segment [a, b] is also contained in A.A dual approach for constructing convex sets is given by the intersection of half spaces. An ( n − 1)-dimensional subspace H of Rn is called an (affine) hyperplane . H is uniquely determined by a linear form, i.e., 
+
+H = {x ∈ Rn | ⟨ a, x⟩ = b}
+
+for some a ∈ Rn \ { 0} and b ∈ R. The vector a ∈ Rn in this representation is unique up to nonzero multiples. In fact, a is a normal vector to the hyperplane H (and hence to all hyperplanes parallel to H). A hyperplane H defines a positive and a negative halfspace 
+
+H+ := {x ∈ Rn | ⟨ a, x⟩ ≥ b} and H− := {x ∈ Rn | ⟨ a, x⟩ ≤ b} .
+
+For a given convex set A, H is called a supporting hyperplane if A ∩ H̸ = ∅ and A ⊆ H+.Every intersection of (possibly infinitely many) positive halfspaces yields a convex set. And, vice versa, every convex set is given by the intersection of the positive half-spaces of all its supporting hyperplanes. Moreover, if a convex set is representable as the intersection of finitely many halfspaces, it is called a polyhedron , and if it is moreover bounded it is called a polytope .
+
+Example A.1. Consider the three-dimensional prism over a triangle shown in Figure 14. The volume illustrated is defined by the inequalities x1 ≥ 0, x2 ≥ 0, x3 ≥ 0, x3 ≤ 1 and 
+
+x1 + x2 ≤ 1. Each inequality can be represented in terms of a positive halfspace. For example, x ∈ R3 x1 ≥ 0 =
+
+n
+
+x ∈ R3 ⟨
+
+ 100
+
+
+
+, x⟩ ≥ 0
+
+o
+
+.
+
+The prism is, by definition, the set of points that satisfy all five inequalities or, in other words, the intersection of the five corresponding positive halfspaces. 7VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 27 
+
+Figure 14. Three-dimensional prism over a triangle Polyhedra carry a significant amount of combinatorial properties and data. For exam-ple, let P ⊂ Rn be a polyhedron. As subset F of P is called a face of P if there exists a supporting hyperplane H such that F = P ∩ H. One can show that every face of a polyhedron is a polyhedron itself. The dimension of F , short dim( F ) is given as the dimension of the smallest affine subspace of Rn that contains F . If P itself is of dimension 
+
+n, then faces of dimension n − 1 are called facets , faces of dimension 1 are called edges ,and faces of dimension 0 are called vertices .In several contexts it is useful to consider assembles of polyhedra, which intersect in a structure preserving way. Let us make this precise. Let P1, . . . , P k ⊂ Rn be a collection of polyhedra. Then the collection C := {P1, . . . , P k} is called a polyhedral complex if it satisfies the following conditions: (1) ∅ ∈ C .(2) If Pi ∈ C , then all faces of Pi are also contained in C.(3) If Pi, P j ∈ C , then Pi ∩ Pj is a face of both Pi and of Pj .
+
+Appendix B. Classic Voronoi Diagrams 
+
+This section of the appendix provides additional information about classic Voronoi diagrams. Specifically, we informally discuss an algorithm for constructing classic Voronoi diagrams of arbitrary point sets. First, recall Definition 2.1 from above. 
+
+Proposition B.1. Voronoi diagrams are polyhedral complexes. Moreover, they can be computed effectively in runtime k log( k) for point sets of cardinality k.
+
+There are different algorithms for computing Voronoi diagrams. Below, we briefly review an algorithm that uses the Delaunay triangulation , which is dual to the Voronoi diagram of the same set of points. More precisely, the Voronoi diagram and Delaunay triangulation graphs of the same points are dual to each other. As a consequence, given the Delaunay triangulation of P, the corresponding Voronoi diagram can be derived straightforwardly. 28 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Figure 15. Voronoi diagram and Delaunay triangulation of a random set of points The graph representation of a Voronoi diagram consists of the edges and vertices of the Voronoi cells. The Delaunay triangulation graph can be obtained by connecting any two points in P with a straight line if they have the following property: There exists a circle that passes through both points and contains no other points from P. Therefore, the points in P are the vertices of the Delaunay triangulation graph, and the edges are the connecting lines just defined. 
+
+Example B.2. We consider the Voronoi diagram from Example 2.2 again. Figure 15 shows the same classic Voronoi diagram (black) together with the corresponding Delaunay triangulation (orange). 7
+
+Before explaining how to recover a Voronoi diagram from the associated Delaunay triangulation, we describe a common algorithm for computing the Delaunay triangulation of a two-dimensional point collection. Two dimensions are sufficient for our use case. However, the same algorithm can be extended to higher dimensions in principle. To ensure a unique Delaunay triangulation, we must assume that P is in general position, i.e., that no three points in P are co-linear and no four points in P are co-circular. To compute the Delaunay triangulation, we first transform all points in P into three dimensions, i.e., for each point p = ( p1, p 2), we compute p′ = ( p1, p 2, p 21 + p22). Next, we compute the convex hull conv( P′) of the associated three-dimensional point collection P′.Given our assumption that P is in general position, all faces of conv( P′) are triangles. Now, for each face of the convex hull, we consider an outer surface normal vector. That is, a vector n ∈ R3 that is perpendicular to the face, points outward from the convex hull and is unique up to scaling. If n points downward, i.e., if n3 is negative, then the face corresponds to a triangle in the Delaunay triangulation which we obtain by projecting VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 29 
+
+the three vertices of the triangle back to two dimensions. In other words, we map the vertices, which are points in P′, back to the corresponding points in P.The final step is to deduce the associated Voronoi diagram from the Delaunay trian-gulation. First, the circumcenters of the Delaunay triangles are exactly the vertices of the Voronoi diagram. Figure 15 illustrates the circumcenters as orange points. Note that depending on the type of triangle, the circumcenter may also lie outside the triangle. To construct the edges of the Voronoi diagram, we distinguish between interior and boundary edges of the Delaunay triangulation. Interior edges are shared by two adjacent triangles, while boundary edges belong to only one triangle. Connecting the circumcenters of all triangles that share an interior edge yields all finite Voronoi edges (see the lines connecting the orange points in Figure 15). Additionally, each boundary edge of the Delaunay trian-gulation corresponds to an infinite Voronoi edge (a ray, to be exact). Each infinite edge starts at the circumcenter of the respective Delaunay triangle and points outward of the Delaunay triangulation perpendicular to the respective boundary edge. This completes the computation of the Voronoi diagram graph. As Proposition B.1 states, Voronoi diagrams are polyhedral complexes. In other words, each Voronoi cell Vi is a polyhedron that can be represented as the intersection of a finite number of positive halfspaces. We need this halfspace representation for our numerical implementation, so we briefly discuss how to deduce it from the Delaunay triangulation as well. We consider an arbitrary point pi ∈ P , which is by definition also a vertex of the Delaunay triangulation. Hence, pi is contained within a number of Delaunay edges and, as just discussed, each Delaunay edge containing pi corresponds to an edge of the Voronoi cell Vi. Consider any point pj connected to pi by a Delaunay edge. The bisector 
+
+of pi and pj is the set of points equidistant from pi and pj . Formally, we represent the bisector as {y ∈ R2 | ∥ y − pi∥ = ∥y − pj ∥} . At the same time, the bisector is a hyperplane perpendicular to the line connecting pi and pj . In other words, the vector 
+
+pi − pj is a normal vector of the bisector and the bisector has a hyperplane representation 
+
+{y ∈ R2 | ⟨ pi − pj , y⟩ = b}. The Voronoi cell Vi can be represented as the intersection of positive halfspaces corresponding to bisectors of pi and adjacent points in the Delaunay triangulation. We define 
+
+aij := pi − pj
+
+∥pi − pj ∥ and bij := ⟨aij , pi + pj ⟩
+
+2and therewith 
+
+H+ 
+
+> ij
+
+:= {y ∈ R2 | ⟨ aij , y⟩ ≥ bij } .
+
+The positive halfspace H+ 
+
+> ij
+
+originates from the bisector of pi and pj and covers the side of the bisector on which pi lies. The only deviation from the above motivation is that the normal vector aij now has norm one, and of course the order of i and j matters. Finally, let Ni denote the index set such that j ∈ N i if and only if there exists a Delaunay edge connecting pi and pj , then 30 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Figure 16. Classic Voronoi diagram of a random set of points / Refined Voronoi diagram of the same points 
+
+Vi = \
+
+> j∈N i
+
+H+
+
+> ij
+
+is the aimed representation of Vi as an intersection of positive halfspaces. 
+
+Appendix C. Refined Voronoi diagrams 
+
+In the context of our leakage localization problem, the points determining the Voronoi cells are the locations of the vacuum connections. The idea behind Voronoi predictors is that a leak should be closest to the particular sensor that captured the largest flow. This concept can be refined in case there are more than two sensors. Namely, it is likewise natural to assume that a leak should be in second closest proximity to the sensor that captured the second largest flow, and so on. 
+
+Definition C.1. Let k > 2 and d ≤ k. Further, let 
+
+Td := {t = ( i1, . . . , i d) | iα ∈ [k] and iα̸ = iβ for α̸ = β}
+
+be the set of length d tuples from [ k] without repetition. For any t ∈ Td, let 
+
+S(t) := {i1, . . . , i d} and |t| := |S(t)|
+
+be the set of elements in t and its cardinality. Then, we define the corresponding refined Voronoi cell as 
+
+Vt := {y ∈ R2 | ∥ y − pi1 ∥ ≤ · · · ≤ ∥ y − pi|t| ∥ ≤ ∥ y − pj ∥ for all j ∈ [k] \ S(t)}.
+
+We call the collection of all refined Voronoi cells based on d-tuples the refined Voronoi diagram of order d of P and denote it by Vd(P) = ( Vt)t∈Td . 7VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 31 
+
+Algorithm 1 Computation of ( Vt)t∈Td+1 given ( Vt)t∈Td
+
+for all (i1, . . . , i d) ∈ Td do 
+
+Compute Voronoi diagram ( Ri)i∈[k]\{ i1,...,i d}
+
+for all j ∈ [k] \ { i1, . . . , i d} do 
+
+V(i1,...,i d,j ) := V(i1,...,i d) ∩ Rj
+
+end for end for Example C.2. Vt is the region of points that are closest to pi1 , second closest to pi2 ,and so on. Note that V1(P) = ( V(1) , . . . , V (k)) is exactly the classic Voronoi diagram 
+
+V (P) = ( V1, . . . , V k), as can be seen by comparison of Figures 15 and 16 (left). The corresponding refined Voronoi diagram of order two V2(P) is illustrated on the right side of Figure 16. The case d = k corresponds to a maximal refinement of Voronoi regions by means of k-tuples t ∈ Tk. 7
+
+In the following, we assume that an algorithm to compute classic Voronoi diagrams is available. Based on that, we derive a scheme that can be used to compute refined Voronoi diagrams recursively. The proposed scheme is outlined in Algorithm 1. Assuming that 
+
+Vd(P) for d ≤ k − 1 is given as input, the refined Voronoi diagram of subsequent order 
+
+Vd+1 (P) results as output. Each tuple ( i1, . . . , i d) is visited during the outer for loop, and the inner for loop then provides all refined Voronoi cells for tuples ( i1, . . . , i d, j ) with j ∈ [K] \ { i1, . . . , i d}. To that end, a standard Voronoi diagram with reduced point set 
+
+V (P \ { pi1 , . . . , pid }) =: ( Ri)i∈[k]\{ i1,...,i d}
+
+is computed first. Each new Voronoi region of subsequent order is then obtained by taking the intersection 
+
+V(i1,...,i d,j ) := V(i1,...,i d) ∩ Rj .
+
+The interpretation of that step is as follows: We have previously computed the cell 
+
+V(i1,...,i d). All points in that cell are closest to pi1 , second closest pi2 , and so on. In the current step, we are looking for the k − d subsets of V(i1,...,i d) that are d + 1-st closest to pj for j ∈ [k] \ { i1, . . . , i d}. These are obtained through the intersections with Rj .
+
+Example C.3. Figure 17 illustrates the transition from d = 1 to d = 2 using the example from Figure 16. The cell V(3) is subdivided into V(3 ,1) , V(3 ,2) , V(3 ,4) , V(3 ,5) and V(3 ,6) . 7
+
+As discussed above, classic Voronoi diagrams are polyhedral complexes, and their cells can be represented as the intersection of a finite number of positive halfspaces. These statements also hold for refined Voronoi diagrams. To understand how a refined Voronoi 32 CHRISTOPH BRAUER, ARNE HINDERSMANN, AND TIMO DE WOLFF 
+
+Figure 17. Subsequent steps of Algorithm 1 applied to a random example. cell can be represented as the intersection of halfspaces in the case of d = 2, consider the definition according to the inner loop of Algorithm 1: 
+
+V(i,j ) := Vi ∩ Rj
+
+In other words V(i,j ) is the intersection of Vi and Rj , both of which are classic Voronoi cells, the latter only with respect to a reduced point set. Let N ′ 
+
+> j
+
+include the indices of the neighbors of pj in the Delaunay triangulation of the reduced point set. Then, analogous to above, the two cells can be represented as 
+
+Vi = \
+
+> μ∈N i
+
+H+ 
+
+> iμ
+
+and Rj = \ 
+
+> ν∈N ′
+> j
+
+H+
+
+> jν
+
+and hence, 
+
+V(i,j ) = \
+
+> μ∈N i
+
+H+
+
+> iμ
+
+! \ \ 
+
+> ν∈N ′
+> j
+
+H+
+
+> jν
+
+ .
+
+Thus, the set of halfspaces to represent V(i,j ) is simply the union of the respective sets for Vi and Rj .
+
+Christoph Brauer, Deutsches Zentrum f¨ ur Luft- und Raumfahrt, Institut f¨ ur Sys-temleichtbau, Abteilung Produktionstechnologien, Ottenbecker Damm 12, 21682 Stade, Germany 
+
+Email address : christoph.brauer@dlr.de 
+
+Arne Hindersmann, Deutsches Zentrum f¨ ur Luft- und Raumfahrt, Institut f¨ ur Sys-temleichtbau, Abteilung Produktionstechnologien, Ottenbecker Damm 12, 21682 Stade, Germany VORONOI-BASED VACUUM LEAKAGE DETECTION IN COMPOSITE MANUFACTURING 33 
+
+Email address : arne.hindersmann@dlr.de 
+
+Timo de Wolff, Technische Universit¨ at Braunschweig, Institut f¨ ur Analysis und Al-gebra, AG Algebra, Universit¨ atsplatz 2, 38106 Braunschweig, Germany 
+
+Email address : t.de-wolff@tu-braunschweig.de

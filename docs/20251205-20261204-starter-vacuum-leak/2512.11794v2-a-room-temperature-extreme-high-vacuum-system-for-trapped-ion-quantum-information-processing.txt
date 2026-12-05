@@ -1,0 +1,850 @@
+A Room-Temperature Extreme High Vacuum System for Trapped-Ion Quantum
+Information Processing
+Lewis Hahn,1, ∗Nikhil Kotibhaskar,1, † Fabien Lefebvre,1 Sakshee
+Patil,1 Sainath Motlakunta,1 Mahmood Sabooni,1, 2 and Rajibul Islam1
+1Institute for Quantum Computing and Department of Physics and Astronomy,
+University of Waterloo, Waterloo, Ontario N2L 3G1, Canada
+2Open Quantum Design, Waterloo, Ontario N2L 6C2, Canada
+We present a room-temperature Extreme High Vacuum (XHV) system engineered to support
+the long-duration operation of a trapped-ion quantum processor. Background-gas collisions impose
+limitations on trapped-ion performance and scalability by interrupting algorithmic execution and, in
+some cases, ejecting ions from the trap. Using molecular-flow simulations, we optimize the chamber
+geometry, conductance pathways, and pumping configuration to maximize the effective pumping
+speed at the ion location. We perform high-temperature heat treatment of stainless steel vacuum
+components to achieve the desired outgassing rate, guided by quantitative relations of bulk diffusive
+processes, allowing us to reduce the H2 outgassing load to the 10−15 mbar l s−1 cm−2level. The
+final pressure in our chamber, measured by a hot cathode gauge, is 1.5×10−12 mbar, corresponding
+to the gauge’s measurement limit. We measure the local pressure at the ion location by observing
+collision-induced reordering events in a long ion chain of mixed-isotope Yb+. From the observed
+reordering frequency, we extract the average interval between collisions to be (1.9 ± 0.1) hrs/ion.
+This corresponds to a local pressure of (3.9 ± 0.3) × 10−12 mbar at the ion location, assuming
+that all collisions arise from background H2 molecules at room temperature. Our demonstration
+extends the continuous operation time of a quantum processor while maintaining the simplicity of
+a room-temperature system that does not require cryogenic apparatus.
+I.
+INTRODUCTION
+Trapped ions are among the most advanced and well-
+characterized platforms for quantum information pro-
+cessing (QIP), offering long coherence times, high-fidelity
+entangling gates, and programmable long-range interac-
+tions [1–4]. These ions are typically confined within an
+ultra-high vacuum (UHV) system to minimize collisions
+with background gases. As the number of trapped ions
+increases, the probability of such collisions also rises. Al-
+though quantum operations in current processors are not
+directly limited by these collisions, they still increase
+overhead to processor functionality.
+Even when high-
+energy collisions do not directly eject an ion, they can
+displace ions non-perturbatively from their equilibrium
+positions. In the presence of radio frequency (rf) fields
+used for trapping, the displaced ions can gain sufficient
+energy to escape the trap. Having to pause experiments
+to re-load ions can lead to changes in the operating con-
+ditions of the processor. For instance, the rf settings op-
+timized for trapping might differ from those needed dur-
+ing quantum operations, forcing the system away from
+its steady operational state, potentially inducing drifts
+that require recalibration, and reducing the duty cycle.
+A leading strategy to go beyond UHV, i.e., in the
+10−12mbar regime or lower, is to house the vacuum cham-
+ber within a cryogenic environment [5]. These systems
+∗rlhahn@uwaterloo.ca; These authors contributed equally to this
+work.
+† These authors contributed equally to this work.
+typically operate around 4 K which leads to a reduction
+in collision frequency and energy. However, cryostat sys-
+tems have major limitations and design challenges, such
+as decreased optical access, mechanical vibrations from
+the cooling systems, and cryogenic heat load from the
+internals of the vacuum system. Here, we report on a
+room-temperature vacuum system at the boundary of ex-
+treme high vacuum (XHV), with the measured pressure
+of 1.5×10−12 mbar, limited by a hot-cathode gauge, and
+the local pressure at the ions to be (3.9±0.3)×10−12 mbar
+estimated from collisional reordering of an ion chain. Our
+system (Fig. 1) enables four high-optical access windows
+for individual qubit manipulation, with long interval be-
+tween collisions at (1.9 ± 0.1) hrs/ion which is suited for
+quantum information processing with long-ion chains.
+We rely on both numerical simulations, methodical
+preparation of in-vacuum components, including the
+adoption of best cleanroom practices, and quantitative
+heat treatment (see Sec. III) to realize the target low
+pressures. The numerical molecular flow simulations al-
+lowed us to choose the system geometry, choice of vac-
+uum pumps, and the target outgassing rates for all in-
+vacuum components.
+Components of the vacuum sys-
+tem were then prepared following high-temperature heat
+treatment to hit the target outgassing rates. The entire
+assembly was carried out in an ISO class 7 cleanroom
+following standard cleanroom practices. This cleanroom
+also housed an industrial oven for baking the system
+without spatial temperature gradients to prevent unequal
+thermal expansion that may cause leaks. All in-vacuum
+components were designed to prevent any virtual leaks as
+well. We used two 1000 l/s non-evaporable getter (NEG)
+pumps in conjunction with a 75 l/s ion pump to achieve
+arXiv:2512.11794v2  [quant-ph]  17 Jul 2026
+
+
+2
+Gamma vacuum 
+75L/s ion pump
+SAES Z1000 getter pump
+SAES Z1000 getter pump
+a)
+b)
+Agilent UHV-24p ion gauge
+X
+Z
+All metal beakable valve
+towards turbo pump
+Science chamber
+Shapal blade 
+holder
+8in to 6in reducer
+8 inches
+8 in cube-attachment
+8 in cube-attachment
+Y
+FIG. 1.
+Our vacuum system for long ion-chain experiments.
+Left: CAD rendering of the 8 inch ConFlat cube-
+attachment showing the main pumping elements, including a 75 l/s Gamma ion pump, dual SAES Z1000 non-evaporable getter
+(NEG) pumps, and an all-metal bake-able valve connected to a turbo-molecular pump for initial pump-down. The Agilent
+UHV24p gauge was chosen for its low (P < 6.66 × 10−12mbar) x-ray limit specification.
+We found the x-ray limit to be
+below 1.5 × 10−12mbar. The coordinate axes indicate the ion trap’s orientation within the science chamber (hidden behind
+the cube-attachment in this view). Right: Photograph of the assembled chamber with the ion trap package mounted at the
+center of the science chamber, and its connection to the cube-attachment. The entire system has six optical viewports – four
+re-entrant viewports (4.5 in diameter), and two other viewports (6 in diameter).
+these pressures. We experimentally found that another
+commonly used pump – Ti:sublimation pump – failed to
+produce XHV, likely due to the presence of impurities in
+its Titanium filament [6].
+In the standard conductance-limited regime, the pres-
+sure is given by,
+P = Q
+Seff
+,
+(1)
+where Q is the total outgassing load and Seff is the ef-
+fective pumping speed at the region of interest.
+In a
+well-prepared chamber, outgassing from internal surfaces
+dominates the overall gas load [7]. This motivates the
+introduction of the specific outgassing rate, q = Q/A,
+where A is the surface area.
+In practice, the internal
+surface area A is often limited by mechanical constraints
+such as optical access, the size and geometry of the ion
+trap etc. Consequently, we optimize the system to: (i)
+reduce q through rigorous material preparation, clean-
+ing, and baking procedures, and (ii) maximize Seff by
+minimizing conductance losses in vacuum pathways.
+II.
+SIMULATIONS
+While elaborate formulas exist for various geometries,
+real vacuum assemblies often include complex structures,
+distributed outgassing sources, and nonlocal pumping
+pathways.
+As a result, accurate prediction of system
+performance requires numerical simulation.
+We em-
+ploy Monte-Carlo–based molecular-flow simulations us-
+ing MolFlow+ (CERN) [8], which tracks large ensembles
+of test particles undergoing diffuse reflections according
+to Knudsen’s cosine law [9]. Pumping surfaces are rep-
+resented by a specified sticking coefficient that directly
+corresponds to a pumping speed, and outgassing rates
+are applied to the internal surfaces.
+Because vacuum
+simulations are sensitive to input parameters, realistic
+outgassing rates and accurate geometric models are es-
+sential for extracting meaningful pressure values. For an
+ion trap and many other atomic, molecular and optical
+(AMO) systems, the vacuum assembly can be segmented
+into three separate systems; the chamber which houses
+the experiment, the pumps and pump housing, and the
+attachments which are components used to connect the
+pumps and housings to the chamber. Separating the sys-
+tem in this way allows us to individually optimize each
+component without having to run a complex simulation
+with the full system.
+While there may be options for chambers that meet
+the scientific requirements of the experiment, they can
+have significant effects on the final pressure of the sys-
+tem at the region of interest (ROI). Figure 2 shows two
+chambers that meet our scientific requirements of having
+four, 4.5 in flanges for optical addressing. To simulate
+the pressure at the ion location, we assume a sticking
+
+
+3
+Pressure (mbar)
+Pressure (mbar)
+Reentrant
+Reentrant
+Reentrant
+Reentrant
+Reentrant
+Reentrant
+6-Inch Spherical Square
+4.5-Inch Spherical Cube
+ROI
+ROI
+FIG. 2. Effect of vacuum chamber geometry on pressure. Simulation results of the ultimate pressure in the Kimball
+physics 6-Inch spherical square (53-140320) and 4.5-Inch spherical cube (53-110400). Here we have set a sticking factor = 1
+on the pumping flange and a relatively high outgassing rate of 10−12 mbar l s−1 cm−2(expected from non heat-treated steel).
+The average pressure at the ROI is 2.17×10−12 vs 6.67×10−13mbar respectively.
+factor of 1 at the pumping flange, making the pumping
+speed equal to the conductance of the flange. Because
+of the square dependence on orifice diameter (see Ref.
+[10]), the conductance for the 6-Inch Spherical Square
+(left in Fig. 2) is significantly higher than that of the 4.5-
+Inch Spherical Cube (right in Fig. 2). Assuming an out-
+gassing rate of 10−12 mbar l s−1 cm−2, the best achiev-
+able pressure for the two chambers is 6.67 × 10−13 mbar
+and 2.17×10−12 mbar respectively, leading to our choice
+of the spherical square chamber (Fig. 1). Our goal now is
+to design the rest of the system to maximize the pumping
+speed at the chamber’s pumping flange.
+The most prominent pumps in an XHV system are
+non-evaporable getter (NEG) pumps. These come in a
+variety of sizes and pumping speeds reaching as high as
+4000 l/s.
+However, with poor conductance, the effec-
+tive pumping speed at the ROI can be significantly re-
+duced. For our design, we chose the Z1000 NEG pump
+(from SAES Getters S.p.A) which has a pumping speed of
+1250 l/s for hydrogen. We simulated a Z1000 inside tubes
+of varying diameter, Dtube, and fixed length (L = 6 in)
+and measured the effective pumping speed at the opening
+of the tube. Figure 3 shows the results of this simulation.
+From this, we see that a Dtube = 6 in tube has nearly a
+3× increase in effective pumping speed when compared
+to a Dtube = 3 in tube. The length of the tube L has
+a similar but less drastic affect on the effective pumping
+speed.
+We also pick attachments connecting the pump hous-
+ing to the pumping flange of the science chamber to give
+us the highest possible conductance. We chose an 8 in
+cube-attachment (Fig. 1) machined from a single piece
+of stainless steel (Highlight Tech Corp., Taiwan) over a
+6-way cross as our simulations predict ≈20% increase in
+pumping speed at the pumping flange.
+Once these optimizations are done, we simulate the
+entire system with all internal geometries. These simu-
+lations are vital for debugging when assembling the vac-
+uum system and allow us to extract useful information
+like the difference in expected pressure at the gauge vs
+ion position. Ultimately, for an outgassing rate of 10−14
+mbar l s−1 cm−2, our simulations predict a pressure of
+≈5×10−14 mbar at the gauge location, and about three
+times higher at the ion location.
+III.
+OUTGASSING
+With our vacuum components selected and the sys-
+tem simulated, we now have a target for the outgassing
+rate we must achieve to reach XHV pressures. We start
+by cleaning each component of the vacuum system by
+sonication in deionized water and detergent, followed by
+sonication in solvents such as acetone and isopropyl alco-
+hol. With a clean, leak-free system, there are two main
+sources of outgassing.
+The first is surface outgassing,
+
+
+4
+Getter Surface
+Output Flange
+(a)
+L = 6 inch
+Dtube
+(b)
+FIG. 3.
+The pumping speed of a pump depends on
+its housing diameter. Simulation results from MolFlow+
+of the effective pumping speed of a SAES Z1000 NEG pump
+inside a tube of fixed length (L = 6 in) and varying diameter,
+Dtube.
+which consists primarily of water vapor which is desor-
+ped from the vacuum chamber walls. By performing a
+bake-out (typically around 200◦C) of the vacuum system,
+usually for between 2 and 7 days, the outgassing becomes
+dominated by the bulk diffusion of dissolved gases. This
+bulk outgassing consists primarily of hydrogen for stain-
+less steel, copper and aluminum which are common met-
+als used in UHV and XHV systems [11].
+During the
+manufacturing process, hydrogen is dissolved as single H
+atoms in molten metal and remains trapped in the bulk
+material when the metal solidifies.
+In a UHV system,
+these single H atoms diffuse to the surface of the metal
+and, after recombination, are released as molecular hy-
+drogen.
+Heat treatment of vacuum chambers is a common prac-
+tice in AMO communities for reaching UHV pressures.
+Typical procedures for treating stainless steel compo-
+nents include heating to ≈400◦C under vacuum and/or
+in air [12, 13]. These techniques result in qH2 ≈10−12
+to 10−13 mbar l s−1 cm−2. With room temperature ion
+trap systems having a surface area in the range of 100
+to 1000 cm2 and effective pumping speeds on the order
+of 10 to 100 l/s, typical pressures are in the 10−11 mbar
+regime or higher [14, 15]. To reach XHV pressures, we
+must decrease the outgassing rate to q ≈10−14 to 10−15
+mbar l s−1 cm−2.
+While this regime might seem very
+low, it is consistent with the measured outgassing rates
+in Ref. [16].
+For all stainless steel components, we then perform
+a 400◦C heat treatment under vacuum using a pump-
+ing station consisting of a turbo and a roughing pump
+and heater tapes wrapped around the system for several
+days. This heat treatment at high temperatures serves
+to reduce outgassing and also as the ultimate cleaning
+step, i.e., we do not perform any further chemical clean-
+ing after the high-temperature heat treatment. We give
+special considerations to the science chamber and the
+cube-attachment, as outgassing in the science chamber
+has a significant contribution to the local pressure at
+the ions, and the cube-attachment is the largest stainless
+steel component in the system. For these, we adopt a
+quantitative approach by following known relations gov-
+erning the outgassing of hydrogen from stainless steel.
+We follow a diffusion-limited model [17, 18] to estimate
+the outgassing rate of hydrogen from the vacuum walls
+at temperature T, given by:
+q(t) ≈4DH2(T)
+L
+× c0
+∞
+X
+n=0
+exp
+
+−(2n + 1)2π2 DH2(T)t
+L2
+
+= 4DH2(T)
+L
+c0(t).
+(2)
+Here, q(t) is the specific outgassing as a function of
+time, L is the thickness of the material, c0 is the concen-
+tration of dissolved hydrogen measured in mbar l cm−3,
+DH2(T) = 4.7 × 10−3e−0.56eV
+kBT
+(3)
+is the temperature-dependent diffusion coefficient of hy-
+drogen in stainless steel, and kB is the Boltzmann’s
+constant. At room temperature (RT = 25◦C), DH2 ≈
+1 × 10−12 cm2 s−1. The sum in Eqn. 2 determines how
+fast the concentration of dissolved gas decays over time.
+Instead of calculating the number of days we need to
+heat-treat our stainless steel components at high tem-
+perature, we instead proceed backwards from our target
+pressure at room temperature to estimate the pressure
+that we should observe at the end of the heat-treatment
+period while still at high temperature.
+Equation 2 predicts that the concentration changes
+with time with a decay constant of many years at room
+temperature, and 26 days at high temperature (HT =
+400◦C), for n = 0 and L = 25 cm – both much longer
+than a day, which is the time it takes to ramp down
+from HT to RT. Therefore, we can assume that the con-
+centration of dissolved H2 remains constant during the
+temperature ramp down, and the ratio of the outgassing
+rates reduces to, attaching the suffixes HT and RT to
+variables defined earlier,
+qRT
+qHT
+= DH2(TRT)
+DH2(THT),
+(4)
+
+
+5
+yielding qRT ≈5 × 10−6qHT.
+By combining Eqns.
+1
+and 4, we can get an estimate for the pressure at HT
+immediately before the ramp down
+PHT = qRTA
+Seff
+× DH2(THT)
+DH2(TRT) .
+(5)
+Given the surface area of our system and the pumping
+speed of the turbo pump used for heat treatment, the
+pressure during HT should reach 5×10−8 mbar to achieve
+our target outgassing rate at room-temperature.
+This
+leads us to adopt the strategy of either stopping the heat
+treatment once this pressure is reached or terminating it
+after a fixed number of days.
+While the system was still at high temperature, we per-
+formed an air bake for 24 hours by turning off the pump-
+ing stations and venting atmospheric air before ramping
+down the temperature. These air bakes have been shown
+to decrease the specific outgassing by a factor of two by
+forming an oxide layer on the surface of the stainless steel
+that acts like a diffusion barrier for hydrogen [12, 19].
+In the end, both the science chamber and the cube-
+attachment were heat-treated, covering flanges with stan-
+dard stainless steel blanks, for approximately 30 days,
+and the pressure reached 1.1×10−8 and 4.8×10−8 mbar
+respectively. These pressure values were extracted from
+an independent gauge connected to the vacuum system
+away from the high temperature region and using calcu-
+lated values for the conductance between the gauge and
+the chamber location. Using Eqn. 5 and accounting for
+the factor of two from the oxide layer we estimate the
+specific outgassings (at room temperature) of the science
+chamber and the cube-attachment to be,
+qchamber < 4.58 × 10−15 mbar l s−1 cm−2,
+qcube < 8.34 × 10−15 mbar l s−1 cm−2,
+respectively, compatible with our target of reaching
+XHV in the final system.
+However, a major bottleneck was outgassing from the
+mechanical holder of the ion trap electrodes, made from
+a machinable ceramic (Shapal from Precision Ceramics
+USA), for which the outgassing data was limited. Typi-
+cally, dissolved water in the bulk of the ceramic is a ma-
+jor source of contamination. By following the trend from
+short-duration heat treatments at 200◦C and 400◦C with
+a test piece of similar dimensions, we decided to heat-
+treat the mechanical holder at 900◦C for 14 days in a tube
+furnace (OTF-1200X by MTI Corp) at ≈1×10−4 mbar.
+This resulted in a base pressure at the same level as
+the empty cube-attachment. Other components such as
+Kapton wrapped wires, ion trap electrodes, and Rogers
+PCB’s were degassed during the final bake-out of the
+full system which was performed at 180◦C (limited by
+the vacuum windows) for approximately 7 days. After
+ramping the temperature down to room temperature and
+turning the ion pump on, our pressure gauge reached its
+saturation around 1.5 × 10−12 mbar [10].
+Further, by
+turning off the ion pump, and observing the increase in
+the pressure and its saturation due to pumping effects of
+the gauge itself, we estimate that the partial pressure of
+non-getterable gases in the system is < 1 × 10−12 mbar,
+see Appendix I for details.
+IV.
+PRESSURE ESTIMATE WITH IONS
+We estimate the pressure at the ions’ location follow-
+ing the method outlined in Refs. [14, 20]. We start by
+trapping a chain of Ytterbium ions, consisting primar-
+ily of 171Yb+ , with at least two being some other iso-
+tope which we refer to as dark ions. These are loaded
+independently by changing the frequency of the isotope-
+selective laser beam (399 nm). Doppler cooling is applied
+resonantly for the 171Yb+ isotope, and the fluorescence
+captured on a qCMOS camera yields information about
+the locations of the 171Yb+ ions, while the locations of
+the dark ions can be inferred from the spacing between
+the bright ions. We keep the Doppler laser-cooling beam
+on during the entire duration of the measurement. We
+took five data sets and measured the time between 131
+collision events to estimate the local pressure. Each data
+set contains images captured at a regular interval, of ei-
+ther 5 or 10 seconds, for a total duration between 1 and
+6 hours. Figure 4a-c visualizes a single data set show-
+ing the ion chain reordering from background collisions
+after melting and re-cooling. The probability that a re-
+ordering of ions is distinguishable on the camera image
+is pobs = 1 −n!(N−n)!
+N!
+for n dark ions in an N-ion crys-
+tal. For all of our datasets, pobs > 0.99. We also must
+estimate the fraction of collisions that deliver enough en-
+ergy for the ion chain to melt it in the first place, and
+use it (and pobs) to convert the observed reordering rate
+to the collision frequency. For this, we assume that the
+collision is dominated by H2 molecules, and the energy
+imparted to an ion chain per elastic collision – averaged
+over the Boltzmann distribution and the scattering an-
+gle – is ⟨∆E⟩= 0.87 meV [14]. The barrier energy for a
+reordering event is estimated by finding the minimum en-
+ergy required to swap two ions through the radial plane
+and is shown pictorially in Fig. 4d.
+We estimate the trap frequencies to be ωx,y,z/2π =
+(1.06, 1.04, 0.116) MHz. For a chain of 20 Ytterbium ions,
+the barrier energy for swapping is the highest at the edge
+of the chain, and estimated to be Eb = 0.35 meV (see
+Appendix II). As such, preorder(Eb, ⟨∆E⟩) = 88% of col-
+lisions will impart enough energy to cause a reordering
+(see Appendix II Eqn. 10). Following Langevin theory
+[21], pressure can be extracted from the collision rate γ
+[14],
+γ =
+γobs
+pobs · preorder
+= PQ
+kBT
+rπαH2
+µε0
+.
+(6)
+Here, γobs is the observed reordering rate, P is the cham-
+ber pressure, T = 293 K is the room temperature, Q the
+
+
+6
+(e)
+(d)
+(a)
+(b)
+(c)
+FIG. 4. Reordering of ions in a chain due to collisions. (a) An example of a time-series heatmap of reordering events
+observed with a starting ion chain of 17 171Yb+ ions and 3 dark ions, captured on a qCMOS camera every 5 seconds. The
+heatmap was generated by extracting a pixel-wide slice of the camera image, centered along the maximum intensity of the ion
+chain fluorescence. These slices were then stacked and displayed as the heatmap, with the y-axis being each frame’s timestamp.
+Collision events are recorded by keeping track of changes in the line spanning each ion (corresponding to the ion index number).
+We count the instances when one of the 171Yb+ ions go dark due to possible Yb hydride formation (timestamped at •) as
+a collision, but exclude the instances when one of the dark ions, in the presence of a high energy laser, returns to a bright
+state (timestamped at ■). (b,c) An example of the difference in the ion chain ordering, snapshot at the time indicated by
+the dashed line. The yellow dashed circles indicate the inferred positions of the dark ions, based on the spacing between ions.
+(d) A cartoon depiction of the two different ion chain configurations that we considered when estimating the minimum energy
+barrier Eb for a reordering event. The left side shows the ions in their equilibrium axial position after minimizing the total
+energy U of the chain (Appendix II Eqn. 9); the right side shows the ion chain configuration we minimize the energy U ′ for
+after constraining two ions to have the same axial position. (e) Histogram generated from extracting the time in between
+collision events, recorded from a heatmap such as the one in (a). The bin width used is 10 minutes, and the mean of the data
+is indicated by the red dashed line.
+net charge of the ion, αH2 = 8.06 × 10−31 m3 [22] is
+the polarizability of a hydrogen molecule, µ ≈mH2 =
+3.35 × 10−27 kg the reduced mass and ε0 is the vacuum
+permittivity.
+From the gathered data, we extract a mean interval be-
+tween collisions of (1.9±0.1) hrs/ion, where the observed
+reordering intervals are illustrated in Fig. 4e. Equation
+6 yields a local ion pressure estimate of (3.9 ± 0.3) ×
+10−12 mbar for the room-temperature vacuum system.
+The error bar given for these two values corresponds to
+the standard error of the mean.
+V.
+CONCLUSIONS
+In conclusion, we have reported a room-temperature
+ion trap apparatus operating at the boundary of ex-
+treme high vacuum, verified by both an independent pres-
+sure gauge and the trapped ions themselves. These re-
+sults represent roughly an order-of-magnitude improve-
+ment over typical room-temperature ion trap systems. In
+this manuscript, we have presented our quantitative ap-
+proach for selecting the system geometry and implement-
+ing outgassing mitigation techniques.
+Although cryo-
+genic systems can achieve lower pressures and collisions
+with background gas are, on average, less energetic and
+
+
+7
+less detrimental, a room-temperature apparatus reduces
+overall design complexity, offers improved optical access
+for quantum control, and avoids vibrations associated
+with cryogenic infrastructure. Our low collision intervals
+of (1.9 ± 0.1) hrs/ion enable long operational times when
+working with extended ion chains, reducing downtime
+from retrapping events that may otherwise necessitate
+more frequent recalibration during complex quantum ex-
+periments. Our approach can be applied to further opti-
+mize various parameters—such as chamber wall thickness
+and the geometry of connections between pumps and the
+science chamber—to achieve even lower pressures, up to
+fundamental physical limits.
+ACKNOWLEDGMENTS
+We thank Dr. Marcy Stutzman at the Thomas Jef-
+ferson Accelerator Facility for insights into XHV clean-
+ing protocols, Ishwar Niraula from SAES for technical
+discussions, Shilpa Mahato for helping us on the exper-
+imental setup, and Mahmoud Badawy for help on the
+experimental control system and analysis.
+We acknowledge financial support from the Canada
+First Research Excellence Fund (CFREF), the Natural
+Sciences and Engineering Research Council of Canada
+(NSERC) Discovery program (RGPIN-2018-05250 and
+RGPIN-2025-06496), the Government of Canada’s New
+Frontiers in Research Fund (NFRF), Ontario Early Re-
+searcher Award, University of Waterloo, and The Strate-
+gic Science Fund of the Government of Canada.
+AUTHOR CONTRIBUTIONS
+N.K. carried out numerical simulations and performed
+the system and protocol design for XHV operation. N.K.
+also led the heat treatment and baking of the appara-
+tus, with support from S.M., L.H., and R.I.. N.K., S.M.
+and L.H. carried out the assembly of the vacuum sys-
+tem and internals. L.H. led the ion-trapping efforts, per-
+formed the trapped-ion experiments, and developed the
+ion-based pressure measurement methods that validated
+the XHV performance. F.L., S.P., and M.S. assisted L.H.
+in building experimental subsystems and in data acqui-
+sition and analysis. R.I. supervised the entire project.
+All authors contributed to scientific discussions and to
+writing the manuscript. Because N.K. and L.H. led the
+two main pillars of this work—designing the XHV system
+and validating it with trapped ions, respectively—they
+are recognized as co–first authors.
+APPENDIX I: PRESSURE GAUGE AND
+NON-GETTERABLE LOAD
+For pressure monitoring, we use a hot cathode pres-
+sure gauge, also referred to as a Bayert Alpert (BA)
+gauge.
+A BA gauge controller calculates pressure by
+ionizing gas molecules in a small volume and measur-
+ing the collector current, Ic, which is proportional to the
+number of ionized gas molecules. A current Ie is passed
+through a filament, called an emitter, heating it. Elec-
+trons are then ejected from the filament and collide with
+gas molecules, ionizing them. The ionized molecules then
+interact with the collector, producing Ic, which depends
+on the background pressure P, emission current, and the
+gas-dependant sensitivity factor S as:
+Ic = SPIe,
+(7)
+where we use the sensitivity factor for hydrogen as it is
+typically the dominant gas is UHV and XHV.
+The ultimate pressure of the BA gauge depends on
+the lowest current readout of the controller and the x-
+ray limit of the gauge. The UHV24p was chosen for its
+low x-ray limit, specified from the manufacturer to be
+P < 6.66 × 10−12 mbar. We found the x-ray limit of our
+gauge to be even lower in practice, as we were consistently
+able to read pressures P ≈1.5 × 10−12 mbar.
+While useful for monitoring pressure, BA gauges also
+allow us to extract other useful information about the
+system.
+Because a BA gauge ionizes and collects gas
+molecules, they have a pumping effect that depends on
+Ie. This allows us to extract the non-getterable load in
+the system by turning off the ion pump and measuring
+the rate of pressure increase according to
+P(t) = Pbase + QNG
+Sg
+
+1 −exp
+
+−Sg
+V t
+
+(8)
+Where Pbase is the base pressure of the system, Sg the
+pumping speed of the gauge, QNG the outgassing rate
+of non-getterable molecules, and V the volume of the
+system.
+By fitting the data in Fig. 5 to Eqn. 8, we found QNG =
+6.15 × 10−12 mbar L/s and Sg = 1.6 × 10−3 L/s for an
+emission current of Ie = 4 mA.
+The Gamma vacuum ion pump in our system is ex-
+pected to pump non-getterable gasses at a speed of
+≈10 L/s.
+This leads to an estimated partial pres-
+sure due to non-getterable load in our chamber to be
+PNG < 1 × 10−12 mbar. From our simulations and es-
+timated outgassing, we expect the partial pressure due
+to getterable material to be lower and thus the limiting
+factor for the pressure will likely come from the non-
+getterable load.
+For a more detailed treatment of the content in this
+manuscript, including baking, prebaking, and cleaning
+procedures, see Ref [10].
+APPENDIX II: BARRIER ENERGY
+We follow a similar structure to Ref. [14] when calcu-
+lating the berrier energy. First, we find the equilibrium
+
+
+8
+0
+2
+4
+6
+8
+10
+Time (hours)
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+Pressure (mbar)
+1e
+9
+Ion Gauge Pumping Curve
+FIG. 5. Pressure readings from the UHV24p gauge after turning off the ion pump. The pressure does not rise indefinitely due
+to the non-getterable pumping effects of the BA gauge.
+FIG. 6.
+Barrier energy i(in meV ) for flipping ions i with
+i + 1 in a 20 ion chain for trap frequencies ωx,y,z/2π =
+(1.06, 1.04, 0.116)MHz.
+positions that minimize the total energy U of the linear
+chain,
+U =
+N
+X
+i=1
+m
+2
+ ω2
+xx2
+i + ω2
+yy2
+i + ω2
+zz2
+i
+
++ Q2
+4πϵ0
+N−1
+X
+i=1
+N
+X
+j=i+1
+1
+|ri −rj|,
+(9)
+where ri = (xi, yi, zi) are the positions of ion i, ωx,y,z
+are the radial (x, y) and axial (z) trap frequencies, Q
+and m are the charge and mass of the ions respectively.
+Second, we constrain neighboring ions i and ion i + 1 to
+have the same axial positions, i.e. zi = zi+1 (see Fig.
+4d), and then optimize the spatial positions to minimize
+the energy U ′(zi = zi+1). We treat this as the energy
+requirement to swap neighboring ions i and i + 1. We
+repeat this optimization for a swap of any two neighbor-
+ing ions i, i + 1 in the chain. Figure 6 shows how the
+barrier energy changes for different ions flipping in the
+chain. We take the maximum maxi(U ′(zi = zi+1) −U)
+as the barrier energy Eb for a reordering event to oc-
+cur. The maximum barrier energy occurs at the outer
+most ions so Eb = U ′ (z1 = z2) −U. For a 20 ion chain
+and trap frequencies ωx,y,z/2π = (1.06, 1.04, 0.116) MHz
+we find Eb ≈0.35 meV. Given that we are choosing a
+barrier energy that is large enough to swap any pair of
+ions, we are under-estimating the percentage of observed
+reordering events and thus over-estimating the collision
+frequency and hence the pressure.
+Following Ref. [23], we find the probability that a back-
+ground gas molecule at temperature T has energy greater
+than Eb as
+preorder(Eb, T) =
+R ∞
+Eb E exp
+
+−E
+kBT
+
+dE
+R ∞
+0
+E exp
+
+−E
+kBT
+
+dE
+(10)
+The temperature T is calculated using the average energy
+transfer given in the main text.
+
+
+9
+[1] D. J. Wineland et al. Experimental issues in coherent
+quantum-state manipulation of trapped atomic ions. J.
+Res. Natl. Inst. Stand. Technol., 103(3), 1998.
+[2] Pengfei Wang, Chun-Yang Luan, Mu Qiao, Mark Um,
+Junhua Zhang, Ye Wang, Xiao Yuan, Mile Gu, Jingning
+Zhang, and Kihwan Kim. Single ion qubit with estimated
+coherence time exceeding one hour. Nature Communica-
+tions, 12, Jan 2021.
+[3] R. Blatt and D. Wineland. Entangled states of trapped
+atomic ions. Nature, 453:1008–1015, 2008.
+[4] H. H¨affner, C.F. Roos, and R. Blatt. Quantum comput-
+ing with trapped ions. Physics Reports, 469(4):155–203,
+2008.
+[5] G. Pagano,
+P. W. Hess,
+H. Kaplan,
+W. L. Tan,
+P. Richerme, P. Becker, A. Kyprianidis, J. Zhang, E. Bir-
+ckelbaw, M.-L. Hernandez, Y. Wu, and C. Monroe. Cryo-
+genic ion trap system for large scale quantum simulation.
+Quantum Science and Technology, 4(1):014004, 2018.
+[6] D. Edwards.
+Methane outgassing from a ti sublima-
+tion pump. Journal of Vacuum Science and Technology,
+17(1):279–281, 1 1980.
+[7] J. F. O’Hanlon. A User’s Guide to Vacuum Technology.
+Wiley, 4 edition, 2003.
+[8] Roberto Kersevan and Marton Ady.
+Recent develop-
+ments of Monte-Carlo codes Molflow+ and Synrad+.
+page TUPMP037, 2019.
+[9] M. Knudsen. The Cosine Law in the Kinetic Theory of
+Gases. NASA technical translation. National Aeronau-
+tics and Space Administration, 1967.
+[10] N. Kotibhaskar. Towards Large Scale Quantum Simula-
+tions with Trapped Ions: Programmable XY model, Pre-
+cise Light Sensing, and Extreme High Vacuum. PhD the-
+sis, University of Waterloo, 2024.
+[11] Paolo Chiggiato. Outgassing properties of vacuum ma-
+terials for particle accelerators. 6 2020.
+[12] M. Sefa, J. Fedchak, and J. Scherschligt.
+Investiga-
+tions of medium-temperature heat treatments to achieve
+low outgassing rates in stainless steel ultrahigh vacuum
+chambers. Journal of Vacuum Science & Technology A,
+35(4):041601, 2017.
+[13] R. Calder and G. Lewin. Reduction of stainless-steel out-
+gassing in ultra-high vacuum. British Journal of Applied
+Physics, 18(10):1459, Oct 1967.
+[14] Y. Aikyo, G. Vrijsen, T. W. Noel, A. Kato, M. K. Ivory,
+and J. Kim. Vacuum characterization of a compact room-
+temperature trapped ion system. Applied Physics Letters,
+117(23):234002, 2020.
+[15] A. M. Hankin, E. R. Clements, Y. Huang, S. M. Brewer,
+J.-S. Chen, C. W. Chou, D. B. Hume, and D. R.
+Leibrandt. Systematic uncertainty due to background-
+gas collisions in trapped-ion optical clocks. Phys. Rev.
+A, 100:033419, Sep 2019.
+[16] Y. Tito Sasaki. Reducing ss 304/316 hydrogen outgassing
+to 2 × 10−15 torr l cm−2 s−1. Journal of Vacuum Science
+& Technology A, 25(4):1309–1311, 07 2007.
+[17] K. Jousten, editor. Handbook of Vacuum Technology. Wi-
+ley, 2 edition, 2016.
+[18] K. Jousten. Thermal outgassing. In Vacuum Technol-
+ogy: Proceedings of the CERN Accelerator School, num-
+ber CERN-99-05 in CERN Yellow Reports: School Pro-
+ceedings, pages 111–126. CERN, 1999.
+[19] L. Westerberg, B. Hj¨orvarsson, E. Wall´en, and A. Math-
+ewson.
+Hydrogen content and outgassing of air-baked
+and vacuum-fired stainless steel. Vacuum, 48(7):771–773,
+1997.
+[20] Henning Alexander F¨urst. Trapped ions in a bath of ul-
+tracold atoms. Phd thesis, Universiteit van Amsterdam,
+Amsterdam, Netherlands, January 2019.
+[21] P. Langevin.
+Une formule fondamentale de th´eorie
+cin´etique. Ann. Chim. Phys., 5:245, 1905.
+[22] Zhong-Liang Nie, Jin Wang, Chang-Le Hu, Yu R. Sun,
+Cun-Feng Cheng, Yan Tan, and Shui-Ming Hu. Polariz-
+ability of molecular hydrogen and gas metrology. Phys.
+Rev. A, 111:012801, Jan 2025.
+[23] Robert F. Spivey, Ismail V. Inlek, Zhubing Jia, Stephen
+Crain, Ke Sun, Junki Kim, Geert Vrijsen, Chao Fang,
+Colin Fitzgerald,
+Steffen Kross,
+Thomas Noel,
+and
+Jungsang Kim. High-stability cryogenic system for quan-
+tum computing with compact packaged ion traps. IEEE
+Transactions on Quantum Engineering, 3:1–11, 2022.
