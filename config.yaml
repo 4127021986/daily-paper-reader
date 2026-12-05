@@ -27,7 +27,7 @@ subscriptions:
   keyword_recall_mode: or
   intent_profiles:
     - tag: vacuum-leak
-      description: 帮我查找真空系统设计、检漏的论文
+      description: 帮我查找真空系统设计、检漏、放气率测试的论文
       enabled: true
       paper_sources:
         - arxiv
@@ -35,22 +35,23 @@ subscriptions:
       keywords:
         - keyword: vacuum system design
           keyword_cn: 真空系统设计
-          query: research papers on vacuum system design and engineering
+          query: design and optimization of vacuum systems and components
         - keyword: leak detection
-          keyword_cn: 检漏
-          query: methods and technologies for leak detection in vacuum systems
-        - keyword: outgassing measurement
-          keyword_cn: 放气测量
-          query: outgassing measurement and control in vacuum environments
-        - keyword: vacuum integrity testing
-          keyword_cn: 真空完整性测试
-          query: vacuum integrity testing and qualification methods
+          keyword_cn: 泄漏检测
+          query: detection and localization of leaks in vacuum systems
+        - keyword: helium leak testing
+          keyword_cn: 氦检漏测试
+          query: helium mass spectrometer leak testing for vacuum integrity
+        - keyword: outgassing rate
+          keyword_cn: 放气率
+          query: measurement and analysis of outgassing rates from vacuum materials
+        - keyword: pressure decay test
+          keyword_cn: 压降测试
+          query: pressure decay and rate-of-rise testing for vacuum leak detection
+        - keyword: leak localization
+          keyword_cn: 泄漏定位
+          query: methods for locating leaks in vacuum systems and sealed components
       intent_queries:
-        - query: Find papers on the design and engineering of vacuum systems and their components.
-          query_cn: 查找关于真空系统及其组件设计与工程的论文。
-          enabled: true
-          source: manual
-          note: ''
         - query: Find research on leak detection and leak rate measurement methods for vacuum systems.
           query_cn: 查找关于真空系统检漏和漏率测量方法的研究。
           enabled: true
@@ -61,12 +62,17 @@ subscriptions:
           enabled: true
           source: manual
           note: ''
-        - query: Find papers on helium leak testing and mass spectrometer leak detection for vacuum equipment.
-          query_cn: 查找关于真空设备氦检漏和质谱检漏的论文。
+        - query: methods for detecting and locating leaks in vacuum chambers and sealed components
+          query_cn: 真空腔体和密封部件泄漏检测与定位方法
           enabled: true
-          source: manual
+          source: generated
           note: ''
-      updated_at: '2026-12-05T10:38:02.843Z'
+        - query: experimental protocols for measuring outgassing rates of vacuum materials
+          query_cn: 真空材料放气率测量的实验方案
+          enabled: true
+          source: generated
+          note: ''
+      updated_at: '2026-12-05T14:40:40.314Z'
 source_backends:
   arxiv:
     papers_table: arxiv_papers
