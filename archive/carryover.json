@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-03-06T19:11:18.471356+00:00",
-  "updated_date": "20260306",
+  "generated_at": "2026-12-05T14:33:04.387248+00:00",
+  "updated_date": "20261106-20261205",
   "carryover_days": 9,
-  "items": []
+  "tag_states": {
+    "vacuum-leak": {
+      "updated_date": "20261106-20261205",
+      "carryover_days": 9,
+      "items": []
+    }
+  }
 }

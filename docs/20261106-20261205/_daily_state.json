@@ -1,0 +1,41 @@
+{
+  "date": "20261106-20261205",
+  "date_label": "2026-11-06 ~ 2026-12-05",
+  "generated_at": "2026-12-05 14:34:26 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2611.37424v1",
+      "route": "20261106-20261205/2611.37424v1-oxygen-outgassing-measurements-and-mitigation-for-the-relics-liquid-xenon-time-projection-chamber",
+      "title": "Oxygen Outgassing Measurements and Mitigation for the RELICS Liquid Xenon Time Projection Chamber",
+      "section": "deep",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 8.0,
+      "evidence": "速率上升法结合残余气体分析测量材料氧析出速率",
+      "first_seen_at": "2026-12-05 14:34:26 UTC",
+      "updated_at": "2026-12-05 14:34:26 UTC"
+    },
+    {
+      "paper_id": "2611.35293v1",
+      "route": "20261106-20261205/2611.35293v1-correlating-electron-microscopy-and-synchrotron-x-ray-measurements-design-and-implementation-of-a-tem-holder-compatible-vacuum-chamber-at-the-advanced-light-source",
+      "title": "Correlating electron microscopy and synchrotron X-ray measurements: design and implementation of a TEM-holder-compatible vacuum chamber at the Advanced Light Source",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 7.0,
+      "evidence": "设计与实现兼容TEM样品杆的超高真空腔室",
+      "first_seen_at": "2026-12-05 14:34:26 UTC",
+      "updated_at": "2026-12-05 14:34:26 UTC"
+    }
+  ]
+}

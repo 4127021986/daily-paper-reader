@@ -1,0 +1,39 @@
+{
+  "label": "2026-11-06 ~ 2026-12-05",
+  "date": "2026-11-06 ~ 2026-12-05",
+  "generated_at": "2026-12-05T14:34:27",
+  "count": 2,
+  "papers": [
+    {
+      "paper_id": "20261106-20261205/2611.37424v1-oxygen-outgassing-measurements-and-mitigation-for-the-relics-liquid-xenon-time-projection-chamber",
+      "section": "deep",
+      "title_en": "Oxygen Outgassing Measurements and Mitigation for the RELICS Liquid Xenon Time Projection Chamber",
+      "authors": "Jingfan Gu, Jiachen Yu, Chang Cai, Jiangyu Chen, Huayu Dai, Rundong Fang, Fei Gao, Hongrui Gao, Jiheng Guo, Xiaoran Guo, Xu Han, Yanzhou Hao, Zhen Hu, Yang Lei, Kaihang Li, Shengchao Li, Siyin Li, Yuechen Li, Qing Lin, Jiajun Liu, Zhu Liu, Yuanyuan Ren, Lijun Tong, Yuhuang Wan, Jun Wang, Wei Wang, Xiaoping Wang, Xiaoyu Wang, Yuehuan Wei, Xiang Xiao, Lingfeng Xie, Jijun Yang, Litao Yang, Jingqiang Ye, Qian Yue, Yuyong Yue, Tianyuan Zha, Honghui Zhang, Zhicai Zhang, Yifei Zhao",
+      "date": "2026-11-27",
+      "pdf": "https://arxiv.org/pdf/2611.37424v1",
+      "score": "8.0",
+      "evidence": "速率上升法结合残余气体分析测量材料氧析出速率",
+      "tldr": "RELICS液氙时间投影室需要长电子寿命，而材料析出是电负性杂质的主要来源，必须定量并加以抑制。作者搭建速率上升法系统并结合残余气体分析，测量探测器材料的氧专用析出速率，并研究其温度依赖以估算低温杂质负荷。结果用于评估材料析出能否解释实测纯度并指导抑制措施，从而提升液氙纯度与探测器性能。",
+      "tags": "query:vacuum-leak",
+      "abstract_en": "The REactor neutrino LIquid xenon Coherent elastic Scattering (RELICS) experiment searches for reactor coherent elastic neutrino-nucleus scattering (CE$ν$NS) using a dual-phase liquid xenon time projection chamber, where an ionization-only analysis requires a long electron lifetime. Material outgassing is a persistent source of electronegative impurities and must be quantified for reliable purity predictions and suppressed to improve xenon purity. In this work, we developed a rate-of-rise system combined with residual gas analysis to measure oxygen-specific outgassing rates of detector materials. Their temperature dependence was studied to estimate cryogenic impurity loads. To test whether material outgassing can account for the prototype impurity load, these estimates were compared with source terms inferred from fits of the RELICS purity-evolution model to prototype data. PTFE is an important contributor to the estimated detector impurity load. A vacuum-baking treatment was therefore evaluated and shown to substantially reduce its outgassing, although subsequent air exposure weakened this benefit. These results provide material-source inputs for predicting the purity evolution of future RELICS detectors.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "20261106-20261205/2611.35293v1-correlating-electron-microscopy-and-synchrotron-x-ray-measurements-design-and-implementation-of-a-tem-holder-compatible-vacuum-chamber-at-the-advanced-light-source",
+      "section": "quick",
+      "title_en": "Correlating electron microscopy and synchrotron X-ray measurements: design and implementation of a TEM-holder-compatible vacuum chamber at the Advanced Light Source",
+      "authors": "John C. Thomas, Tara P. Mishra, Karen C. Bustillo, Alisson S. Thill, Lucas Kistulentz, Livia Pugens Matte, Xian'e Li, Aaron Bostwick, Martin Keller, Xin Chen, Damian Guenzing, Matthew Roizin-Prior, Fabiano Bernardi, Damon English, Dilworth Y. Parkinson, Slavomir Nemsak",
+      "date": "2026-11-25",
+      "pdf": "https://arxiv.org/pdf/2611.35293v1",
+      "score": "7.0",
+      "evidence": "设计与实现兼容TEM样品杆的超高真空腔室",
+      "tldr": "该工作针对透射电镜高真空环境与常压X射线光电子谱、吸收谱等终端之间难以实现无空气样品转移的问题，设计并搭建了兼容TEM样品杆的超高真空腔室。该腔室集成于先进光源11.0.2.1线站的APPEXS终端，样品杆可直接装入超高真空腔并定位到半球电子分析器与X射线束的工作距离内。该方案实现了电镜与同步辐射X射线测量的关联表征，为空气敏感样品研究提供了新的实验能力。",
+      "tags": "query:vacuum-leak",
+      "abstract_en": "We present the design of an experimental solution that enables an air-free transfer between a commercial transmission electron microscope (TEM), under high vacuum, and the ambient pressure x-ray photoelectron spectroscopy, x-ray absorption spectroscopy, and x-ray scattering endstation. The setup adds additional capability to APPEXS (ambient-pressure photoemission and x-ray scattering) endstation of beamline 11.0.2.1 at the Advanced Light Source (ALS), where the TEM sample holder can be loaded directly into the ultrahigh vacuum chamber and positioned within the working distance of the hemispherical electron analyzer and x-ray beam. The presented solution is compatible with numerous commercially available sample holders providing different measurement modalities, which can be used for cross-correlative measurements between synchrotron and TEM experiments. Here, we demonstrate the use of this setup by synchrotron spectroscopic measurements in both UHV conditions and higher pressures directly compared with imaging of the same sample in the TEM without exposure to air.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}
