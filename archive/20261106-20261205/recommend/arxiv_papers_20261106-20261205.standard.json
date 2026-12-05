@@ -1,6 +1,6 @@
 {
   "mode": "standard",
-  "generated_at": "2026-12-05T14:33:04.386549+00:00",
+  "generated_at": "2026-12-05T14:46:27.703203+00:00",
   "stats": {
     "mode": "standard",
     "tag_count": 1,
@@ -70,34 +70,34 @@
         "keyword:vacuum-leak",
         "query:vacuum-leak"
       ],
-      "llm_score": 8.0,
-      "llm_evidence_en": "rate-of-rise system with residual gas analysis to measure oxygen outgassing rates of detector materials",
-      "llm_evidence_cn": "速率上升法结合残余气体分析测量材料氧析出速率",
-      "llm_evidence": "速率上升法结合残余气体分析测量材料氧析出速率",
-      "canonical_evidence": "速率上升法结合残余气体分析测量材料氧析出速率",
-      "llm_tldr_en": "Measures oxygen-specific outgassing rates of detector materials using a rate-of-rise system with residual gas analysis, studying temperature dependence and mitigation to improve liquid xenon purity in the RELICS experiment.",
-      "llm_tldr_cn": "RELICS液氙时间投影室需要长电子寿命，而材料析出是电负性杂质的主要来源，必须定量并加以抑制。作者搭建速率上升法系统并结合残余气体分析，测量探测器材料的氧专用析出速率，并研究其温度依赖以估算低温杂质负荷。结果用于评估材料析出能否解释实测纯度并指导抑制措施，从而提升液氙纯度与探测器性能。",
-      "llm_tldr": "RELICS液氙时间投影室需要长电子寿命，而材料析出是电负性杂质的主要来源，必须定量并加以抑制。作者搭建速率上升法系统并结合残余气体分析，测量探测器材料的氧专用析出速率，并研究其温度依赖以估算低温杂质负荷。结果用于评估材料析出能否解释实测纯度并指导抑制措施，从而提升液氙纯度与探测器性能。",
-      "llm_title_zh": "RELICS液氙时间投影室的氧析出测量与抑制",
-      "llm_motivation_cn": "液氙探测器需长电子寿命，材料析出是电负性杂质主要来源，必须定量与抑制。",
-      "llm_method_cn": "搭建速率上升法系统并结合残余气体分析，测量材料氧析出速率及其温度依赖。",
-      "llm_result_cn": "获得探测器材料的氧专用析出速率，并据此估算低温下的杂质负荷。",
-      "llm_conclusion_cn": "析出测量与抑制有助于预测和提升液氙纯度，保障探测器性能。",
+      "llm_score": 9.0,
+      "llm_evidence_en": "rate-of-rise system with residual gas analysis to measure outgassing rates",
+      "llm_evidence_cn": "结合残余气体分析的速率上升法测量放气率",
+      "llm_evidence": "结合残余气体分析的速率上升法测量放气率",
+      "canonical_evidence": "结合残余气体分析的速率上升法测量放气率",
+      "llm_tldr_en": "Material outgassing introduces electronegative impurities in liquid xenon detectors, so a rate-of-rise system with residual gas analysis is built to measure oxygen-specific outgassing rates and their temperature dependence.",
+      "llm_tldr_cn": "液氙探测器中的材料放气会引入电负性杂质，威胁电子寿命与纯度预测。本文搭建了速率上升法结合残余气体分析的系统，专门测量探测器材料的氧放气率并研究其温度依赖性。结果用于估算低温下的杂质负载并评估材料放气能否解释观测到的纯度下降。该工作为真空材料放气率测量与抑制提供了系统的实验方法。",
+      "llm_tldr": "液氙探测器中的材料放气会引入电负性杂质，威胁电子寿命与纯度预测。本文搭建了速率上升法结合残余气体分析的系统，专门测量探测器材料的氧放气率并研究其温度依赖性。结果用于估算低温下的杂质负载并评估材料放气能否解释观测到的纯度下降。该工作为真空材料放气率测量与抑制提供了系统的实验方法。",
+      "llm_title_zh": "RELICS液氙时间投影室的氧放气测量与抑制",
+      "llm_motivation_cn": "液氙探测器需长电子寿命，而材料放气引入电负性杂质是纯度控制的主要难题。",
+      "llm_method_cn": "建立速率上升法测量系统并结合残余气体分析，测量材料氧放气率及其温度依赖性。",
+      "llm_result_cn": "获得了不同材料的氧放气率与温度关系，用于估算低温杂质负载。",
+      "llm_conclusion_cn": "该放气率测量方法可支撑液氙纯度的可靠预测与材料放气抑制。",
       "llm_tags": [
         "query:vacuum-leak"
       ],
       "matched_query_tag": "query:vacuum-leak",
-      "matched_query_text": "outgassing measurement and control in vacuum environments",
-      "matched_requirement_id": "req-3",
+      "matched_query_text": "measurement and analysis of outgassing rates from vacuum materials",
+      "matched_requirement_id": "req-4",
       "selection_source": "fresh_fetch"
     }
   ],
   "quick_skim": [
     {
-      "id": "2611.35293v1",
+      "id": "2611.35293v2",
       "source": "arxiv",
       "title": "Correlating electron microscopy and synchrotron X-ray measurements: design and implementation of a TEM-holder-compatible vacuum chamber at the Advanced Light Source",
-      "abstract": "We present the design of an experimental solution that enables an air-free transfer between a commercial transmission electron microscope (TEM), under high vacuum, and the ambient pressure x-ray photoelectron spectroscopy, x-ray absorption spectroscopy, and x-ray scattering endstation. The setup adds additional capability to APPEXS (ambient-pressure photoemission and x-ray scattering) endstation of beamline 11.0.2.1 at the Advanced Light Source (ALS), where the TEM sample holder can be loaded directly into the ultrahigh vacuum chamber and positioned within the working distance of the hemispherical electron analyzer and x-ray beam. The presented solution is compatible with numerous commercially available sample holders providing different measurement modalities, which can be used for cross-correlative measurements between synchrotron and TEM experiments. Here, we demonstrate the use of this setup by synchrotron spectroscopic measurements in both UHV conditions and higher pressures directly compared with imaging of the same sample in the TEM without exposure to air.",
+      "abstract": "We present the design of an experimental solution that enables an air-free transfer between a commercial transmission electron microscope (TEM), under high vacuum, and the ambient pressure x-ray photoelectron spectroscopy, x-ray absorption spectroscopy, and x-ray scattering endstation. The setup adds additional capability to APPEXS (ambient-pressure photoemission and x-ray scattering) endstation of beamline 11.0$.$2.1 at the Advanced Light Source (ALS), where the TEM sample holder can be loaded directly into the ultrahigh vacuum chamber and positioned within the working distance of the hemispherical electron analyzer and x-ray beam. The presented solution is compatible with numerous commercially available sample holders providing different measurement modalities, which can be used for cross-correlative measurements between synchrotron and TEM experiments. Here, we demonstrate the use of this setup by synchrotron spectroscopic measurements in both UHV conditions and higher pressures directly compared with imaging of the same sample in the TEM without exposure to air.",
       "authors": [
         "John C. Thomas",
         "Tara P. Mishra",
@@ -122,31 +122,32 @@
         "physics.ins-det"
       ],
       "published": "2026-11-25T22:52:05+00:00",
-      "link": "https://arxiv.org/pdf/2611.35293v1",
+      "link": "https://arxiv.org/pdf/2611.35293v2",
       "tags": [
+        "keyword:vacuum-leak",
         "query:vacuum-leak"
       ],
-      "llm_score": 7.0,
-      "llm_evidence_en": "design and implementation of an ultrahigh vacuum chamber compatible with a TEM holder",
-      "llm_evidence_cn": "设计与实现兼容TEM样品杆的超高真空腔室",
-      "llm_evidence": "设计与实现兼容TEM样品杆的超高真空腔室",
-      "canonical_evidence": "设计与实现兼容TEM样品杆的超高真空腔室",
-      "llm_tldr_en": "Designs and implements a TEM-holder-compatible ultrahigh-vacuum chamber enabling air-free transfer between a TEM and the ambient-pressure X-ray endstation at the Advanced Light Source for correlative measurements.",
-      "llm_tldr_cn": "该工作针对透射电镜高真空环境与常压X射线光电子谱、吸收谱等终端之间难以实现无空气样品转移的问题，设计并搭建了兼容TEM样品杆的超高真空腔室。该腔室集成于先进光源11.0.2.1线站的APPEXS终端，样品杆可直接装入超高真空腔并定位到半球电子分析器与X射线束的工作距离内。该方案实现了电镜与同步辐射X射线测量的关联表征，为空气敏感样品研究提供了新的实验能力。",
-      "llm_tldr": "该工作针对透射电镜高真空环境与常压X射线光电子谱、吸收谱等终端之间难以实现无空气样品转移的问题，设计并搭建了兼容TEM样品杆的超高真空腔室。该腔室集成于先进光源11.0.2.1线站的APPEXS终端，样品杆可直接装入超高真空腔并定位到半球电子分析器与X射线束的工作距离内。该方案实现了电镜与同步辐射X射线测量的关联表征，为空气敏感样品研究提供了新的实验能力。",
-      "llm_title_zh": "关联电子显微与同步辐射X射线测量：先进光源上兼容TEM样品杆的真空腔设计与实现",
-      "llm_motivation_cn": "透射电镜与常压X射线谱学终端之间需要无空气的样品转移，以避免样品氧化或污染。",
-      "llm_method_cn": "设计并搭建兼容TEM样品杆的超高真空腔室，将其集成到先进光源的APPEXS终端。",
-      "llm_result_cn": "样品杆可直接装入超高真空腔，并定位到半球分析器与X射线束的工作距离内。",
-      "llm_conclusion_cn": "该方案实现了电镜与同步辐射X射线测量的关联，扩展了空气敏感样品的表征能力。",
+      "llm_score": 6.0,
+      "llm_evidence_en": "design and implementation of an ultrahigh-vacuum chamber compatible with a TEM holder",
+      "llm_evidence_cn": "设计并实现兼容TEM样品台的超高真空腔",
+      "llm_evidence": "设计并实现兼容TEM样品台的超高真空腔",
+      "canonical_evidence": "设计并实现兼容TEM样品台的超高真空腔",
+      "llm_tldr_en": "We design and implement a TEM-holder-compatible ultrahigh-vacuum chamber enabling air-free transfer between a commercial TEM and the ambient-pressure XPS/XAS/XRS endstation at the Advanced Light Source.",
+      "llm_tldr_cn": "针对TEM样品在转移中易暴露空气而污染的问题，本文设计并实现了一种兼容商用TEM样品台的超高真空腔，实现样品在高真空下的无空气暴露转移。该装置接入先进光源APPEXS端站，使样品台可直接装入超高真空腔并定位于半球电子分析仪与X射线工作距离内。结果实现了电镜与同步辐射X射线测量的原位关联，为真空环境下的联合表征提供了可靠的腔体设计方案。",
+      "llm_tldr": "针对TEM样品在转移中易暴露空气而污染的问题，本文设计并实现了一种兼容商用TEM样品台的超高真空腔，实现样品在高真空下的无空气暴露转移。该装置接入先进光源APPEXS端站，使样品台可直接装入超高真空腔并定位于半球电子分析仪与X射线工作距离内。结果实现了电镜与同步辐射X射线测量的原位关联，为真空环境下的联合表征提供了可靠的腔体设计方案。",
+      "llm_title_zh": "关联电子显微学与同步辐射X射线测量：先进光源上兼容TEM样品台的真空腔设计与实现",
+      "llm_motivation_cn": "为避免TEM样品在转移过程中暴露空气而污染，需设计能与同步辐射端站对接的真空腔。",
+      "llm_method_cn": "设计并搭建兼容商用TEM样品台的超高真空腔，接入APPEXS端站实现无空气转移与精确定位。",
+      "llm_result_cn": "样品台可直接装入超高真空腔并处于分析仪与X射线工作距离内，实现关联测量。",
+      "llm_conclusion_cn": "该真空腔设计为电镜与同步辐射X射线测量的原位关联提供了可行的真空接口方案。",
       "llm_tags": [
         "query:vacuum-leak"
       ],
       "matched_query_tag": "query:vacuum-leak",
-      "matched_query_text": "research papers on vacuum system design and engineering",
+      "matched_query_text": "design and optimization of vacuum systems and components",
       "matched_requirement_id": "req-1",
       "selection_source": "fresh_fetch",
-      "quick_tier": "7"
+      "quick_tier": "6"
     }
   ]
 }

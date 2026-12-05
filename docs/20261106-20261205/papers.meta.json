@@ -1,8 +1,8 @@
 {
   "label": "2026-11-06 ~ 2026-12-05",
   "date": "2026-11-06 ~ 2026-12-05",
-  "generated_at": "2026-12-05T14:34:27",
-  "count": 2,
+  "generated_at": "2026-12-05T14:47:06",
+  "count": 3,
   "papers": [
     {
       "paper_id": "20261106-20261205/2611.37424v1-oxygen-outgassing-measurements-and-mitigation-for-the-relics-liquid-xenon-time-projection-chamber",
@@ -31,6 +31,21 @@
       "tldr": "该工作针对透射电镜高真空环境与常压X射线光电子谱、吸收谱等终端之间难以实现无空气样品转移的问题，设计并搭建了兼容TEM样品杆的超高真空腔室。该腔室集成于先进光源11.0.2.1线站的APPEXS终端，样品杆可直接装入超高真空腔并定位到半球电子分析器与X射线束的工作距离内。该方案实现了电镜与同步辐射X射线测量的关联表征，为空气敏感样品研究提供了新的实验能力。",
       "tags": "query:vacuum-leak",
       "abstract_en": "We present the design of an experimental solution that enables an air-free transfer between a commercial transmission electron microscope (TEM), under high vacuum, and the ambient pressure x-ray photoelectron spectroscopy, x-ray absorption spectroscopy, and x-ray scattering endstation. The setup adds additional capability to APPEXS (ambient-pressure photoemission and x-ray scattering) endstation of beamline 11.0.2.1 at the Advanced Light Source (ALS), where the TEM sample holder can be loaded directly into the ultrahigh vacuum chamber and positioned within the working distance of the hemispherical electron analyzer and x-ray beam. The presented solution is compatible with numerous commercially available sample holders providing different measurement modalities, which can be used for cross-correlative measurements between synchrotron and TEM experiments. Here, we demonstrate the use of this setup by synchrotron spectroscopic measurements in both UHV conditions and higher pressures directly compared with imaging of the same sample in the TEM without exposure to air.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    },
+    {
+      "paper_id": "20261106-20261205/2611.35293v2-correlating-electron-microscopy-and-synchrotron-x-ray-measurements-design-and-implementation-of-a-tem-holder-compatible-vacuum-chamber-at-the-advanced-light-source",
+      "section": "quick",
+      "title_en": "Correlating electron microscopy and synchrotron X-ray measurements: design and implementation of a TEM-holder-compatible vacuum chamber at the Advanced Light Source",
+      "authors": "John C. Thomas, Tara P. Mishra, Karen C. Bustillo, Alisson S. Thill, Lucas Kistulentz, Livia Pugens Matte, Xian'e Li, Aaron Bostwick, Martin Keller, Xin Chen, Damian Guenzing, Matthew Roizin-Prior, Fabiano Bernardi, Damon English, Dilworth Y. Parkinson, Slavomir Nemsak",
+      "date": "2026-11-25",
+      "pdf": "https://arxiv.org/pdf/2611.35293v2",
+      "score": "6.0",
+      "evidence": "设计并实现兼容TEM样品台的超高真空腔",
+      "tldr": "针对TEM样品在转移中易暴露空气而污染的问题，本文设计并实现了一种兼容商用TEM样品台的超高真空腔，实现样品在高真空下的无空气暴露转移。该装置接入先进光源APPEXS端站，使样品台可直接装入超高真空腔并定位于半球电子分析仪与X射线工作距离内。结果实现了电镜与同步辐射X射线测量的原位关联，为真空环境下的联合表征提供了可靠的腔体设计方案。",
+      "tags": "query:vacuum-leak",
+      "abstract_en": "We present the design of an experimental solution that enables an air-free transfer between a commercial transmission electron microscope (TEM), under high vacuum, and the ambient pressure x-ray photoelectron spectroscopy, x-ray absorption spectroscopy, and x-ray scattering endstation. The setup adds additional capability to APPEXS (ambient-pressure photoemission and x-ray scattering) endstation of beamline 11.0$.$2.1 at the Advanced Light Source (ALS), where the TEM sample holder can be loaded directly into the ultrahigh vacuum chamber and positioned within the working distance of the hemispherical electron analyzer and x-ray beam. The presented solution is compatible with numerous commercially available sample holders providing different measurement modalities, which can be used for cross-correlative measurements between synchrotron and TEM experiments. Here, we demonstrate the use of this setup by synchrotron spectroscopic measurements in both UHV conditions and higher pressures directly compared with imaging of the same sample in the TEM without exposure to air.",
       "source": "arxiv",
       "selection_source": "fresh_fetch"
     }
