@@ -1,6 +1,9 @@
 * <a class="dpr-sidebar-root-link" href="#/">首页</a>
 * <a class="dpr-sidebar-root-link dpr-sidebar-noactive-link" href="javascript:void(0)" data-dpr-hash="#/tutorial/README">使用教程</a>
 * Daily Papers
+  * 2026-12-07 <!--dpr-date:20261207-->
+    * 速读区
+      * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/202612/07/2612.06083v1-pumping-speed-requirements-for-gdmt-beam-receivers" data-sidebar-item="{&quot;title&quot;: &quot;Pumping Speed Requirements for GDMT Beam Receivers&quot;, &quot;link&quot;: &quot;https://arxiv.org/abs/2612.06083v1-pumping-speed-requirements-for-gdmt-beam-receivers&quot;, &quot;score&quot;: &quot;6.0&quot;, &quot;tags&quot;: [{&quot;kind&quot;: &quot;query&quot;, &quot;label&quot;: &quot;vacuum-leak&quot;}], &quot;evidence&quot;: &quot;束接收器真空抽气系统抽速需求设计&quot;}">Pumping Speed Requirements for GDMT Beam Receivers</a>
   * 2026-11-06 ~ 2026-12-05 <!--dpr-date:20261106-20261205-->
     * 精读区
       * <a class="dpr-sidebar-item-link dpr-sidebar-item-structured" href="#/20261106-20261205/2611.37424v1-oxygen-outgassing-measurements-and-mitigation-for-the-relics-liquid-xenon-time-projection-chamber" data-sidebar-item="{&quot;title&quot;: &quot;Oxygen Outgassing Measurements and Mitigation for the RELICS Liquid Xenon Time Projection Chamber&quot;, &quot;link&quot;: &quot;https://arxiv.org/abs/2611.37424v1-oxygen-outgassing-measurements-and-mitigation-for-the-relics-liquid-xenon-time-projection-chamber&quot;, &quot;score&quot;: &quot;9.0&quot;, &quot;tags&quot;: [{&quot;kind&quot;: &quot;query&quot;, &quot;label&quot;: &quot;vacuum-leak&quot;}], &quot;evidence&quot;: &quot;速率上升法结合残余气体分析测量材料氧析出速率&quot;}">Oxygen Outgassing Measurements and Mitigation for the RELICS Liquid Xenon Time Projection Chamber</a>

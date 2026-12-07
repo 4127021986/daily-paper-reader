@@ -1,0 +1,25 @@
+{
+  "date": "20261207",
+  "date_label": "",
+  "generated_at": "2026-12-07 00:31:59 UTC",
+  "recommend_exists": true,
+  "run_count": 1,
+  "papers": [
+    {
+      "paper_id": "2612.06083v1",
+      "route": "202612/07/2612.06083v1-pumping-speed-requirements-for-gdmt-beam-receivers",
+      "title": "Pumping Speed Requirements for GDMT Beam Receivers",
+      "section": "quick",
+      "tags": [
+        {
+          "kind": "query",
+          "label": "vacuum-leak"
+        }
+      ],
+      "score": 6.0,
+      "evidence": "束接收器真空抽气系统抽速需求设计",
+      "first_seen_at": "2026-12-07 00:31:59 UTC",
+      "updated_at": "2026-12-07 00:31:59 UTC"
+    }
+  ]
+}

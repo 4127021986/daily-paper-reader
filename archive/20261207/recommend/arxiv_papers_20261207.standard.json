@@ -1,0 +1,58 @@
+{
+  "mode": "standard",
+  "generated_at": "2026-12-07T00:31:50.644124+00:00",
+  "stats": {
+    "mode": "standard",
+    "tag_count": 1,
+    "deep_divecandidates": 0,
+    "deep_cap": 6,
+    "deep_selected": 0,
+    "quick_candidates": 1,
+    "quick_skim_target": 11,
+    "quick_selected": 1
+  },
+  "deep_dive": [],
+  "quick_skim": [
+    {
+      "id": "2612.06083v1",
+      "source": "arxiv",
+      "title": "Pumping Speed Requirements for GDMT Beam Receivers",
+      "abstract": "The Budker Institute of Nuclear Physics, Siberian Branch of the Russian Academy of Sciences (BINP SB RAS), is designing the Gas-Dynamic Multi-Mirror Trap (GDMT), a new-generation linear facility for confining hot plasma. A distinctive feature of the GDMT facility is the long duration of the operating pulse (several seconds), which makes it possible to study plasma in a steady-state regime. One of the tasks that arose during the development of the project is to determine the parameters of the pumping system for the atomic beam receivers. The beam receivers are a source of neutral gas that can enter the central section of the facility and cause energy losses from the plasma due to charge exchange. To model the interaction of neutral gas with the plasma in the central section of the GDMT facility, we used the Monte Carlo approach. The developed code calculates the trajectories of a large number of test particles taking into account elementary processes. The calculations yielded radial profiles of the matter and energy balance of ions and electrons for the reference regime of the GDMT project, as well as the dependence of the average and peak power losses in the facility on the pumping speed in the beam receiver. In particular, we found that without a pumping system the losses amount to about 20% of the power injected by injection, whereas reducing the fraction of losses to 10% requires a pumping speed of about 40 cubic meters.",
+      "authors": [
+        "N. S. Sharov",
+        "S. V. Polosatkin"
+      ],
+      "primary_category": "physics.plasm-ph",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "published": "2026-12-03T17:09:20+00:00",
+      "link": "https://arxiv.org/pdf/2612.06083v1",
+      "tags": [
+        "keyword:vacuum-leak",
+        "query:vacuum-leak"
+      ],
+      "llm_score": 6.0,
+      "llm_evidence_en": "pumping system design and pumping speed requirements for vacuum beam receivers",
+      "llm_evidence_cn": "束接收器真空抽气系统抽速需求设计",
+      "llm_evidence": "束接收器真空抽气系统抽速需求设计",
+      "canonical_evidence": "束接收器真空抽气系统抽速需求设计",
+      "llm_tldr_en": "Determines pumping speed requirements for GDMT atomic beam receivers by modeling neutral gas transport and its interaction with the central plasma, guiding vacuum pumping system design.",
+      "llm_tldr_cn": "GDMT装置需在数秒长脉冲下稳态运行，原子束接收器会成为中性气体源，气体进入中心段后将因电荷交换造成等离子体能量损失。本文针对该问题建立中性气体与中心段等离子体相互作用的模型，据此推算束接收器抽气系统所需的抽速参数。研究给出了满足长脉冲运行要求的抽速指标，为GDMT真空抽气系统的设计提供依据。其结果对大型聚变装置真空系统设计具有参考价值。",
+      "llm_tldr": "GDMT装置需在数秒长脉冲下稳态运行，原子束接收器会成为中性气体源，气体进入中心段后将因电荷交换造成等离子体能量损失。本文针对该问题建立中性气体与中心段等离子体相互作用的模型，据此推算束接收器抽气系统所需的抽速参数。研究给出了满足长脉冲运行要求的抽速指标，为GDMT真空抽气系统的设计提供依据。其结果对大型聚变装置真空系统设计具有参考价值。",
+      "llm_title_zh": "GDMT束接收器的抽速需求",
+      "llm_motivation_cn": "GDMT长脉冲运行中原子束接收器产生的中性气体会进入中心段并造成等离子体能量损失，需确定其抽气系统参数。",
+      "llm_method_cn": "通过建模中性气体在束接收器与中心段之间的输运及其与等离子体的相互作用来计算所需抽速。",
+      "llm_result_cn": "得到了原子束接收器抽气系统应满足的抽速要求，用于抑制中性气体对中心等离子体的影响。",
+      "llm_conclusion_cn": "研究为GDMT束接收器真空抽气系统的设计提供了抽速参数依据。",
+      "llm_tags": [
+        "query:vacuum-leak"
+      ],
+      "matched_query_tag": "query:vacuum-leak",
+      "matched_query_text": "design and optimization of vacuum systems and components",
+      "matched_requirement_id": "req-1",
+      "selection_source": "fresh_fetch",
+      "quick_tier": "6"
+    }
+  ]
+}

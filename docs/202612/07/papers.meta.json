@@ -1,0 +1,24 @@
+{
+  "label": "2026-12-07",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T00:32:00",
+  "count": 1,
+  "papers": [
+    {
+      "paper_id": "202612/07/2612.06083v1-pumping-speed-requirements-for-gdmt-beam-receivers",
+      "section": "quick",
+      "title_en": "Pumping Speed Requirements for GDMT Beam Receivers",
+      "authors": "N. S. Sharov, S. V. Polosatkin",
+      "date": "2026-12-03",
+      "pdf": "https://arxiv.org/pdf/2612.06083v1",
+      "score": "6.0",
+      "evidence": "束接收器真空抽气系统抽速需求设计",
+      "tldr": "GDMT装置需在数秒长脉冲下稳态运行，原子束接收器会成为中性气体源，气体进入中心段后将因电荷交换造成等离子体能量损失。本文针对该问题建立中性气体与中心段等离子体相互作用的模型，据此推算束接收器抽气系统所需的抽速参数。研究给出了满足长脉冲运行要求的抽速指标，为GDMT真空抽气系统的设计提供依据。其结果对大型聚变装置真空系统设计具有参考价值。",
+      "tags": "query:vacuum-leak",
+      "abstract_en": "The Budker Institute of Nuclear Physics, Siberian Branch of the Russian Academy of Sciences (BINP SB RAS), is designing the Gas-Dynamic Multi-Mirror Trap (GDMT), a new-generation linear facility for confining hot plasma. A distinctive feature of the GDMT facility is the long duration of the operating pulse (several seconds), which makes it possible to study plasma in a steady-state regime. One of the tasks that arose during the development of the project is to determine the parameters of the pumping system for the atomic beam receivers. The beam receivers are a source of neutral gas that can enter the central section of the facility and cause energy losses from the plasma due to charge exchange. To model the interaction of neutral gas with the plasma in the central section of the GDMT facility, we used the Monte Carlo approach. The developed code calculates the trajectories of a large number of test particles taking into account elementary processes. The calculations yielded radial profiles of the matter and energy balance of ions and electrons for the reference regime of the GDMT project, as well as the dependence of the average and peak power losses in the facility on the pumping speed in the beam receiver. In particular, we found that without a pumping system the losses amount to about 20% of the power injected by injection, whereas reducing the fraction of losses to 10% requires a pumping speed of about 40 cubic meters.",
+      "source": "arxiv",
+      "selection_source": "fresh_fetch"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,216 @@
+Title: 2612.06083v1.pdf
+
+URL Source: https://arxiv.org/pdf/2612.06083v1
+
+Published Time: Fri, 04 Dec 2026 03:53:43 GMT
+
+Number of Pages: 12
+
+Markdown Content:
+Pumping Speed Requirements for GDMT Beam Receivers 
+
+Sharov N. 1,2 , Polosatkin S. 1,2,3 
+
+> 1
+
+Budker Institute of Nuclear Physics, Siberian Branch of the Russian Academy of Sciences, Novosibirsk, Russia 
+
+> 2
+
+Novosibirsk State University, Novosibirsk, Russia 
+
+> 3
+
+Novosibirsk State Technical University, Novosibirsk, Russia 
+
+e-mail: n.sharov@g.nsu.ru 
+
+## Introduction 
+
+Linear magnetic confinement systems are regarded as promising candidates for fusion reactor concepts. Recent research on plasma confinement in linear configurations has led to the development of a fusion reactor concept based on a linear magnetic configuration [1-4]. To experimentally verify the confinement principles underlying this concept, the GDMT open trap is currently being developed at Budker INP [5] (Fig. 1). 
+
+A distinctive feature of the GDMT facility is its long pulse duration, up to 100 s, which is substantially longer than the plasma confinement time. This makes it possible to investigate stationary regimes from the standpoint of particle balance, but at the same time imposes stringent requirements on the engineering systems of the facility. 
+
+One of the key technical issues is the design of the vacuum pumping system for the atomic beam receivers. In the GDMT facility, plasma heating is provided by fast hydrogen atom beams with an energy of 40 keV and a power of up to 20 MW. After passing through the plasma, a fraction of the fast atoms, about 30%, remain un-ionized and are absorbed by the atomic beam receivers. The flux density and mean free path of atoms in the receiver material are such that, on a timescale of tens of milliseconds, equilibrium is established between atomic implantation into the bulk and desorption as molecular hydrogen from the surface into vacuum. 
+
+The presence of neutral gas at the plasma periphery in devices with fast-ion confinement leads to degradation of plasma parameters due to charge-exchange losses of fast ions in collisions with neutral hydrogen. Therefore, the atomic beam receivers must be equipped with an efficient vacuum pumping system with a capacity of hundreds of thousands of liters per second. Since the required pumping speed strongly increases system complexity and cost, it is important at the design stage to determine the minimum pumping characteristics necessary for stable operation of the facility. However, available experimental devices, the closest in parameters being the GDT facility, operate in nonstationary regimes, and the corresponding data are insufficient to determine the required pumping speed. The present work reports a numerical study of neutral gas transport in the vicinity of the central section of the GDMT facility and determines the pumping speed requirements for the neutral beam receivers. 
+
+Figure 1. The GDMT facility. The numbers indicate the tanks of the fast neutral injectors (1) and the atomic beam receivers (2). 
+
+## 1. Plasma and neutral gas interaction modelling. 
+
+The Monte Carlo method was adopted to model the interaction of neutral gas with plasma, by tracking the free motion of individual neutral particles in the vacuum chamber and their transformation through elementary processes involving plasma particles. The calculations were performed for a non-self-consistent problem, in which the plasma properties were assumed to be independent of the neutral-gas influx, and the pumping speed was assessed on the basis of the weak influence of the incoming gas on the plasma particle and energy balance. In addition, it was assumed that the mean free path of molecules outside the plasma significantly exceeds the dimensions of the vacuum chamber, corresponding to collisionless gas flow (hydrogen concentration (n H2 ≪10 13 cm -3 ). A steady-state regime was also assumed, meaning that both the plasma parameters and the matter circulation pattern were taken to be time-independent. 
+
+1.1. Reactions with neutral particles 
+
+In general, from the standpoint of interaction with plasma, two types of particles are of interest — molecules and atoms of hydrogen. Hydrogen molecules are the primary particles desorbed from the atomic beam receivers. Another source of molecules is desorption from the surface of the vacuum chamber. The molecules move at thermal velocities corresponding to the temperature of the vacuum 1122chamber wall, and therefore they have a short mean free path in the plasma. In fact, all reactions with molecules occur at the plasma boundary. 
+
+For hydrogen molecules, the model took into account the reactions of ionization by electrons and protons, leading to the formation of the molecular ion H 2+, the reactions of charge exchange upon collision with plasma ions (protons), and the reactions of dissociative ionization (with the formation of an H + ion and a neutral H 0). Data on the cross sections of the reactions used at various energies of the reagents were taken from [6]. The effective rates of the reactions taken into account in the plasma are shown in Figure 2. 
+
+Fig. 2. Dependence of the rates of electron-impact ionization and charge exchange ⟨σv ⟩ on plasma temperature for atoms and molecules. The vertical dashed lines indicate the temperatures corresponding to the expected plasma parameters in the GDMT facility. 
+
+The H 2+ ion formed upon ionization of a hydrogen molecule rapidly dissociates via one of two channels, the corresponding rates of which are shown in Fig. 3. Since dissociation into an ion and an atom is much more probable than dissociation into two ions, only the former channel is considered in the developed code. Strictly speaking, the ion travels a certain distance along the magnetic field line before dissociation; however, owing to the low velocity of the molecules, this displacement can be neglected. Рис .3 Reactivity  ⟨σv⟩ of differnent dissaciation paths for H 2+
+
+Since the dissociation of the molecular ion proceeds through the formation of an unstable repulsive state of the molecule, the products of this reaction (the ion and the neutral) acquire energy in the range of 6–10 eV [7], [8], [9] (Franck–Condon atoms, FC). In the developed code, the energy of the H 2+
+
+dissociation products is taken to be 8 eV. For convenience in localizing various processes during debugging of the developed code, these atoms are assigned to a separate particle species. 
+
+Upon charge exchange, a hydrogen molecule gives up an electron to a plasma ion, resulting in the formation of a fast atom with energy and momentum coinciding with the energy and momentum of the primary ion, and a molecular ion H 2+, the processes involving which are described in the previous paragraph. 
+
+Thus, as a result of collisions of hydrogen molecules with plasma particles, fast neutrals are formed that can penetrate deep into the plasma. The main processes involving fast neutrals are ionization by electrons and protons and charge exchange on plasma ions. 
+
+The list of reactions taken into account in the modeling is given below: 
+
+Ionization by electrons: 
+
+H2 + e → H 2+ + 2e, H2+ → H f+ + H f – Ionization of molecules and subsequent formation of Franck–Condon atoms and ions 
+
+H + e → H + + 2e – Ionization of atoms 
+
+Ionization by ions: 
+
+H2 + H + → H 2+ + H + + e, H2+ → H f+ + H f – Ionization of molecules and subsequent formation of Franck–Condon atoms and ions 
+
+H + H + → H + + H + e – Ionization of atoms 
+
+Charge-exchange: H + H + → H + + H – Charge exchange of atoms 
+
+H2 + H + → H 2+ + H, H2+ → H f+ + H f – Charge exchange of molecules and subsequent formation of Franck–Condon atoms and ions 
+
+Charge exchange of molecules leads to the formation of two neutral atoms (one is formed from the reagent ion during charge exchange and has an energy on the order of the ion temperature of the plasma; the second arises during the dissociation of the molecular ion and has the previously adopted energy of 8 eV). To account for this branching, weight coefficients (weights) were introduced. Initially, the weight coefficient is equal to unity. During charge exchange of a molecule, a random choice is made between one of the two product atoms, and the weight coefficient is doubled. It is implied that with a large number of test particles, in half of the cases the charge-exchange atom with doubled weight is selected, and in the other half the Franck–Condon atom with doubled weight is selected, thus preserving the total number of product atoms formed as a result of charge exchange. 
+
+1.2. Collisions of neutrals with the walls. 
+
+The wall of the vacuum chamber is bombarded by primary molecules and fast atoms formed during the interaction of molecules with the plasma. The steady-state nature of the problem presupposes that all particles incident on the wall leave it. For incident molecules, diffuse reflection is assumed in the code. For fast neutrals, the probability of an atom being reflected from the wall and the energy spectrum of the reflected particles were calculated using the SRIM code [10], and a secondary atom escaping from the surface was generated with an energy corresponding to this energy spectrum. Atoms trapped by the wall were desorbed from the surface in the form of molecules. The dependence of the reflection coefficient on the energy of the incident neutral, averaged over the angle of incidence, is shown in Fig. 4. 
+
+Рис . 4. Dependence of the reflection coefficient R on the incident energy 𝐸 𝑖 2. Geometry and plasma parameters in the GDMT facility. 
+
+The geometry of the vacuum chamber of the central section of the GDMT facility used in the modeling is shown in Fig. 5. The diameter of the vacuum chamber is 1.2 m; in the region of neutral beam injection this diameter increases to 2 m. Injection is carried out at an angle of 52 degrees to the axis of the facility; the total cross-sectional area of the inlet and the inlet and outlet ports of the neutral injection is 1.77 m 2. To simplify the description of the geometry, we modeled the motion of particles in a 2D3V geometry, assuming axial symmetry of the system. The particle source (molecular hydrogen) was located in the central plane of the facility. The pumping system was modeled as a specified probability of absorption of a neutral by the wall of the vacuum chamber in the injection region. 
+
+Рис . 5. Modelling geometry 
+
+The calculations were performed for one of the proposed reference operating regimes of the facility, the plasma parameters for which were calculated with the DOL code [11]. 
+
+A distinctive feature of the GDMT facility is the existence in the plasma of two ion components with comparable concentrations: a "warm" one, with a Maxwellian distribution, formed by the fueling of the plasma with matter, and a "fast" one, with a non-Maxwellian distribution, arising from the injection of fast neutrals. The distribution of these components by absolute velocity is shown in Fig. 6. Рис . 6. Ion velocity distribution function used in the calculations 
+
+For the regime under consideration, the electron temperature was T e = 650 eV, the temperature of the "warm" ion component was 1.08 keV, the average energy of the "fast component" was 20 keV, the densities of the warm and fast components were 2.8∙10 13 and 1.7∙10 13 cm -3 , the injection power was 20 MW, the injection energy was 40 keV, and the attenuation of the atomic beams upon passing through the plasma was 0.72. 
+
+2.1. Plasma boundary model 
+
+In the GDMT facility, the diameter of the main plasma is limited by a limiter located in the transition region in a magnetic field of 3 T, but at the same time there exists scrape-off-layer plasma, mainly formed due to the escape of fast ions into the scrape-off region because of their large Larmor radius. The interaction of the neutral gas flow with the plasma occurs precisely in the scrape-off region, so taking it into account is fundamentally important for determining the influence of neutral gas on the plasma parameters. Unfortunately, at present there are no developed physically justified models of scrape-off-layer plasma. In our calculations we used the following models: 
+
+Absorbing limiter model: 
+
+In the model it is assumed that there is no plasma behind the limiter, and that there are no ions whose trajectories extend beyond the limiter radius. Technically, during collisions of neutrals with ions, it is determined whether the trajectory of the ion participating in the collision crosses the limiting radius (the projection of the limiter onto the magnetic flux surface), and if such a crossing occurs, it is assumed that this ion does not exist and the collision is considered null (that is, as a result of the collision the neutral retains its species (molecules, Franck–Condon atoms, or atoms formed as a result of charge exchange), velocity, and direction of motion). To preserve the condition of plasma quasineutrality, a similar procedure is applied in the case of collisions of neutrals with electrons. In this case, a random ion is selected in accordance with the specified distribution function, it is checked whether this ion extends beyond the plasma boundaries, and if it does, the collision with the electron is also considered null. 
+
+Despite the fact that this model does not describe the plasma in the facility entirely correctly, a transition layer naturally arises in it at the plasma boundary with a density falloff on a characteristic scale of the fast ion Larmor radius, which in principle corresponds to the expected characteristics of the scrape-off-layer plasma. A significant difference is that the ions formed in this transition layer as a result of ionization of neutrals can freely escape from the trap through the magnetic mirrors. 
+
+Limiter neutralization model: 
+
+In this model it was assumed that in the central region (inside the limiter) the concentration and distribution function of ions do not depend on radius, but at the same time there is no trapping of ions in the scrape-off-layer plasma. To describe this model in the code, during collisions in the scrape-off region only collisions with reagent ions are taken into account, part of whose trajectory passes inside the limiter. Collisions with electrons are taken into account analogously to the previous model. Such a model forms a transition layer on the scale of the ion Larmor radius in the region behind the limiter. At the same time, it is assumed that the ions formed in the scrape-off region reach the limiter, where they are neutralized and return to the plasma in the form of neutrals. 
+
+## 2.2. Pumping system model. 
+
+Let us denote by Ibeam the equivalent current of the fast neutral beams injected into the plasma. With a beam trapping coefficient by the plasma equal to α, the flux of hydrogen molecules from the beam receivers will be equal to 
+
+Jdump  = 1
+
+2 (1 − α) Ibeam 
+
+e
+
+The vacuum chambers of the beam receivers are connected to the vacuum chamber of the facility by ports with a vacuum conductance for hydrogen S duct = 74 m 3/s. With a pumping speed of the pumping system installed in each of the beam receiver tanks, S pump , the flux of hydrogen molecules entering the chamber is equal to 
+
+Jin = J dump 
+
+Sduct 
+
+Sduct + S pump 
+
+= 12 (1 −  α) Sduct 
+
+Sduct + S pump 
+
+∙ Ibeam 
+
+e
+
+The gas entering the vacuum chamber is partially ionized and trapped by the plasma, and partially, through the ports of the injection system, enters the vacuum chambers of the injectors and beam receivers and is removed by the pumping systems installed in these chambers. The ports of the injectors and beam receivers are identical, and in the vacuum injection chambers a high-capacity pumping system is installed that considerably exceeds the vacuum conductance of the ports. Therefore, the rate of gas pumping from the central section is equal to 
+
+Scell = 2 ∙ Sduct Spump 
+
+Sduct + S pump 
+
++ 2 ∙ S duct = 2 ∙ S duct  (1 + Spump 
+
+Sduct + S pump 
+
+)
+
+In our calculations, the pumping of neutral hydrogen from the central section is modeled by specifying, in the central plane of the facility, a surface element with an area equal to the area of the port apertures (Aduct = 1.77 m 2) with a probability of absorption of incident particles equal to 
+
+γ = Scell 
+
+ssp 
+
+1Aduct 
+
+,
+
+where s sp = 44.7 L/s/cm 2 = 447 (m 3/s)/m 2 is the specific pumping speed of an ideally absorbing surface for hydrogen. 
+
+The pump pumping speed S pump is a parameter varied in the calculations. In each numerical experiment, the integral results of the influence of neutral gas on the confined plasma are determined, which will be discussed in Section 3. 
+
+## 3.  Modelling results 
+
+The developed code takes into account the influence of each individual reaction on the balance of matter and energy in the facility with resolution with respect to r eff — the radius at which a particle will end up at the center of the trap along the longitudinal coordinate. In this case, the finite Larmor radius of the ions is taken into account, which for fast ions is on the order of several centimeters, and the phase of cyclotron rotation is chosen randomly. As a result, each trapped atom or neutralized ion is "smeared" over a region on the order of the ion Larmor radius. The calculation results are normalized to the number of test particles. The calculations were performed separately for the absorbing limiter and the neutralization limiter models. 
+
+As an example, let us consider the results of a numerical experiment at a specified pumping speed Spump = 200 m 3/s. Fig. 7a presents the radial profiles of the change in the number of plasma ions due to the influx of neutrals from the beam receivers, normalized to the calculated fueling flux (2.8∙10 23 m2 s-1 ) required to maintain the matter balance in the facility. Since molecules in the plasma have a short mean free path and tend to enter into charge-exchange reactions, a fairly sharp peak of increase in the number of plasma ions is formed at the plasma boundary, smoothly falling off in the scrape-off-layer plasma over a distance on the order of the fast ion Larmor radius. At the same time, a substantially smaller peak of matter loss is observed immediately beyond the plasma boundary. This peak is a consequence of the removal of matter by charge-exchange losses; subsequently these particles, in the form of neutrals, are either transported through the volume of the plasma or leave the plasma onto the walls or into the pumping system. Fig. 7. Matter balance (a) and energy balance (b) at a pumping speed Spump = 200 m 3/s. Red lines — absorbing limiter model, blue lines — limiter neutralization model. 
+
+Fig. 7b presents the energy balance for the plasma ions and electrons, normalized to the power injected into the plasma by means of neutral injection (assuming a uniform distribution of this power over the plasma cross section). A sharp peak of energy loss is observed at the plasma boundary. This can be explained by the large number of charge exchanges of the primarily reacting hydrogen molecules. Let us note that a weak, peculiar transfer of energy into the near-axis region of the trap occurs. This will, of course, not provide substantial energy fueling, but there are also virtually no energy losses in the near-axis region. Significant changes in the plasma parameters occur only in the boundary region on scales of the size of the fast ion Larmor radius. 
+
+The dependences of the cross-section-averaged and maximum fraction of lost power on the pumping speed are shown in Fig. 8. 
+
+Fig. 8. Dependence of the average (a) and maximum (b) fraction of lost power. Red squares — absorbing limiter model, blue circles — absorbing limiter model, red squares — limiter neutralization model. 
+
+The dependence of the average power fraction makes it possible to determine what the pumping speed should be so that, on average over the entire plasma, no more than a specified value of power is lost. 
+
+# Conclusion 
+
+Calculations of the penetration of neutral gas into the plasma show that, in the absence of additional pumping of the hydrogen released in the atomic beam receivers, the influx of this hydrogen into the 
+
+aa
+
+ba
+
+aa
+
+baplasma will lead to charge-exchange losses at a level of 15–20% of the plasma heating power. To reduce the fraction of charge-exchange losses to a level of 10%, a pumping system with a capacity of 40 m 3/s is required in each of the beam receiver tanks. At the same time, to reduce the peak fraction of losses near the plasma boundary to a level of 10% of the heating power, a pumping system capacity of about 300 m 3/s is required. The limitation on the peak loss power may be significant for regimes with diamagnetic plasma confinement, in which fast ions spend a considerable time in the transition layer at the plasma boundary, creating a diamagnetic current that displaces the magnetic field from the plasma. 
+
+# Acknowledgements 
+
+This work was carried out with financial support from the Russian Science Foundation, grant 25-22-00117. 
+
+# REFERENCES 
+
+[1] M. Moyzykh et al., "VOYAGER fusion commercial power plant concept with open trap plasma confinement," J. Plasma Phys., vol. 92, no. 3, p. E71, Jun. 2026, doi: 10.1017/S0022377826101676. 
+
+[2] C. B. Forest et al., "Prospects for a high-field, compact break-even axisymmetric mirror (BEAM) and applications," J. Plasma Phys., vol. 90, no. 1, p. 975900101, Feb. 2024, doi: 10.1017/S0022377823001290. 
+
+[3] S. V. Bedenko et al., "Fusion-fission hybrid reactor with a plasma source of deuterium-tritium neutrons in a linear configuration," Progress in Nuclear Energy, vol. 154, p. 104477, Dec. 2022, doi: 10.1016/j.pnucene.2022.104477. 
+
+[4] P. A. Bagryansky et al., "Development strategy for steady-state fusion volumetric neutron source based on the gas-dynamic trap," Nucl. Fusion, vol. 60, no. 3, p. 036005, Mar. 2020, doi: 10.1088/1741-4326/ab668d. 
+
+[5] D. I. Skovorodin et al., "Gas-Dynamic Multiple-Mirror Trap GDMT," Plasma Phys. Rep., vol. 49, no. 9, pp. 1039–1086, Sep. 2023, doi: 10.1134/S1063780X23600986. 
+
+[6] R. K. Janev, W. D. Langer, D. E. Post Jr., and K. Evans Jr., "Elementary processes in hydrogen-helium plasmas: Cross sections and reaction rate coefficients," Research supported by DOE, vol. 4, Jan. 1987, Accessed: September 27, 2026. [Online]. Available at: https://ui.adsabs.harvard.edu/abs/1987sv......4.....J 
+
+[7] L. J. Kieffer and G. H. Dunn, "Dissociative Ionization of H2 and D2," Phys. Rev., vol. 164, no. 1, pp. 270–270, Dec. 1967, doi: 10.1103/PhysRev.164.270.5. [8] G. H. Dunn and L. J. Kieffer, "Dissociative Ionization of H2: A Study of Angular Distributions and Energy Distributions of Resultant Fast Protons," Phys. Rev., vol. 132, no. 5, pp. 2109–2117, Dec. 1963, doi: 10.1103/PhysRev.132.2109. 
+
+[9] G. H. Dunn and B. Van Zyl, "Electron Impact Dissociation of H2+," Phys. Rev., vol. 154, no. 1, pp. 40–51, Feb. 1967, doi: 10.1103/PhysRev.154.40. 
+
+[10] J. F. Ziegler, M. D. Ziegler, and J. P. Biersack, "SRIM – The stopping and range of ions in matter (2010)," Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms, vol. 268, no. 11–12, pp. 1818–1823, Jun. 2010, doi: 10.1016/j.nimb.2010.02.091. 
+
+[11] D. V. Yurov, V. V. Prikhodko, and Yu. A. Tsidulko, "Nonstationary model for describing an axisymmetric open trap with nonequilibrium plasma," Plasma Phys.  Rep., vol. 42, no. 3, pp. 
+
+217 –233, 2016, doi: 10.7868/S0367292116030100. ( In Russian )
